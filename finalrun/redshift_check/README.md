@@ -12,7 +12,12 @@ and line-region spectra plotted against velocity relative to the redshift used,
 with each candidate redshift drawn.  In the UV only the C III] peak and Mg II
 are shown (Si IV, C IV, He II can be blueshifted -- that is the measurement).
 
-## Pipeline (run in a work directory WD with subfolders zcheck/, optical/, optical2/)
+## Pipeline
+Work directory (persistent, NOT /tmp, which the system cleans):
+`~/Work/projects/hstica/finalrun/redshift_check_work` with zcheck/ (scripts, data,
+page), optical/ (NED spectra, linked to data_v23/optical_lit/ned) and optical2/
+(archive spectra, linked to data_v23/optical_lit/archives).  Run each step from there.
+
 1. `build_data.py WD/zcheck` -- Table 1 + overrides + NED (needs `WD/zcheck/ned/*.json`
    from the NED fetch; that cache was lost, so `zcheck_data.json` here is the
    preserved build product -- rerunning build_data needs the NED fetch redone).
@@ -40,4 +45,12 @@ are shown (Si IV, C IV, He II can be blueshifted -- that is the measurement).
    JavaScriptCore with a stand-in DOM (`stub_head.js`), expanding the given rows.
 
 Downloaded spectra: `~/Work/projects/hstica/finalrun/data_v23/optical_lit/`.
+DESI DR1: `get_desi.py` (run from optical_lit/desi/) fetches the healpix coadds
+for objects in desi_hits.json (found through NOIRLab Data Lab TAP, desi_dr1.zpix),
+keeps each target's B/R/Z spectrum and deletes the coadd; build_optical2.py joins
+the arms at their overlap midpoints (vacuum).
+
+CDS (SIMBAD, VizieR) has been degraded since 2026-11-09 by a security incident;
+the Harvard VizieR mirror (vizier.cfa.harvard.edu) works.  Marziani et al. (2003)
+(J/ApJS/145/199) has tables only, no spectra, and its redshifts are mostly 3 decimals.
 The narrow-line redshift fit used for overrides: `../fit_narrow_redshift.py`.

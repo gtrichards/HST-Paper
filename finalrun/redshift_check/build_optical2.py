@@ -99,6 +99,22 @@ for m in json.load(open(O2 + "/downloads.json")):
             add(row, lam, f, "%s (%s), air→vac, barycentric %+.1f km/s, file: %s" % (m["src"], m["meta"].get("dp_id", "")[:24], float(bc), str(hd0.get("OBJECT", "")).strip()), log)
     except Exception as ex_:
         log.append((row, "%s ERROR %s" % (m["src"], str(ex_)[:60]), 0))
+# --- DESI DR1 (main survey), extracted per target by data_v23/optical_lit/desi/get_desi.py.
+# Vacuum wavelengths; the B, R and Z arms overlap on a common grid, so they are
+# joined at the midpoint of each overlap (as for STIS echelle orders).
+for fn in sorted(glob.glob("/Users/gtr/Work/projects/hstica/finalrun/data_v23/optical_lit/desi/*_desi_*.fits")):
+    try:
+        h = fits.open(fn); row = int(h[0].header["ROW"]); parts = []
+        arms = [(np.asarray(h[a].data["WAVE"], float), np.where(np.asarray(h[a].data["IVAR"]) > 0, np.asarray(h[a].data["FLUX"], float), np.nan)) for a in ("B", "R", "Z")]
+        for k, (w, f) in enumerate(arms):
+            keep = np.ones(len(w), bool)
+            if k > 0: keep &= w >= 0.5 * (arms[k - 1][0][-1] + w[0])
+            if k < 2: keep &= w < 0.5 * (w[-1] + arms[k + 1][0][0])
+            parts.append((w[keep], f[keep]))
+        lam = np.concatenate([p_[0] for p_ in parts]); f = np.concatenate([p_[1] for p_ in parts])
+        add(row, lam, f, "DESI DR1 %s (z_DESI %.5f), vacuum" % (h[0].header.get("PROGRAM", ""), h[0].header.get("Z_DESI", float("nan"))), log)
+    except Exception as ex_:
+        log.append((-1, "DESI %s ERROR %s" % (os.path.basename(fn), str(ex_)[:60]), 0))
 json.dump(spec, open(S + "/zcheck/zcheck_spectra.json", "w"), separators=(",", ":"), allow_nan=False)
 json.dump(log, open(O2 + "/build2_log.json", "w"))
 print("added panels:", sum(x[2] for x in log), " from", len(log), "spectra; errors:", [x for x in log if "ERROR" in x[1]][:6])
