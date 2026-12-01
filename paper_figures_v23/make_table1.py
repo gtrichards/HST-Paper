@@ -61,8 +61,12 @@ def norm(name):
 #: The legacy compilation (HST_CIV_Sulentic2007_HSLA2018.csv, column z_src)
 #: records most individual literature redshifts as arXiv links.  Each was
 #: looked up (arXiv + doi.org) and is cited here by its refs.bib key.
-#: Zheng et al. (2019) supplies 16 objects and gets its own superscript (Z);
-#: the rest are listed object by object under L.
+#: Zheng et al. (2019, arXiv:1710.10703) supplied 16 objects in the legacy
+#: compilation, but it is a Milky Way absorption-line study whose target table
+#: copies catalogue redshifts -- not a redshift source (GTR, 2026-11-30).  Those
+#: objects now carry an override (code O) or, where the value equals NED's
+#: preferred redshift, are attributed to NED (code N).  The rest are listed
+#: object by object under L.
 ZHENG = "https://arxiv.org/pdf/1710.10703.pdf"
 LIT_CITE = {
     "https://arxiv.org/pdf/1506.00635.pdf": r"\citealt{Koch2015}",
@@ -92,7 +96,7 @@ def z_code(row):
     if leg == "NED":
         return "N"
     if leg == ZHENG:
-        return "Z"
+        return "N"                       # value = NED preferred; see ZHENG note
     return "L"                           # an individual literature value
 
 
@@ -120,7 +124,7 @@ def main():
     assert np.allclose(t.loc[other, "z"], t.loc[other, "best_z"], atol=5e-5)
 
     t["z_code"] = t.apply(z_code, axis=1)
-    t["z_src_text"] = np.where(t["z_code"].isin(["L", "Z"]), t["z_src_legacy"], "")
+    t["z_src_text"] = np.where(t["z_code"].isin(["L"]), t["z_src_legacy"], "")
     lit = t[t["z_code"] == "L"].sort_values("row_num")
     lit_note = "; ".join("\\#%d %s" % (r["row_num"], LIT_CITE[str(r["z_src_legacy"])])
                          for _, r in lit.iterrows())
@@ -394,7 +398,7 @@ def main():
                 r" continued vertically at its end point; objects beyond the end therefore have"
                 r" $D_{\rm C\,IV}<0$ (16 objects).") if EXTEND_CURVE else ""
     foot = r"""\enddata
-\tablenotetext{a}{Systemic redshift used in the fits, quoted to five decimals so that the \civ\ velocities are reproducible to $\sim$1.5\,km\,s$^{-1}$, well inside the 69\,km\,s$^{-1}$ quantisation; four decimals would cost up to 15\,km\,s$^{-1}$ at the low-redshift end. No superscript: \citet{WuShen2022} $Z_{\rm SYS}$ (%d objects); $^{\rm S}$: \citet{Sulentic2007} (%d); $^{\rm N}$: NED (%d); $^{\rm B}$: \citet{Barth2015} or \citet{Bentz2015} (%d); $^{\rm K}$: \citet{Kaspi2000} (%d); $^{\rm Z}$: \citet{Zheng2019} (%d); $^{\rm L}$: individual literature values (%d: %s); $^{\rm O}$: revised in this work, see \S2 (%d).}
+\tablenotetext{a}{Systemic redshift used in the fits, quoted to five decimals so that the \civ\ velocities are reproducible to $\sim$1.5\,km\,s$^{-1}$, well below a 69\,km\,s$^{-1}$ pixel; four decimals would cost up to 15\,km\,s$^{-1}$ at the low-redshift end. No superscript: \citet{WuShen2022} $Z_{\rm SYS}$ (%d objects); $^{\rm S}$: \citet{Sulentic2007} (%d); $^{\rm N}$: NED (%d); $^{\rm B}$: \citet{Barth2015} or \citet{Bentz2015} (%d); $^{\rm K}$: \citet{Kaspi2000} (%d); $^{\rm L}$: individual literature values (%d: %s); $^{\rm O}$: revised in this work, see \S2 (%d).}
 \tablenotetext{b}{Every instrument the archive holds for this object: C\,=\,COS, F\,=\,FOS, S\,=\,STIS, I\,=\,IUE. \textbf{Bold} marks the one the measurement was actually made from, under the single-visit policy (\S2); 135 objects have more than one, and the measured spectrum is not the only one available for 39\%% of them. Two bold letters denote two instruments joined (\S2). Where the adopted spectrum is not among those listed it is given in parentheses (\#452, an instrument-listing error). IUE data are treated exactly as the HST data are: \textbf{I} marks the 17 objects measured from IUE, and an unbolded I marks the other objects for which IUE data exist but the measurement came from elsewhere or could not be made. For four objects (\#5, \#45, \#260, \#313) the I is listed on the authority of this work rather than the input catalogue, which predates the retrieval of their IUE spectra.}
 \tablenotetext{c}{SDSS spectroscopic coverage: 1\,=\,SDSS spectrum available; 2\,=\,SDSS spectrum covers rest-frame Mg\,\textsc{ii}\,$\lambda2798$ [$3800\,\text{\AA}/(1+z) \leq 2798\,\text{\AA}$].}
 \tablenotetext{d}{Bitmask of catalog memberships Sul\,=\,1 (\citealt{Sulentic2007}; odd values are Sulentic objects); K00\,=\,2 (Kaspi+2000); B15\,=\,4 (Barth+2015); D15\,=\,8 (Du+2015); Be15\,=\,16 (Bentz \& Katz 2015); S16\,=\,32 (Shen+2016 SDSS-RM); NLS1\,=\,256 (Rakshit+2017); RK20\,=\,512 (Rakshit+2020 SDSS AGN catalog). Bits 64 (Matthews+2021) and 128 (Rankine+2020) are defined but set for no object here.}
@@ -406,7 +410,7 @@ def main():
 \end{deluxetable*}
 \end{longrotatetable}
 """ % ((n.get("", 0), n.get("S", 0), n.get("N", 0), n.get("B", 0),
-       n.get("K", 0), n.get("Z", 0), n.get("L", 0), lit_note, n.get("O", 0)) + (EXT_NOTE,))
+       n.get("K", 0), n.get("L", 0), lit_note, n.get("O", 0)) + (EXT_NOTE,))
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, "table1_master_sample_v23.tex")
