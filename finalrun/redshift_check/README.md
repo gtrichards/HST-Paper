@@ -54,3 +54,12 @@ CDS (SIMBAD, VizieR) has been degraded since 2026-11-09 by a security incident;
 the Harvard VizieR mirror (vizier.cfa.harvard.edu) works.  Marziani et al. (2003)
 (J/ApJS/145/199) has tables only, no spectra, and its redshifts are mostly 3 decimals.
 The narrow-line redshift fit used for overrides: `../fit_narrow_redshift.py`.
+
+## Boroson & Green (1992) PG spectra (checked 2026-12-03)
+NED's BG92 spectra are de-redshifted.  BG92 (p. 110-112) measured each redshift by
+fitting the upper half of [O III] 5007 (H-beta for eight objects with weak [O III],
+incl. PG 2112+059) and divided the wavelength scale by (1+z); [O III] does sit
+within ~35 km/s of rest in 9 of our 10 files.  But the z in their Table 1 is
+Schmidt & Green (1983), 3 decimals -- NOT the [O III] value used for the shift,
+which was never published.  So these spectra cannot test a redshift.  Scan:
+data_v23/optical_lit/papers/BG92.pdf (ADS).
