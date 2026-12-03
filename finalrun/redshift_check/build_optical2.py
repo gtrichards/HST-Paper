@@ -115,6 +115,22 @@ for fn in sorted(glob.glob("/Users/gtr/Work/projects/hstica/finalrun/data_v23/op
         add(row, lam, f, "DESI DR1 %s (z_DESI %.5f), vacuum" % (h[0].header.get("PROGRAM", ""), h[0].header.get("Z_DESI", float("nan"))), log)
     except Exception as ex_:
         log.append((-1, "DESI %s ERROR %s" % (os.path.basename(fn), str(ex_)[:60]), 0))
+# --- Herschel PACS [C II] 158 um (host-galaxy ISM; Fernandez-Ontiveros et al.
+# 2016, via NED), shown on a velocity axis like the H I panels.  PACS level-2
+# wavelengths are barycentric, in microns; rest 157.7409 um.  The 5x5-spaxel
+# ("u5x5") spectrum integrates the galaxy, so it measures the systemic velocity.
+FIR = {266: "/Users/gtr/Work/projects/hstica/finalrun/data_v23/optical_lit/ned/266_15.fits"}
+for row, fn in FIR.items():
+    try:
+        t = fits.open(fn)[1].data; w = np.asarray(t["wave"], float); fl = np.asarray(t["flux"], float)
+        z = rows[row]["z"]
+        dv = C * (w / (157.7409 * (1 + z)) - 1); s = (np.abs(dv) <= 1500) & np.isfinite(fl)
+        med = np.nanmedian(np.abs(fl[s])) or 1.0
+        spec[str(row)]["panels"].append({"line": "[C II] 158 \u00b5m", "hw": 1500, "src": "Herschel PACS 5x5 spaxels (Fernandez-Ontiveros et al. 2016, via NED), barycentric",
+            "v": [round(float(x), 1) for x in dv[s]], "f": [round(float(x / med), 3) for x in fl[s]]})
+        log.append((row, "Herschel PACS [C II]", 1))
+    except Exception as ex_:
+        log.append((row, "Herschel [C II] ERROR %s" % str(ex_)[:60], 0))
 json.dump(spec, open(S + "/zcheck/zcheck_spectra.json", "w"), separators=(",", ":"), allow_nan=False)
 json.dump(log, open(O2 + "/build2_log.json", "w"))
 print("added panels:", sum(x[2] for x in log), " from", len(log), "spectra; errors:", [x for x in log if "ERROR" in x[1]][:6])
