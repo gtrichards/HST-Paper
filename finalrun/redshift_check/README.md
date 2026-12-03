@@ -63,3 +63,13 @@ within ~35 km/s of rest in 9 of our 10 files.  But the z in their Table 1 is
 Schmidt & Green (1983), 3 decimals -- NOT the [O III] value used for the shift,
 which was never published.  So these spectra cannot test a redshift.  Scan:
 data_v23/optical_lit/papers/BG92.pdf (ADS).
+
+## UV multi-line fits for objects with no optical spectrum (2026-12-03)
+After build_spectra / build_optical / build_optical2, run
+`fit_uv_lines.py WD/zcheck 26 50 76 78 185 221 251 283 320 377 437 443 448 453 465 467`
+(the 16 objects with C III] and/or Mg II but no optical spectrum).  It overlays the
+fit (magenta) and marks the fitted peak; results in fit_uv_lines.json.
+Calibration (fit_uv_lines_calibration.json): the same fit on 143 objects with a
+good [O III] core gives peak minus [O III]: C III] FOS median -113 km/s (IQR
+-259..+46), STIS +99 (-101..+334); Mg II +43 (-54..+237).  So C III] tests a
+redshift only to ~450 km/s; Mg II to ~250 km/s.
