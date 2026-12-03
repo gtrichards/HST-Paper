@@ -99,7 +99,10 @@ for fj in sorted(glob.glob(S + "/optical/[0-9]*.json")):
             h = fits.open(fn)
             if isinstance(h[1] if len(h) > 1 else None, fits.BinTableHDU) and "VHELIO" in h[1].columns.names:
                 d = h[1].data; vh = np.asarray(d["VHELIO"], float); fl = np.asarray(d["FLUX"], float)
-                dv = C * (vh / C - z) / (1 + z); s = np.abs(dv) <= 1500
+                dv = C * (vh / C - z) / (1 + z)
+                # mask Milky Way H I (observed |v| < 200 km/s), which otherwise dominates the
+                # profile of a nearby galaxy and squashes it (NGC 3227, GTR 2026-12-03)
+                s = (np.abs(dv) <= 1500) & (np.abs(vh) > 200)
                 if s.sum() > 10:
                     med = np.nanmedian(np.abs(fl[s])) or 1.0
                     new.append({"line": "H I 21 cm", "hw": 1500, "src": src + " (radio)", "v": [round(float(x), 1) for x in dv[s]],

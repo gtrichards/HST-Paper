@@ -119,7 +119,8 @@ for fn in sorted(glob.glob("/Users/gtr/Work/projects/hstica/finalrun/data_v23/op
 # 2016, via NED), shown on a velocity axis like the H I panels.  PACS level-2
 # wavelengths are barycentric, in microns; rest 157.7409 um.  The 5x5-spaxel
 # ("u5x5") spectrum integrates the galaxy, so it measures the systemic velocity.
-FIR = {266: "/Users/gtr/Work/projects/hstica/finalrun/data_v23/optical_lit/ned/266_15.fits"}
+FIR = {266: "/Users/gtr/Work/projects/hstica/finalrun/data_v23/optical_lit/ned/266_15.fits",
+       168: "/Users/gtr/Work/projects/hstica/finalrun/data_v23/optical_lit/fir/168_NGC_3227:S:CII158.u5x5.fits"}
 for row, fn in FIR.items():
     try:
         t = fits.open(fn)[1].data; w = np.asarray(t["wave"], float); fl = np.asarray(t["flux"], float)
