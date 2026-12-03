@@ -73,3 +73,14 @@ Calibration (fit_uv_lines_calibration.json): the same fit on 143 objects with a
 good [O III] core gives peak minus [O III]: C III] FOS median -113 km/s (IQR
 -259..+46), STIS +99 (-101..+334); Mg II +43 (-54..+237).  So C III] tests a
 redshift only to ~450 km/s; Mg II to ~250 km/s.
+
+Model tests (2026-12-03, 125 calibration objects with C III] and [O III]; env
+switches UVFIT_SINGLE=1, UVFIT_FE3=1, default = two-Gaussian C III], no Fe III):
+- one vs two C III] Gaussians: BIC favours two in ~half; peaks differ >200 km/s
+  in 40/125; two gives the tighter FOS calibration (IQR 348 vs 428 km/s).
+- adding Fe III UV34 (fixed ratios, one shift/width): BIC worse for the
+  two-Gaussian model (median +11.5), no better calibration, and peaks become
+  less stable (>200 km/s model disagreement in 49/125).  Not adopted.
+Conclusion: the C III] peak is model-dependent at the 200-400 km/s level and is
+only a coarse (~500 km/s) redshift check; count it only where stable across
+models.  Mg II two-component is strongly favoured (BIC +43) and stable.

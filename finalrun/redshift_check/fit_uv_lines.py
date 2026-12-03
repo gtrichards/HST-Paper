@@ -40,12 +40,20 @@ REGIONS = {
 def build(reg):
     """Parameter layout: c0, c1, then (a, dv, sigma) per extra line, then core and broad."""
     comps = [(n, w, slo, shi) for n, w, slo, shi in reg["lines"]]
-    comps += [("core", reg["main"][0], 300, 2500), ("broad", reg["main"][0], 1500, 7000)]
+    # Fe III UV34 (1895.46, 1914.06, 1926.30; fixed ratio ~1 : 0.76 : 0.55, one
+    # shift and width) on the red side of C III] -- GTR 2026-12-03 test
+    if os.environ.get("UVFIT_FE3") and reg["lam0"] < 2000:
+        comps += [("Fe III", [(1895.46, 1.0), (1914.06, 0.76), (1926.30, 0.55)], 500, 3000)]
+    if os.environ.get("UVFIT_SINGLE"):
+        comps += [("core", reg["main"][0], 300, 7000)]                 # one Gaussian (test)
+    else:
+        comps += [("core", reg["main"][0], 300, 2500), ("broad", reg["main"][0], 1500, 7000)]
     def model(x, *p, parts=False):
         out = p[0] + p[1] * (x - reg["lam0"]) / 100.; k = 2; each = []
         for n, ws, _, _ in comps:
             a, dv, sg = p[k:k + 3]; k += 3
-            y = sum(gau(x, a / len(ws), w * (1 + dv / C), w * sg / C) for w in ws)
+            wl = [(w, 1.0) if not isinstance(w, tuple) else w for w in ws]; norm = sum(q for _, q in wl)
+            y = sum(gau(x, a * q / norm, w * (1 + dv / C), w * sg / C) for w, q in wl)
             each.append((n, y)); out = out + y
         return (out, each) if parts else out
     return comps, model
@@ -55,7 +63,7 @@ def fit_region(x, f, reg, rng):
     cont = np.nanmedian(f); pk = np.nanmax(f) - cont
     p0 = [cont, 0.]; lo = [-np.inf, -np.inf]; hi = [np.inf, np.inf]
     for n, ws, slo, shi in comps:
-        p0 += [max(pk, 1e-6) * (0.3 if n in ("Al III", "Si III]") else 0.6 if n == "core" else 0.4), 0., (slo + shi) / 3]
+        p0 += [max(pk, 1e-6) * (0.3 if n in ("Al III", "Si III]") else 0.1 if n == "Fe III" else 0.6 if n == "core" else 0.4), 0., (slo + shi) / 3]
         lo += [0., -3000., slo]; hi += [np.inf, 3000., shi]
     keep = np.isfinite(f)
     for _ in range(4):       # mask narrow absorption
@@ -110,7 +118,9 @@ for row in ROWS:
         p_["comps"] = [{"n": n, "y": rnd(cont + y)} for n, y in each]
         p_["fitpk"] = round(v0); p_["fitpk_err"] = None if not np.isfinite(ev) else round(ev)
         zfit = (1 + z) * (1 + v0 / C) - 1
-        out.setdefault(row, {})[p_["line"]] = {"dv": round(v0), "err": None if not np.isfinite(ev) else round(ev), "z": round(zfit, 6),
+        rr = (flux[s] - model(x[s], *pp))[keep]; nfree = len(pp)
+        bic = len(rr) * np.log(np.sum(rr ** 2) / len(rr)) + nfree * np.log(len(rr))
+        out.setdefault(row, {})[p_["line"]] = {"bic": float(bic), "n": int(len(rr)), "dv": round(v0), "err": None if not np.isfinite(ev) else round(ev), "z": round(zfit, 6),
                                                 "masked_px": int((~keep).sum()), "inst": inst}
         print("%3d %-24s %-6s %-4s peak %+5.0f ± %-4.0f km/s -> z %.5f  (z used %s; %d px masked)" % (
             row, r["name"][:24], p_["line"], inst, v0, ev, zfit, z, (~keep).sum()))
