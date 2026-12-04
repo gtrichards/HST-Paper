@@ -29,11 +29,27 @@ from astropy.coordinates import SkyCoord; import astropy.units as u
 from scipy.ndimage import uniform_filter1d
 mm=pd.read_csv("/Users/gtr/Work/git/HST-Paper/Data/master_catalog_v22.csv")
 mc=SkyCoord(mm.ra_deg.values*u.deg, mm.dec_deg.values*u.deg)
+_BL = [l for l in open("/Users/gtr/Work/projects/hstica/finalrun/data_v23/catalogs/BASS_DR2_table9.tsv") if not l.startswith("#") and l.strip()]
+_BH = _BL[0].rstrip("\n").split("\t"); _BR = [l.rstrip("\n").split("\t") for l in _BL[3:]]
+_BR = [r_ for r_ in _BR if r_[_BH.index("z")].strip()]
+_BC = SkyCoord(np.array([float(r_[_BH.index("RAJ2000")]) for r_ in _BR]) * u.deg, np.array([float(r_[_BH.index("DEJ2000")]) for r_ in _BR]) * u.deg)
+def bass_z(x):
+    s_ = x['des'][1:]; i_ = max(s_.find("+"), s_.find("-")); ra_, dec_ = s_[:i_], s_[i_:]
+    c_ = SkyCoord("%s:%s:%s %s:%s:%s" % (ra_[0:2], ra_[2:4], ra_[4:], dec_[0:3], dec_[3:5], dec_[5:]), unit=(u.hourangle, u.deg))
+    j_, sep_, _ = c_.match_to_catalog_sky(_BC)
+    return float(_BR[int(j_)][_BH.index("z")]) if sep_.arcsec < 5 else None
 def catz(x):
     # The catalog's redshift sources (Section 2.1): SDSS DR16Q (Wu & Shen), Sulentic+07, the RM compilations,
     # Kaspi+00, NED.  Values the legacy compilation copied from Zheng et al. (2019) are not primary
     # measurements, so for those objects the catalog takes NED's preferred redshift (GTR 2026-12-04).
-    if x['name'] in ZHENG and x.get('ned') and x['ned'].get('z'): return float(x['ned']['z'])
+    if x['name'] in ZHENG and x.get('ned') and x['ned'].get('z'):
+        zn = float(x['ned']['z'])
+        # NED's preferred value given to <= 3 decimals is a rounded number: use BASS DR2 (Koss et al. 2022)
+        # where the object is in it (GTR 2026-12-04)
+        if len(("%.6f" % zn).rstrip("0").split(".")[1]) <= 3:
+            zb = bass_z(x)
+            if zb is not None: return zb
+        return zn
     if x['name'] in set(mm.common_name): return float(mm.set_index('common_name').loc[x['name'],'best_z'])
     s=x['des'][1:]; i=max(s.find("+"),s.find("-")); ra,dec=s[:i],s[i:]
     c=SkyCoord("%s:%s:%s %s:%s:%s"%(ra[0:2],ra[2:4],ra[4:],dec[0:3],dec[3:5],dec[5:]),unit=(u.hourangle,u.deg))

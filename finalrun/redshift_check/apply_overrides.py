@@ -16,7 +16,7 @@ PREV = json.load(open(S + "/z_prev_revision.json")) if os.path.exists(S + "/z_pr
 def why(f):
     """Plain-language origin of the final redshift (GTR 2026-12-04)."""
     rule, ft, zc = f["rule"], f.get("fit"), f["z_cat"]
-    srcname = {"W": " (Wu & Shen 2022)", "S": " (Sulentic et al. 2007)", "N": " (NED preferred)", "B": " (RM compilation)", "K": " (Kaspi et al. 2000)", "L": " (literature value)"}.get(f.get("catsrc"), "")
+    srcname = {"W": " (Wu & Shen 2022)", "S": " (Sulentic et al. 2007)", "N": " (NED preferred)", "B": " (RM compilation)", "K": " (Kaspi et al. 2000)", "L": " (literature value)", "BASS": " (BASS DR2, Koss et al. 2022; NED gives only a rounded value)"}.get(f.get("catsrc"), "")
     cat = "the catalog value %.6f%s" % (zc, srcname)
     if rule.startswith("1c"):
         return ("Rule 1c: no line qualifies for our core fit and [O III] is wind-dominated; the Balmer-line peak "
