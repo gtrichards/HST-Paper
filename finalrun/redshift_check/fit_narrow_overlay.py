@@ -50,5 +50,14 @@ for row, o in rules.items():
         p["fitlabel"] = "our fit: core %+.0f km/s from Table 1" % pp[3]
         n += 1
         break
+# rule 1b: mark the peaks the rule used (velocities in the rule are from the catalog z)
+import re
+for row, o in rules.items():
+    if not o["rule"].startswith("1b") or str(row) not in spec: continue
+    z = rows[row]["z"]; voff = C * (o["z_cat"] - z) / (1 + z)
+    pk = {k: float(v) for k, v in re.findall(r"'([^']+)': (-?\d+)", o["rule"])}
+    for p in spec[str(row)]["panels"]:
+        if p["line"] in pk and ("lam" in p or p["src"] == "SDSS") and "Torrealba" not in p["src"] and "model" not in p:
+            p["fitpk"] = round(pk[p["line"]] + voff); p["fitpk_err"] = None; p["peakonly"] = True; p["fitlabel"] = "our peak"
 json.dump(spec, open(S + "/zcheck/zcheck_spectra.json", "w"), separators=(",", ":"), allow_nan=False)
 print("panels with our narrow-line fit:", n)

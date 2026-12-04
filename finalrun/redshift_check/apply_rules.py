@@ -14,6 +14,13 @@ Precedence:
      +/-2000 km/s of the catalog z; Torrealba et al. (2012) spectra excluded
      (uncertain zero point).  Adopted if > 138 km/s from the catalog.
      Candidates rejected on inspection (misfits) are listed in REJECT.
+  1b narrow-line peaks (GTR 2026-12-04) -- only where rule 1 has no qualifying
+     core fit: the [O III] 5007 peak (spectrum smoothed to ~150 km/s, peak
+     >= 5 sigma) agrees within 150 km/s with the H-beta or H-alpha peak; the
+     mean of the agreeing peaks is adopted if it lies more than 138 km/s
+     REDWARD of the catalog.  Never blueward: outflows add blueshifted [O III]
+     and pull the peak blueward of systemic, so a blueward peak is not evidence
+     that the catalog is too high.  Torrealba spectra excluded.
   4  otherwise the catalog value.
 Writes rules_final.json."""
 import json, csv, numpy as np, pandas as pd, warnings, sys; warnings.filterwarnings("ignore")
@@ -29,6 +36,30 @@ def catz(x):
     s=x['des'][1:]; i=max(s.find("+"),s.find("-")); ra,dec=s[:i],s[i:]
     c=SkyCoord("%s:%s:%s %s:%s:%s"%(ra[0:2],ra[2:4],ra[4:],dec[0:3],dec[3:5],dec[5:]),unit=(u.hourangle,u.deg))
     j,sep,_=c.match_to_catalog_sky(mc); return float(mm.best_z.iloc[int(j)])
+import itertools
+def _peak(p, z):
+    f = np.array([np.nan if x is None else x for x in p['f']], float)
+    lam = np.array(p['lam']) if 'lam' in p else 10 ** (p['l0'] + np.arange(len(f)) * p['step'])
+    v = C * (lam / (p['lam0'] * (1 + z)) - 1); s = np.isfinite(f); v, f = v[s], f[s]
+    if len(v) < 20 or 'Torrealba' in p['src']: return None
+    ch = np.median(np.diff(v)); k = max(1, int(round(150 / ch))); fs = uniform_filter1d(f, k); m = np.abs(v) < 1500
+    if m.sum() < 5: return None
+    i = np.argmax(np.where(m, fs, -np.inf))
+    if i <= 0 or i >= len(v) - 1: return None
+    out_ = np.abs(v) > 1500; base = np.median(fs[out_]) if out_.sum() > 5 else np.median(fs)
+    noise = 1.4826 * np.median(np.abs(np.diff(f))) / np.sqrt(2) / np.sqrt(k)
+    return (v[i], (fs[i] - base) / noise) if noise > 0 else None
+def peak_rule(r, zc):
+    got = {}
+    for p in sp[str(r)]['panels']:
+        if p['line'] in ('[O III] 5007', 'Hβ', 'Hα') and ('lam' in p or p['src'] == 'SDSS'):
+            q = _peak(p, zc)
+            if q and q[1] >= 5: got.setdefault(p['line'], []).append(q[0])
+    vals = {k: float(np.median(v)) for k, v in got.items()}
+    if '[O III] 5007' not in vals: return None
+    vo = vals['[O III] 5007']; grp = ['[O III] 5007'] + [k for k in ('Hβ', 'Hα') if k in vals and abs(vals[k] - vo) <= 150]
+    if len(grp) < 2: return None
+    return float(np.mean([vals[k] for k in grp])), grp, {k: round(v) for k, v in vals.items()}
 ZHENG={"RXS-J00057-5007","Mrk 1148","Mrk 1044","LB 1727","QSO J0623-6436","Mrk 1298","Mrk 1392","Mrk 290","Mrk 1513","LEDA 89176","2MASS J22484115-5109532","SWIFT J2325.6+2157","LEDA 2100384","2MASS J00505073+3536429","PDS 456"}
 ZHENG_PUB={"RXS-J00057-5007":(0.033446,"1988AJ.....95..284D"),"QSO J0623-6436":(0.128889,"1998A&A...333...48P"),"2MASS J22484115-5109532":(0.102433,"2022ApJS..261....2K (BASS DR2)")}
 FIR={"NGC 3227":0.003956,"NGC 4593":0.008444}
@@ -66,7 +97,11 @@ for r,x in sorted(d.items()):
     elif best and abs(best[1]['dv'])>138:
         if n in REJECT: zf,rule,note=zc,"4 catalog (rule-1 candidate rejected)","candidate %.6f (%+.0f, %s): %s"%(zcore,best[1]['dv'],best[2],REJECT[n])
         else: zf,rule=zcore,"1 narrow lines: %s core (%s)"%(best[3],best[2])
-    else: zf,rule=zc,"4 catalog"
+    else:
+        pr = peak_rule(r, zc) if not best else None
+        if pr and pr[0] > 138:
+            zf,rule=(1+zc)*(1+pr[0]/C)-1,"1b narrow-line peaks: %s (peaks %s km/s from the catalog)"%("+".join(pr[1]),pr[2])
+        else: zf,rule=zc,"4 catalog"
     out.append(dict(row=r,name=n,z_cat=zc,z_table1=x['z'],z_prev=x.get('z_rev'),z_final=round(zf,6),rule=rule,note=note,
                     fit=(dict(dv=round(best[1]['dv']),snr=round(best[1]['snr']),src=best[2],line=best[3]) if best else None)))
 for o in out:

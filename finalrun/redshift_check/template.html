@@ -222,7 +222,8 @@ function specBlock(r){
   if(has.ned) lg+='<span><i class="ned"></i>N: NED preferred today'+tag(dN)+'</span>';
   if(has.sdss) lg+='<span><i class="sdss"></i>P: SDSS pipeline'+tag(dP)+(same(dP,dN)&&!same(dP,0)?', = N':'')+'</span>';
   if(has.pub) lg+='<span><i class="pub"></i>other published values</span>';
-  if(sp.panels.some(p=>p.fitlabel)) lg+='<span><i style="border-top:2px solid #b0369c"></i>OUR narrow-line fit (magenta, on the [O III]/[O II] panel used by the rules): narrow Gaussian core + broad Gaussian wing + linear continuum; dotted = the two components; the tick marks the fitted core</span>';
+  if(sp.panels.some(p=>p.peakonly)) lg+='<span><i style="border-top:2px solid #b0369c"></i>magenta tick \u201cpeak\u201d: the line peak we measured (spectrum smoothed to ~150 km/s), used by rule 1b</span>';
+  if(sp.panels.some(p=>p.fitlabel&&!p.peakonly)) lg+='<span><i style="border-top:2px solid #b0369c"></i>OUR narrow-line fit (magenta, on the [O III]/[O II] panel used by the rules): narrow Gaussian core + broad Gaussian wing + linear continuum; dotted = the two components; the tick marks the fitted core</span>';
   if(sp.panels.some(p=>p.model&&!p.fitlabel)) lg+='<span><i style="border-top:2px solid #b0369c"></i>multi-line fit (magenta; dotted = components: Al III, Si III], C III] core and broad, or the Mg II doublet); the tick marks the fitted C III] / Mg II peak. Calibrated on 98 objects with [O III]: the C III] peak sits '+'about \u2212110 km/s (FOS) or +100 km/s (STIS) from systemic, scatter \u00b1250 km/s; Mg II +40 \u00b1150 km/s</span>';
   if(has.rev){ const dr=dvOf("rev"); lg+='<span><i class="rev"></i>FINAL z by the rules: '+Number(r.z_rev).toFixed(5)+' ('+(dr>0?'+':'')+Math.round(dr)+' km/s)</span>'; }
   if(has.prev){ const dp=dvOf("prev"); lg+='<span><i class="prev"></i>earlier revision (superseded): '+Number(r.z_prevrev).toFixed(5)+' ('+(dp>0?'+':'')+Math.round(dp)+' km/s)</span>'; }
@@ -273,9 +274,11 @@ function drawSpectra(row){
       (p.comps||[]).forEach(c=>curve(c.y,0.8,[2,2]));
       curve(p.model,1.5,[]);
       g.setLineDash([]);
-      if(p.fitpk!==undefined&&Math.abs(p.fitpk)<=hw){ const x=X(p.fitpk); g.strokeStyle=FIT; g.fillStyle=FIT; g.lineWidth=2.2;
+    }
+    if(p.fitpk!==undefined&&p.fitpk!==null){ const FIT="#b0369c";
+      if(Math.abs(p.fitpk)<=hw){ const x=X(p.fitpk); g.strokeStyle=FIT; g.fillStyle=FIT; g.lineWidth=2.2;
         g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+14); g.stroke(); g.textAlign=p.fitpk>0?"right":"left";
-        g.fillText("fit "+(p.fitpk>0?"+":"")+p.fitpk+(p.fitpk_err!==null&&p.fitpk_err!==undefined?"\u00b1"+p.fitpk_err:""),x+(p.fitpk>0?-4:4),T+24); }
+        g.fillText((p.peakonly?"peak ":"fit ")+(p.fitpk>0?"+":"")+p.fitpk+(p.fitpk_err!==null&&p.fitpk_err!==undefined?"\u00b1"+p.fitpk_err:""),x+(p.fitpk>0?-4:4),T+24); }
     }
   });
 }

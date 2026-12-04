@@ -17,6 +17,12 @@ def why(f):
     """Plain-language origin of the final redshift (GTR 2026-12-04)."""
     rule, ft, zc = f["rule"], f.get("fit"), f["z_cat"]
     cat = "the catalog value %.6f%s" % (zc, " (Wu & Shen 2022)" if f.get("catsrc") == "W" else "")
+    if rule.startswith("1b"):
+        grp, pk = rule.split(": ", 1)[1].split(" (peaks ", 1)
+        return ("Rule 1b (narrow-line peaks, redward only): no line qualifies for our core fit; the peaks of %s, "
+                "measured by us on the spectrum smoothed to ~150 km/s, agree within 150 km/s and their mean lies "
+                "more than two pixels redward of %s. All peaks, km/s from the catalog: %s"
+                % (grp.replace("+", ", "), cat, pk.rstrip(")").replace(" km/s from the catalog", "")))
     if rule.startswith("1"):
         return ("Rule 1 (narrow lines): the core of %s in the %s spectrum, as fitted by us (narrow Gaussian core "
                 "+ broad Gaussian wing + linear continuum; not a catalog or pipeline value), %+d km/s from %s "
