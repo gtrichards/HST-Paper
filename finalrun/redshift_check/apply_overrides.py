@@ -16,13 +16,16 @@ PREV = json.load(open(S + "/z_prev_revision.json")) if os.path.exists(S + "/z_pr
 def why(f):
     """Plain-language origin of the final redshift (GTR 2026-12-04)."""
     rule, ft, zc = f["rule"], f.get("fit"), f["z_cat"]
-    cat = "the catalog value %.6f%s" % (zc, " (Wu & Shen 2022)" if f.get("catsrc") == "W" else "")
+    srcname = {"W": " (Wu & Shen 2022)", "S": " (Sulentic et al. 2007)", "N": " (NED preferred)", "B": " (RM compilation)", "K": " (Kaspi et al. 2000)", "L": " (literature value)"}.get(f.get("catsrc"), "")
+    cat = "the catalog value %.6f%s" % (zc, srcname)
+    if rule.startswith("1c"):
+        return ("Rule 1c: no line qualifies for our core fit and [O III] is wind-dominated; the Balmer-line peak "
+                "lies within the red half of the [O III] profile and more than two pixels redward of %s, so the Balmer "
+                "peak is adopted. Our measurements (km/s from the catalog): %s." % (cat, rule.split(": ", 1)[1]))
     if rule.startswith("1b"):
-        grp, pk = rule.split(": ", 1)[1].split(" (peaks ", 1)
-        return ("Rule 1b (narrow-line peaks, redward only): no line qualifies for our core fit; the peaks of %s, "
-                "measured by us on the spectrum smoothed to ~150 km/s, agree within 150 km/s and their mean lies "
-                "more than two pixels redward of %s. All peaks, km/s from the catalog: %s"
-                % (grp.replace("+", ", "), cat, pk.rstrip(")").replace(" km/s from the catalog", "")))
+        return ("Rule 1b (lower bound): no line qualifies for our core fit; at least two of the [O III], H-beta and "
+                "H-alpha peaks are detected and all lie more than two pixels redward of %s, so the redshift is raised "
+                "to the lowest of them. Our measurements: %s." % (cat, rule.split(": ", 1)[1]))
     if rule.startswith("1"):
         return ("Rule 1 (narrow lines): the core of %s in the %s spectrum, as fitted by us (narrow Gaussian core "
                 "+ broad Gaussian wing + linear continuum; not a catalog or pipeline value), %+d km/s from %s "
@@ -30,17 +33,13 @@ def why(f):
     if rule.startswith("2"):
         what = "the host galaxy's published H I 21-cm redshift" if "H I" in rule else "the host galaxy's far-infrared lines (Herschel PACS)"
         return "Rule 2 (host gas): %s, more than two pixels from %s." % (what, cat)
-    if rule.startswith("3"):
-        src = rule.split("-> ", 1)[1]
-        return ("Rule 3: %s was copied by Zheng et al. (2019) and is not a measurement; replaced by %s."
-                % (cat, ("the narrow-line " + src + ", as fitted by us") if "core" in src else ("the published measurement " + src)))
     if "rejected" in rule:
         return ("Rule 4: %s is kept. Rule 1 proposed %s (red dashed line), rejected on inspection: %s"
                 % (cat, f["note"].split(":")[0].replace("candidate ", ""), f["note"].split(": ", 1)[1]))
     if "host gas agrees" in rule:
         return "Rule 4: %s is kept; the host galaxy's H I agrees with it within two pixels (host gas outranks the narrow lines)." % cat
     return ("Rule 4: %s is kept; %s" % (cat, ("our narrow-line core fit (%+d km/s, %s) is within two pixels of it." % (ft["dv"], ft["src"]))
-            if ft else "there is no qualifying narrow-line fit (S/N >= 10) to test it."))
+            if ft else "no line qualifies for our core fit, and the line peaks do not place it more than two pixels too low."))
 n = 0
 for r in rows:
     zt = r.get("z_table", r["z"]); r["z"] = zt; r["z_table"] = zt
@@ -53,6 +52,7 @@ for r in rows:
         except Exception: pass
     if r.get("pubs"):
         a = np.array([p["dv"] for p in r["pubs"]]); r.update(pub_lo=float(a.min()), pub_hi=float(a.max()), pub_med=float(np.median(a)))
+    r.pop("z_opt_lb", None); r.pop("z_opt_bal", None)
     r.pop("z_prevrev", None); r.pop("rule", None); r.pop("z_final", None); r.pop("final_why", None)
     if FINAL is not None:
         # GTR 2026-12-04: the final redshift comes from the rules (apply_rules.py),

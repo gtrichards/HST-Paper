@@ -86,7 +86,7 @@ tr.detail td{background:var(--paper);white-space:normal;padding:10px 14px 14px}
 .speclegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2);margin:2px 0 8px}
 .speclegend span{display:inline-flex;align-items:center;gap:6px}
 .speclegend i{display:inline-block;width:22px;height:0;border-top:2px solid var(--ink)}
-.speclegend i.ned{border-top:2px dashed var(--accent)} .speclegend i.rev{border-top:2px dashed var(--warn)} .speclegend i.sdss{border-top:2px dotted var(--ok)} .speclegend i.pub{border-top:1px solid var(--ink-3)} .speclegend i.prev{border-top:2px dotted #7c3aed} .speclegend i.rej{border-top:2px dashed #dc2626}
+.speclegend i.ned{border-top:2px dashed var(--accent)} .speclegend i.rev{border-top:2px dashed var(--warn)} .speclegend i.sdss{border-top:2px dotted var(--ok)} .speclegend i.pub{border-top:1px solid var(--ink-3)} .speclegend i.prev{border-top:2px dotted #7c3aed} .speclegend i.rej{border-top:2px dashed #dc2626} .speclegend i.optlb{border-top:3px solid #0d9488} .speclegend i.optbal{border-top:3px solid #ea580c}
 .specgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:12px}
 .specgrid figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:6px 6px 2px}
 .specgrid figcaption{font-size:.76rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
@@ -228,6 +228,7 @@ function specBlock(r){
   if(has.rev){ const dr=dvOf("rev"); lg+='<span><i class="rev"></i>FINAL z by the rules: '+Number(r.z_rev).toFixed(5)+' ('+(dr>0?'+':'')+Math.round(dr)+' km/s)</span>'; }
   if(has.prev){ const dp=dvOf("prev"); lg+='<span><i class="prev"></i>earlier revision (superseded): '+Number(r.z_prevrev).toFixed(5)+' ('+(dp>0?'+':'')+Math.round(dp)+' km/s)</span>'; }
   if(has.rej){ const dj=dvOf("rej"); lg+='<span><i class="rej"></i>rejected rule-1 candidate: '+Number(r.z_rejected).toFixed(5)+' ('+(dj>0?'+':'')+Math.round(dj)+' km/s); final = Table 1 (black)</span>'; }
+  if(has.optlb||has.optbal) lg+='<span style="width:100%;font-weight:700">Comparing rule options: '+(has.optlb?'<i class="optlb"></i>1b lower bound (lowest of the [O III], H\u03b2, H\u03b1 peaks) '+Number(r.z_opt_lb).toFixed(6)+' ('+(dvOf("optlb")>0?'+':'')+dvOf("optlb")+' km/s) ':'<i class="optlb"></i>1b: no change ')+'&nbsp; <i class="optbal"></i>1c Balmer peak within the [O III] red side '+Number(r.z_opt_bal).toFixed(6)+' ('+(dvOf("optbal")>0?'+':'')+dvOf("optbal")+' km/s)</span>';
   if(r.rule) lg+='<span>rule: '+esc(r.rule)+'</span>';
   lg+='</div>';
   const optical=sp.panels.some(p=>p.src==="SDSS"||p.lam||p.v);
@@ -254,12 +255,12 @@ function drawSpectra(row){
     for(let t=-hw;t<=hw;t+=step){ const x=X(t); g.beginPath(); g.moveTo(x,H-B); g.lineTo(x,H-B+3); g.stroke(); g.textAlign="center"; g.fillText((t/1000)+"k",x,H-6); }
     g.textAlign="right"; g.fillText(hi.toFixed(1),L-3,T+8); g.fillText(lo.toFixed(1),L-3,H-B);
     // candidates
-    const style={ours:[cssv("--ink"),[],1.6],ned:[cssv("--accent"),[5,3],1.4],sdss:[cssv("--ok"),[2,2],2.2],pub:[cssv("--ink-3"),[],0.8],rev:[cssv("--warn"),[7,3,2,3],2.0],prev:["#7c3aed",[2,3],2.0],rej:["#dc2626",[4,4],1.6]};
-    const order={pub:0,ned:1,sdss:2,rej:3,prev:4,ours:5,rev:6};
+    const style={ours:[cssv("--ink"),[],1.6],ned:[cssv("--accent"),[5,3],1.4],sdss:[cssv("--ok"),[2,2],2.2],pub:[cssv("--ink-3"),[],0.8],rev:[cssv("--warn"),[7,3,2,3],2.0],prev:["#7c3aed",[2,3],2.0],rej:["#dc2626",[4,4],1.6],optlb:["#0d9488",[],2.4],optbal:["#ea580c",[],2.4]};
+    const order={pub:0,ned:1,sdss:2,rej:3,prev:4,ours:5,rev:6,optlb:7,optbal:8};
     sp.cands.slice().sort((a,b)=>order[a.kind]-order[b.kind]).forEach(c=>{
       const st=style[c.kind]; g.strokeStyle=st[0]; g.fillStyle=st[0]; g.setLineDash(st[1]); g.lineWidth=st[2];
       if(Math.abs(c.dv)<=hw){ const x=X(c.dv); g.beginPath(); g.moveTo(x,T); g.lineTo(x,H-B); g.stroke(); }
-      else if(c.kind!=="pub"){ const x=c.dv>0?W-R-1:L+1, d=c.dv>0?-5:5; g.setLineDash([]); g.beginPath(); g.moveTo(x,T+4); g.lineTo(x+d,T); g.lineTo(x+d,T+8); g.closePath(); g.fill(); g.textAlign=c.dv>0?"right":"left"; g.fillText(({ned:"N ",sdss:"P ",rev:"final ",prev:"earlier ",rej:"rejected "}[c.kind]||"")+(c.dv>0?"+":"")+Math.round(c.dv),x+d*2,T+16); }
+      else if(c.kind!=="pub"){ const x=c.dv>0?W-R-1:L+1, d=c.dv>0?-5:5; g.setLineDash([]); g.beginPath(); g.moveTo(x,T+4); g.lineTo(x+d,T); g.lineTo(x+d,T+8); g.closePath(); g.fill(); g.textAlign=c.dv>0?"right":"left"; g.fillText(({ned:"N ",sdss:"P ",rev:"final ",prev:"earlier ",rej:"rejected ",optlb:"1b ",optbal:"1c "}[c.kind]||"")+(c.dv>0?"+":"")+Math.round(c.dv),x+d*2,T+16); }
     });
     g.setLineDash([]);
     // spectrum

@@ -75,6 +75,10 @@ for r in rows:
     # a redshift revised during the check (override not yet in Table 1)
     if r.get("z_rev") is not None:
         cands.append({"label": "revised z", "dv": round(C * (r["z_rev"] - z) / (1 + z)), "kind": "rev"})
+    if r.get("z_opt_lb") is not None:
+        cands.append({"label": "option 1b lower bound", "dv": round(C * (r["z_opt_lb"] - z) / (1 + z)), "kind": "optlb"})
+    if r.get("z_opt_bal") is not None:
+        cands.append({"label": "option 1c Balmer", "dv": round(C * (r["z_opt_bal"] - z) / (1 + z)), "kind": "optbal"})
     if r.get("z_rejected") is not None:
         cands.append({"label": "rejected candidate", "dv": round(C * (r["z_rejected"] - z) / (1 + z)), "kind": "rej"})
     if r.get("z_prevrev") is not None:

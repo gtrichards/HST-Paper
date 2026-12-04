@@ -2,14 +2,14 @@
 {
 "row": 1,
 "name": "RXS-J00057-5007",
-"z_cat": 0.0333,
+"z_cat": 0.033446,
 "z_table1": 0.0333,
 "z_prev": 0.033446,
 "z_final": 0.033446,
-"rule": "3 not a measurement -> 1988AJ.....95..284D",
+"rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 2,
@@ -55,7 +55,7 @@
 "src": "ESO UVES (ADP.2020-06-19T09:16:12.)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 5,
@@ -164,7 +164,7 @@
 "src": "UZC (Falco et al. 1999) (NED text; CGCG_",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 13,
@@ -206,11 +206,11 @@
 "z_cat": 0.08,
 "z_table1": 0.08,
 "z_prev": null,
-"z_final": 0.08,
-"rule": "4 catalog (no measurement found)",
+"z_final": 0.08052,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +144 km/s; [O III] peak -6, red half-maximum +478 (peaks {'[O III] 5007': -6, 'H\u03b2': 104, 'H\u03b1': 185})",
 "note": "",
 "fit": null,
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 16,
@@ -227,7 +227,7 @@
 "src": "LAMOST DR9 obsid 256701205",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 17,
@@ -268,7 +268,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "L"
+"catsrc": "S"
 },
 {
 "row": 20,
@@ -276,8 +276,8 @@
 "z_cat": 0.058,
 "z_table1": 0.058,
 "z_prev": null,
-"z_final": 0.058017,
-"rule": "3 not a measurement -> [O III] 5007 core (LAMOST DR9 obsid 491602063)",
+"z_final": 0.058,
+"rule": "4 catalog",
 "note": "",
 "fit": {
 "dv": 5,
@@ -285,24 +285,24 @@
 "src": "LAMOST DR9 obsid 491602063",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 21,
 "name": "Mrk 1148",
-"z_cat": 0.064,
+"z_cat": 0.064501,
 "z_table1": 0.064,
 "z_prev": 0.064336,
-"z_final": 0.064336,
-"rule": "3 not a measurement -> [O III] 5007 core (LAMOST DR9 obsid 285912185)",
+"z_final": 0.064501,
+"rule": "4 catalog",
 "note": "",
 "fit": {
-"dv": 95,
-"snr": 18,
+"dv": -47,
+"snr": 20,
 "src": "LAMOST DR9 obsid 285912185",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 22,
@@ -319,16 +319,16 @@
 "src": "ESO UVES (ADP.2020-06-19T09:31:36.)",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": ""
 },
 {
 "row": 23,
 "name": "2MASS J00534614+2232224",
 "z_cat": 0.1477439224844126,
 "z_table1": 0.1477439224844126,
-"z_prev": null,
-"z_final": 0.148276,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b1 (peaks {'[O III] 5007': 114, 'H\u03b2': 325, 'H\u03b1': 164} km/s from the catalog)",
+"z_prev": 0.148276,
+"z_final": 0.147744,
+"rule": "4 catalog",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -384,7 +384,7 @@
 "rule": "4 catalog (host gas agrees)",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 28,
@@ -396,7 +396,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 29,
@@ -505,7 +505,7 @@
 "src": "ESO UVES (ADP.2020-06-19T09:12:56.)",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 36,
@@ -679,7 +679,7 @@
 "src": "SDSS (via NED)",
 "line": "[O II] 3727"
 },
-"catsrc": "L"
+"catsrc": "S"
 },
 {
 "row": 49,
@@ -696,7 +696,7 @@
 "src": "SDSS (via NED)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 50,
@@ -730,19 +730,19 @@
 {
 "row": 52,
 "name": "Mrk 1044",
-"z_cat": 0.0161,
+"z_cat": 0.016451,
 "z_table1": 0.0161,
 "z_prev": 0.015811,
-"z_final": 0.015811,
-"rule": "3 not a measurement -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"z_final": 0.015809,
+"rule": "1 narrow lines: [O III] 5007 core (6dFGS (Jones et al. 2009))",
 "note": "",
 "fit": {
-"dv": -85,
-"snr": 17,
-"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"dv": -189,
+"snr": 16,
+"src": "6dFGS (Jones et al. 2009)",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 54,
@@ -759,7 +759,7 @@
 "src": "ESO XSHOOTER (ADP.2019-11-05T13:57:50.)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 55,
@@ -776,7 +776,7 @@
 "src": "ESO UVES (ADP.2020-06-19T15:26:46.)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 56,
@@ -812,7 +812,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 59,
@@ -921,19 +921,19 @@
 {
 "row": 67,
 "name": "LB 1727",
-"z_cat": 0.104,
+"z_cat": 0.1041,
 "z_table1": 0.104,
 "z_prev": null,
-"z_final": 0.104066,
-"rule": "3 not a measurement -> [O III] 5007 core (ESO XSHOOTER (ADP.2021-10-25T09:57:53.))",
+"z_final": 0.1041,
+"rule": "4 catalog",
 "note": "",
 "fit": {
-"dv": 18,
+"dv": -9,
 "snr": 29,
 "src": "ESO XSHOOTER (ADP.2021-10-25T09:57:53.)",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 68,
@@ -962,7 +962,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 70,
@@ -981,9 +981,9 @@
 "name": "IR0450-2958",
 "z_cat": 0.2855,
 "z_table1": 0.2855,
-"z_prev": null,
-"z_final": 0.286119,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2 (peaks {'[O III] 5007': 212, 'H\u03b2': 77} km/s from the catalog)",
+"z_prev": 0.286119,
+"z_final": 0.2855,
+"rule": "4 catalog",
 "note": "",
 "fit": null,
 "catsrc": "S"
@@ -1049,14 +1049,14 @@
 {
 "row": 77,
 "name": "QSO J0623-6436",
-"z_cat": 0.129,
+"z_cat": 0.128889,
 "z_table1": 0.129,
 "z_prev": 0.128889,
 "z_final": 0.128889,
-"rule": "3 not a measurement -> 1998A&A...333...48P",
+"rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 78,
@@ -1218,7 +1218,7 @@
 "src": "SDSS",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 94,
@@ -1235,7 +1235,7 @@
 "src": "DESI DR1 backup (z_DESI 0.10109)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": ""
 },
 {
 "row": 96,
@@ -1390,7 +1390,7 @@
 "src": "DESI DR1 bright (z_DESI 0.13270)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 109,
@@ -1557,7 +1557,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 129,
@@ -1591,7 +1591,7 @@
 "src": "SDSS",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 131,
@@ -1765,9 +1765,9 @@
 "name": "0959+68W1",
 "z_cat": 0.7713587521779437,
 "z_table1": 0.7713587521779437,
-"z_prev": null,
-"z_final": 0.772404,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2 (peaks {'[O III] 5007': 210, 'H\u03b2': 144} km/s from the catalog)",
+"z_prev": 0.772404,
+"z_final": 0.772211,
+"rule": "1b lower bound: lowest line peak +144 km/s (peaks {'[O III] 5007': 210, 'H\u03b2': 144})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -1778,11 +1778,11 @@
 "z_cat": 0.3270439904371061,
 "z_table1": 0.329,
 "z_prev": 0.327044,
-"z_final": 0.327044,
-"rule": "4 catalog",
+"z_final": 0.329685,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +597 km/s; [O III] peak -120, red half-maximum +916 (peaks {'[O III] 5007': -120, 'H\u03b2': 643, 'H\u03b1': 551})",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 153,
@@ -1828,7 +1828,7 @@
 "src": "6dFGS (Jones et al. 2009)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 158,
@@ -1903,7 +1903,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 166,
@@ -1920,7 +1920,7 @@
 "src": "ESO XSHOOTER (ADP.2020-03-05T11:00:35.)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 167,
@@ -1961,9 +1961,9 @@
 "name": "2MASS J10233966+5233496",
 "z_cat": 0.1356801793143951,
 "z_table1": 0.1356801793143951,
-"z_prev": null,
-"z_final": 0.136674,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2+H\u03b1 (peaks {'[O III] 5007': 176, 'H\u03b2': 317, 'H\u03b1': 294} km/s from the catalog)",
+"z_prev": 0.136674,
+"z_final": 0.136838,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +306 km/s; [O III] peak +176, red half-maximum +452 (peaks {'[O III] 5007': 176, 'H\u03b2': 317, 'H\u03b1': 294})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -2157,7 +2157,7 @@
 "src": "SDSS",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 188,
@@ -2244,7 +2244,7 @@
 "src": "SDSS",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 195,
@@ -2295,16 +2295,16 @@
 "src": "SDSS DR18 spec-0951-52398-0129",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "B"
 },
 {
 "row": 199,
 "name": "Ton 1388",
 "z_cat": 0.1754931152427492,
 "z_table1": 0.1754931152427492,
-"z_prev": null,
-"z_final": 0.176799,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2+H\u03b1 (peaks {'[O III] 5007': 338, 'H\u03b2': 342, 'H\u03b1': 319} km/s from the catalog)",
+"z_prev": 0.176799,
+"z_final": 0.176744,
+"rule": "1b lower bound: lowest line peak +319 km/s (peaks {'[O III] 5007': 338, 'H\u03b2': 342, 'H\u03b1': 319})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -2409,19 +2409,19 @@
 {
 "row": 211,
 "name": "Mrk 1298",
-"z_cat": 0.06,
+"z_cat": 0.059801,
 "z_table1": 0.06,
 "z_prev": 0.060428,
-"z_final": 0.060428,
-"rule": "3 not a measurement -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"z_final": 0.060427,
+"rule": "1 narrow lines: [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
 "note": "",
 "fit": {
-"dv": 121,
-"snr": 17,
+"dv": 177,
+"snr": 19,
 "src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 214,
@@ -2457,9 +2457,9 @@
 "name": "LBQS1132-0302",
 "z_cat": 0.236,
 "z_table1": 0.236,
-"z_prev": null,
-"z_final": 0.236736,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2+H\u03b1 (peaks {'[O III] 5007': 205, 'H\u03b2': 142, 'H\u03b1': 188} km/s from the catalog)",
+"z_prev": 0.236736,
+"z_final": 0.236586,
+"rule": "1b lower bound: lowest line peak +142 km/s (peaks {'[O III] 5007': 205, 'H\u03b2': 142, 'H\u03b1': 188})",
 "note": "",
 "fit": null,
 "catsrc": "S"
@@ -2470,8 +2470,8 @@
 "z_cat": 1.0295869526141592,
 "z_table1": 1.029586952614159,
 "z_prev": null,
-"z_final": 1.029587,
-"rule": "4 catalog",
+"z_final": 1.030558,
+"rule": "1b lower bound: lowest line peak +143 km/s (peaks {'[O III] 5007': 838, 'H\u03b2': 143})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -2738,7 +2738,7 @@
 "src": "1980A+AS...40..295H (NED text; NGC_4051)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 238,
@@ -2801,7 +2801,7 @@
 "src": "LAMOST DR9 obsid 743212171",
 "line": "[O III] 5007"
 },
-"catsrc": "S"
+"catsrc": ""
 },
 {
 "row": 244,
@@ -2963,9 +2963,9 @@
 "name": "3C 273",
 "z_cat": 0.1583,
 "z_table1": 0.1583,
-"z_prev": null,
-"z_final": 0.158873,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2 (peaks {'[O III] 5007': 152, 'H\u03b2': 144, 'H\u03b1': -408} km/s from the catalog)",
+"z_prev": 0.158873,
+"z_final": 0.1583,
+"rule": "4 catalog",
 "note": "",
 "fit": null,
 "catsrc": "S"
@@ -2975,12 +2975,12 @@
 "name": "2MASS J12305003+0115226",
 "z_cat": 0.117,
 "z_table1": 0.117,
-"z_prev": null,
-"z_final": 0.117618,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2+H\u03b1 (peaks {'[O III] 5007': 112, 'H\u03b2': 187, 'H\u03b1': 199} km/s from the catalog)",
+"z_prev": 0.117618,
+"z_final": 0.117719,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +193 km/s; [O III] peak +112, red half-maximum +457 (peaks {'[O III] 5007': 112, 'H\u03b2': 187, 'H\u03b1': 199})",
 "note": "",
 "fit": null,
-"catsrc": "L"
+"catsrc": "S"
 },
 {
 "row": 259,
@@ -3021,7 +3021,7 @@
 "src": "SDSS (via NED)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 263,
@@ -3185,12 +3185,12 @@
 "name": "Mrk 231",
 "z_cat": 0.04147,
 "z_table1": 0.04147,
-"z_prev": null,
-"z_final": 0.042107,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b1 (peaks {'[O III] 5007': 148, 'H\u03b1': 218, 'H\u03b2': 335} km/s from the catalog)",
+"z_prev": 0.042107,
+"z_final": 0.042431,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +277 km/s; [O III] peak +138, red half-maximum +612 (peaks {'[O III] 5007': 148, 'H\u03b1': 218, 'H\u03b2': 335})",
 "note": "",
 "fit": null,
-"catsrc": "L"
+"catsrc": "S"
 },
 {
 "row": 280,
@@ -3215,8 +3215,8 @@
 "z_cat": 0.4761056550203191,
 "z_table1": 0.4761056550203191,
 "z_prev": null,
-"z_final": 0.476106,
-"rule": "4 catalog",
+"z_final": 0.477118,
+"rule": "1b lower bound: lowest line peak +206 km/s (peaks {'[O III] 5007': 1170, 'H\u03b2': 206})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -3260,7 +3260,7 @@
 "src": "SDSS",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 287,
@@ -3331,8 +3331,8 @@
 "z_cat": 0.463691899536254,
 "z_table1": 0.463691899536254,
 "z_prev": null,
-"z_final": 0.463692,
-"rule": "4 catalog",
+"z_final": 0.465261,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +321 km/s; [O III] peak -96, red half-maximum +525 (peaks {'[O III] 5007': -96, 'H\u03b2': 321})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -3355,8 +3355,8 @@
 "z_cat": 0.225,
 "z_table1": 0.225,
 "z_prev": null,
-"z_final": 0.225,
-"rule": "4 catalog",
+"z_final": 0.226755,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +429 km/s; [O III] peak -222, red half-maximum +538 (peaks {'[O III] 5007': -222, 'H\u03b2': 406, 'H\u03b1': 453})",
 "note": "",
 "fit": null,
 "catsrc": "S"
@@ -3395,9 +3395,9 @@
 "name": "TON156",
 "z_cat": 0.5496371458213126,
 "z_table1": 0.5496371458213126,
-"z_prev": null,
-"z_final": 0.550468,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2 (peaks {'[O III] 5007': 125, 'H\u03b2': 197} km/s from the catalog)",
+"z_prev": 0.550468,
+"z_final": 0.550655,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +197 km/s; [O III] peak +125, red half-maximum +539 (peaks {'[O III] 5007': 125, 'H\u03b2': 197})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -3441,7 +3441,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 302,
@@ -3458,7 +3458,7 @@
 "src": "6dFGS (Jones et al. 2009)",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 305,
@@ -3482,9 +3482,9 @@
 "name": "PG1333+176",
 "z_cat": 0.5527732016129306,
 "z_table1": 0.5527732016129306,
-"z_prev": null,
-"z_final": 0.553863,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2 (peaks {'[O III] 5007': 209, 'H\u03b2': 212} km/s from the catalog)",
+"z_prev": 0.553863,
+"z_final": 0.553872,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +212 km/s; [O III] peak +209, red half-maximum +485 (peaks {'[O III] 5007': 209, 'H\u03b2': 212})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -3610,7 +3610,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 320,
@@ -3630,8 +3630,8 @@
 "z_cat": 0.1509130171767141,
 "z_table1": 0.1509130171767141,
 "z_prev": null,
-"z_final": 0.150913,
-"rule": "4 catalog",
+"z_final": 0.15146,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +142 km/s; [O III] peak +47, red half-maximum +323 (peaks {'[O III] 5007': 47, 'H\u03b2': 188, 'H\u03b1': 96})",
 "note": "",
 "fit": null,
 "catsrc": "W"
@@ -3751,11 +3751,11 @@
 "z_cat": 0.1633,
 "z_table1": 0.164,
 "z_prev": 0.1633,
-"z_final": 0.1633,
-"rule": "4 catalog",
+"z_final": 0.165463,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +558 km/s; [O III] peak +154, red half-maximum +846 (peaks {'[O III] 5007': 167, 'H\u03b2': 563, 'H\u03b1': 552})",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 332,
@@ -3927,7 +3927,7 @@
 "src": "SDSS",
 "line": "[O III] 5007"
 },
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 345,
@@ -3944,7 +3944,7 @@
 "src": "LAMOST DR9 obsid 456713032",
 "line": "[O III] 5007"
 },
-"catsrc": "L"
+"catsrc": "K"
 },
 {
 "row": 346,
@@ -4256,7 +4256,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 377,
@@ -4268,7 +4268,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "L"
 },
 {
 "row": 378,
@@ -4372,24 +4372,24 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 386,
 "name": "Mrk 1392",
-"z_cat": 0.0359,
+"z_cat": 0.035884,
 "z_table1": 0.0359,
 "z_prev": 0.036005,
-"z_final": 0.036005,
-"rule": "3 not a measurement -> [O III] 5007 core (SDSS (via NED))",
+"z_final": 0.035884,
+"rule": "4 catalog",
 "note": "",
 "fit": {
-"dv": 30,
+"dv": 35,
 "snr": 21,
 "src": "SDSS (via NED)",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 387,
@@ -4498,19 +4498,19 @@
 {
 "row": 395,
 "name": "Mrk 290",
-"z_cat": 0.0302,
+"z_cat": 0.030227,
 "z_table1": 0.0302,
 "z_prev": 0.030485,
-"z_final": 0.030485,
-"rule": "3 not a measurement -> [O III] 5007 core (SDSS (via NED))",
+"z_final": 0.030227,
+"rule": "4 catalog",
 "note": "",
 "fit": {
-"dv": 83,
+"dv": 75,
 "snr": 24,
 "src": "SDSS (via NED)",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 397,
@@ -4522,7 +4522,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "B"
 },
 {
 "row": 399,
@@ -4638,7 +4638,7 @@
 "src": "SDSS (via NED)",
 "line": "[O III] 5007"
 },
-"catsrc": "S"
+"catsrc": "B"
 },
 {
 "row": 410,
@@ -4650,7 +4650,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "B"
 },
 {
 "row": 411,
@@ -4744,7 +4744,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 422,
@@ -4785,7 +4785,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "W"
 },
 {
 "row": 427,
@@ -4819,7 +4819,7 @@
 "src": "LAMOST DR9 obsid 585108110",
 "line": "[O III] 5007"
 },
-"catsrc": "K"
+"catsrc": "B"
 },
 {
 "row": 429,
@@ -4886,10 +4886,10 @@
 "z_table1": 0.185,
 "z_prev": null,
 "z_final": 0.185,
-"rule": "4 catalog (no measurement found)",
+"rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 437,
@@ -4908,9 +4908,9 @@
 "name": "3C390.3",
 "z_cat": 0.0555,
 "z_table1": 0.0555,
-"z_prev": null,
-"z_final": 0.056884,
-"rule": "1b narrow-line peaks: [O III] 5007+H\u03b2+H\u03b1 (peaks {'[O III] 5007': 381, 'H\u03b2': 509, 'H\u03b1': 289} km/s from the catalog)",
+"z_prev": 0.056884,
+"z_final": 0.056517,
+"rule": "1b lower bound: lowest line peak +289 km/s (peaks {'[O III] 5007': 381, 'H\u03b2': 509, 'H\u03b1': 289})",
 "note": "",
 "fit": null,
 "catsrc": "S"
@@ -4954,7 +4954,7 @@
 "src": "6dFGS (Jones et al. 2009)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 443,
@@ -4995,7 +4995,7 @@
 "src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 446,
@@ -5012,7 +5012,7 @@
 "src": "6dFGS (Jones et al. 2009)",
 "line": "[O III] 5007"
 },
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 447,
@@ -5029,7 +5029,7 @@
 "src": "HST STIS G430L (100 s)",
 "line": "[O III] 5007"
 },
-"catsrc": "S"
+"catsrc": "B"
 },
 {
 "row": 448,
@@ -5063,36 +5063,36 @@
 {
 "row": 450,
 "name": "Mrk 1513",
-"z_cat": 0.062,
+"z_cat": 0.063294,
 "z_table1": 0.062,
 "z_prev": 0.063136,
-"z_final": 0.063136,
-"rule": "2 host gas: H I (published)",
+"z_final": 0.063294,
+"rule": "4 catalog (host gas agrees)",
 "note": "",
 "fit": {
-"dv": 313,
-"snr": 29,
+"dv": -53,
+"snr": 27,
 "src": "LAMOST DR9 obsid 372512068",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 451,
 "name": "LEDA 89176",
-"z_cat": 0.059,
+"z_cat": 0.058561,
 "z_table1": 0.059,
 "z_prev": 0.059236,
-"z_final": 0.059236,
-"rule": "3 not a measurement -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"z_final": 0.059233,
+"rule": "1 narrow lines: [O III] 5007 core (6dFGS (Jones et al. 2009))",
 "note": "",
 "fit": {
-"dv": 67,
-"snr": 23,
-"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"dv": 190,
+"snr": 20,
+"src": "6dFGS (Jones et al. 2009)",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 452,
@@ -5174,7 +5174,7 @@
 "rule": "4 catalog (host gas agrees)",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 459,
@@ -5194,11 +5194,11 @@
 "z_cat": 0.1,
 "z_table1": 0.1,
 "z_prev": 0.102433,
-"z_final": 0.102433,
-"rule": "3 not a measurement -> 2022ApJS..261....2K (BASS DR2)",
+"z_final": 0.1,
+"rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 461,
@@ -5256,7 +5256,7 @@
 "rule": "4 catalog (host gas agrees)",
 "note": "",
 "fit": null,
-"catsrc": "N"
+"catsrc": "S"
 },
 {
 "row": 465,
@@ -5305,8 +5305,8 @@
 "z_cat": 0.12,
 "z_table1": 0.12,
 "z_prev": 0.120289,
-"z_final": 0.120289,
-"rule": "3 not a measurement -> [O III] 5007 core (LAMOST DR9 obsid 60207196)",
+"z_final": 0.12,
+"rule": "4 catalog",
 "note": "",
 "fit": {
 "dv": 77,
@@ -5314,7 +5314,7 @@
 "src": "LAMOST DR9 obsid 60207196",
 "line": "[O III] 5007"
 },
-"catsrc": "Z"
+"catsrc": "N"
 },
 {
 "row": 470,
@@ -5360,7 +5360,7 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "O"
+"catsrc": "S"
 },
 {
 "row": 473,
