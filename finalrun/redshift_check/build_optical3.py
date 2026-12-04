@@ -45,9 +45,16 @@ def numeric(path):
     return np.array([r[:n] for r in rowsd])
 
 log = []; added = {}
+_before = {k: " | ".join(p["src"] for p in v["panels"]) for k, v in spec.items()}   # FITS-era sources
+def has_ref(row, ref):
+    """The same paper's spectrum already on the page from NED's FITS copy: skip
+    the text copy.  Compared with the panels present BEFORE this step, so two
+    text files from one paper (e.g. a nuclear and an integrated spectrum) both stay."""
+    return ref.replace("+", "&") in _before[str(row)] or ref in _before[str(row)]
 for m in man:
     row, rel = m["row"], m["rel"]; ref = rel.split("/")[1]; fname = rel.split("/")[-1]
     if ref in SKIP_REFS or any(t in fname for t in SKIP_TAGS) or str(row) not in spec: continue
+    if ":HI:" not in fname and has_ref(row, ref): log.append((row, rel, "duplicate of FITS (skipped)")); continue
     try:
         a = numeric(D + m["file"])
         if a is None or a.shape[1] < 2 or len(a) < 20: continue
@@ -77,6 +84,32 @@ for m in man:
             added[row] = added.get(row, 0) + len(got); log.append((row, rel, "observed", len(got)))
     except Exception as ex:
         log.append((row, rel, "ERROR", str(ex)[:60]))
+# Rest-frame files at very low redshift.  The frame test compares line strength
+# at our z and at z = 0; below cz ~ 1500 km/s the two windows overlap and it
+# cannot tell them apart (NGC 4395, z = 0.0008: two de-redshifted spectra put
+# every line at -cz).  For such objects, fit [O III] 5007 / H-alpha in each
+# literature source and drop the source if its lines sit within 100 km/s of -cz.
+from scipy.optimize import curve_fit
+def _core(p, z):
+    lam = np.array(p["lam"]); f = np.array([np.nan if q is None else q for q in p["f"]], float)
+    v = C * (lam / (p["lam0"] * (1 + z)) - 1); s = np.isfinite(f); v, f = v[s], f[s]
+    if len(v) < 15: return None
+    g = lambda x, c0, a, mu, sg: c0 + a * np.exp(-0.5 * ((x - mu) / sg) ** 2)
+    i = np.argmax(f)
+    try: pp, _ = curve_fit(g, v, f, p0=[np.median(f), f[i] - np.median(f), v[i], 100], maxfev=20000); return pp[2]
+    except Exception: return None
+for row, r_ in rows.items():
+    cz = C * r_["z"]
+    if cz > 1500 or str(row) not in spec: continue
+    srcs = {}
+    for p in spec[str(row)]["panels"]:
+        if "lam" in p and p["line"] in ("[O III] 5007", "Hα"):
+            c = _core(p, r_["z"])
+            if c is not None: srcs.setdefault(p["src"].split(",")[0].split(" (NED")[0], []).append(c)
+    for s_, cs in srcs.items():
+        if abs(np.median(cs) + cz) < 100:
+            spec[str(row)]["panels"] = [p for p in spec[str(row)]["panels"] if not ("lam" in p and p["src"].split(",")[0].split(" (NED")[0] == s_)]
+            log.append((row, s_, "rest (excluded, low-z test)"))
 json.dump(spec, open(S + "/zcheck/zcheck_spectra.json", "w"), separators=(",", ":"), allow_nan=False)
 json.dump(log, open(S + "/optical2/build3_log.json", "w"))
 from collections import Counter
