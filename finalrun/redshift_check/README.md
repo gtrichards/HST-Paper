@@ -95,3 +95,15 @@ ned_txt_manifest.json) and read by build_optical3.py (run after build_optical2,
 before fit_uv_lines).  Result: 108 objects gain panels; 345/366 with optical/H I.
 Torrealba+2012 wavelength zero point: vs SDSS (1 object) -151 km/s, vs 3C 273
 -114 km/s -- treat Torrealba [O III] offsets as uncertain by ~100-150 km/s.
+
+## Redshift rules and full rebuild order (2026-12-04)
+apply_rules.py decides every final redshift (rules 1-4; see its docstring) and
+writes rules_final.json; ica/redshift_overrides.csv is generated from it.
+Rebuild, from the work directory WD:
+  apply_overrides.py WD/zcheck      (Table 1 z, final z, earlier revision, origin text)
+  build_spectra.py WD/zcheck; build_optical.py WD; build_optical2.py WD; build_optical3.py WD
+  fit_uv_lines.py WD/zcheck <16 UV-only rows>
+  fit_narrow_overlay.py WD          (our [O III]/[O II] fit, drawn in magenta)
+  run_page_test.py WD/zcheck <rows> (builds redshift_check.html and tests it)
+Lines on the page: black = Table 1; amber = final (rules); purple dotted = earlier
+revision; red dashed = rejected rule-1 candidate; magenta = our fits.
