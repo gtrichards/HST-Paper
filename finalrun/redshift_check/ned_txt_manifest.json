@@ -1,0 +1,3788 @@
+[
+{
+"row": 3,
+"rel": "1992/1992ApJS...80..109B/PG_0003+158:S:B_V:bg1992.txt",
+"file": "003__1992__1992ApJS...80..109B__PG_0003+158:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 4,
+"rel": "1989/1989AJ.....98..524H/MRK_0335:S:HI:h1989.txt",
+"file": "004__1989__1989AJ.....98..524H__MRK_0335:S:HI:h1989.txt",
+"ok": true
+},
+{
+"row": 4,
+"rel": "1992/1992ApJS...80..109B/PG_0003+199:S:B_V:bg1992.txt",
+"file": "004__1992__1992ApJS...80..109B__PG_0003+199:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 5,
+"rel": "1992/1992ApJS...80..109B/PG_0007+106:S:B_V:bg1992.txt",
+"file": "005__1992__1992ApJS...80..109B__PG_0007+106:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 5,
+"rel": "2012/2012RMxAA..48....9T/HB89_0007+106:S:HB:tcc2012.txt",
+"file": "005__2012__2012RMxAA..48....9T__HB89_0007+106:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 5,
+"rel": "2012/2012RMxAA..48....9T/HB89_0007+106:S:MgII:tcc2012.txt",
+"file": "005__2012__2012RMxAA..48....9T__HB89_0007+106:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 6,
+"rel": "2009/2009MNRAS.399..683J/2/6dFJ0012241-102226:S:VR:j2009.txt",
+"file": "006__2009__2009MNRAS.399..683J__2__6dFJ0012241-102226:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 11,
+"rel": "1992/1992ApJS...80..109B/PG_0026+129:S:B_V:bg1992.txt",
+"file": "011__1992__1992ApJS...80..109B__PG_0026+129:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 12,
+"rel": "2000/2000UZC...C......0F/00/CGCG_0033.7+4524:S:UBVR:f2000.txt",
+"file": "012__2000__2000UZC...C......0F__00__CGCG_0033.7+4524:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 13,
+"rel": "1999/1999A+AS..134..483H/HS_0033+4300:S:Opt:H1999.txt",
+"file": "013__1999__1999A+AS..134..483H__HS_0033+4300:S:Opt:H1999.txt",
+"ok": true
+},
+{
+"row": 14,
+"rel": "2009/2009MNRAS.399..683J/2/6dFJ0039159-511702:S:VR:j2009.txt",
+"file": "014__2009__2009MNRAS.399..683J__2__6dFJ0039159-511702:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 21,
+"rel": "1992/1992ApJS...80..109B/PG_0049+171:S:B_V:bg1992.txt",
+"file": "021__1992__1992ApJS...80..109B__PG_0049+171:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "1992/1992ApJS...80..109B/PG_0050+124:S:B_V:bg1992.txt",
+"file": "022__1992__1992ApJS...80..109B__PG_0050+124:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2000/2000ApJS..126..331J/CGPG_0051.0+1225:S:Opt:j2000_c.txt",
+"file": "022__2000__2000ApJS..126..331J__CGPG_0051.0+1225:S:Opt:j2000_c.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2000/2000ApJS..126..331J/CGPG_0051.0+1225:S:Opt:j2000_i.txt",
+"file": "022__2000__2000ApJS..126..331J__CGPG_0051.0+1225:S:Opt:j2000_i.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2005/2005ApJS..160..149S/UGC_00545:S:HI:shg2005.txt",
+"file": "022__2005__2005ApJS..160..149S__UGC_00545:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2008/2008ApJS..178..280B/UGC_00545:S:FIR:b2008.txt",
+"file": "022__2008__2008ApJS..178..280B__UGC_00545:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:CII158.3x3.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:CII158.c.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:CII158.u5x5.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:OI63.3x3.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:OI63.c.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:OI63.u5x5.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:OIII88.3x3.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:OIII88.c.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 22,
+"rel": "2016/2016ApJS..226...19F/I_Zw_1:S:OIII88.u5x5.txt",
+"file": "022__2016__2016ApJS..226...19F__I_Zw_1:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 24,
+"rel": "1992/1992ApJS...80..109B/PG_0052+251:S:B_V:bg1992.txt",
+"file": "024__1992__1992ApJS...80..109B__PG_0052+251:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 25,
+"rel": "2010/2010MNRAS.402.2441D/HB89_0054+144:S:Opt:d2010.txt",
+"file": "025__2010__2010MNRAS.402.2441D__HB89_0054+144:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "1979/1979A+A....75...19B/MRK_0352:S:HI:bcf1979.txt",
+"file": "027__1979__1979A+A....75...19B__MRK_0352:S:HI:bcf1979.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "1989/1989AJ.....98..524H/MRK_0352:S:HI:h1989.txt",
+"file": "027__1989__1989AJ.....98..524H__MRK_0352:S:HI:h1989.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "2000/2000UZC...C......0F/00/CGCG_0057.1+3133:S:UBVR:f2000.txt",
+"file": "027__2000__2000UZC...C......0F__00__CGCG_0057.1+3133:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "2005/2005ApJS..160..149S/AGC_100701:S:HI:shg2005.txt",
+"file": "027__2005__2005ApJS..160..149S__AGC_100701:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "2011/2011AJ....142..170H/A10/AGC_100701:S:HI:hgm2011.txt",
+"file": "027__2011__2011AJ....142..170H__A10__AGC_100701:S:HI:hgm2011.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "2015/2015MNRAS.447.1531C/part1/PGC_003575:S:HI:ct2015.txt",
+"file": "027__2015__2015MNRAS.447.1531C__part1__PGC_003575:S:HI:ct2015.txt",
+"ok": true
+},
+{
+"row": 27,
+"rel": "2018/2018ApJ...861...49H/05/AGC_100701:S:HI:hgk2018.txt",
+"file": "027__2018__2018ApJ...861...49H__05__AGC_100701:S:HI:hgk2018.txt",
+"ok": true
+},
+{
+"row": 28,
+"rel": "2009/2009MNRAS.399..683J/6/6dFJ0100271-511354:S:VR:j2009.txt",
+"file": "028__2009__2009MNRAS.399..683J__6__6dFJ0100271-511354:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 32,
+"rel": "2010/2010MNRAS.402.2441D/HB89_0110+297:S:Opt:d2010.txt",
+"file": "032__2010__2010MNRAS.402.2441D__HB89_0110+297:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 36,
+"rel": "2009/2009MNRAS.399..683J/122/6dFJ0125289-000556:S:VR:j2009.txt",
+"file": "036__2009__2009MNRAS.399..683J__122__6dFJ0125289-000556:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 36,
+"rel": "2012/2012RMxAA..48....9T/HB89_0122-003:S:MgII:tcc2012.txt",
+"file": "036__2012__2012RMxAA..48....9T__HB89_0122-003:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 37,
+"rel": "2009/2009MNRAS.399..683J/10/6dFJ0134169-425826:S:VR:j2009.txt",
+"file": "037__2009__2009MNRAS.399..683J__10__6dFJ0134169-425826:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 38,
+"rel": "2009/2009MNRAS.399..683J/10/6dFJ0137383-243053:S:VR:j2009.txt",
+"file": "038__2009__2009MNRAS.399..683J__10__6dFJ0137383-243053:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 40,
+"rel": "2010/2010MNRAS.402.2441D/UM_355:S:Opt:d2010.txt",
+"file": "040__2010__2010MNRAS.402.2441D__UM_355:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 43,
+"rel": "2009/2009MNRAS.399..683J/122/6dFJ0155300-085704:S:VR:j2009.txt",
+"file": "043__2009__2009MNRAS.399..683J__122__6dFJ0155300-085704:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "1992/1992ApJS...80..109B/PG_0157+001:S:B_V:bg1992.txt",
+"file": "045__1992__1992ApJS...80..109B__PG_0157+001:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:CII158.3x3.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:CII158.c.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:CII158.u5x5.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:NII122.3x3.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:NII122.c.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:NII122.u5x5.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:NIII57.3x3.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:NIII57.c.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:NIII57.u5x5.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OI145.3x3.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OI145.c.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OI145.u5x5.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OI63.3x3.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OI63.c.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OI63.u5x5.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OIII52.3x3.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OIII52.3x3.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OIII52.c.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OIII52.c.txt",
+"ok": true
+},
+{
+"row": 45,
+"rel": "2016/2016ApJS..226...19F/MRK_1014:S:OIII52.u5x5.txt",
+"file": "045__2016__2016ApJS..226...19F__MRK_1014:S:OIII52.u5x5.txt",
+"ok": true
+},
+{
+"row": 46,
+"rel": "2009/2009MNRAS.399..683J/11/6dFJ0201572-113233:S:VR:j2009.txt",
+"file": "046__2009__2009MNRAS.399..683J__11__6dFJ0201572-113233:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 46,
+"rel": "2010/2010MNRAS.402.2441D/3C_057:S:Opt:d2010.txt",
+"file": "046__2010__2010MNRAS.402.2441D__3C_057:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 47,
+"rel": "2009/2009MNRAS.399..683J/12/6dFJ0206160-001729:S:VR:j2009.txt",
+"file": "047__2009__2009MNRAS.399..683J__12__6dFJ0206160-001729:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 49,
+"rel": "2009/2009MNRAS.399..683J/13/6dFJ0214336-004600:S:VR:j2009.txt",
+"file": "049__2009__2009MNRAS.399..683J__13__6dFJ0214336-004600:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 49,
+"rel": "2016/2016ApJS..226...19F/MRK_0590:S:CII158.3x3.txt",
+"file": "049__2016__2016ApJS..226...19F__MRK_0590:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 49,
+"rel": "2016/2016ApJS..226...19F/MRK_0590:S:CII158.c.txt",
+"file": "049__2016__2016ApJS..226...19F__MRK_0590:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 49,
+"rel": "2016/2016ApJS..226...19F/MRK_0590:S:CII158.u5x5.txt",
+"file": "049__2016__2016ApJS..226...19F__MRK_0590:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 52,
+"rel": "1984/1984ApJ...277...92M/MRK_1044:S:HI:m1984.txt",
+"file": "052__1984__1984ApJ...277...92M__MRK_1044:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 52,
+"rel": "2009/2009MNRAS.399..683J/15/6dFJ0230055-085953:S:VR:j2009.txt",
+"file": "052__2009__2009MNRAS.399..683J__15__6dFJ0230055-085953:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 58,
+"rel": "2009/2009MNRAS.399..683J/16/6dFJ0307353-725003:S:VR:j2009.txt",
+"file": "058__2009__2009MNRAS.399..683J__16__6dFJ0307353-725003:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 59,
+"rel": "2009/2009MNRAS.399..683J/18/6dFJ0310279-004951:S:VR:j2009.txt",
+"file": "059__2009__2009MNRAS.399..683J__18__6dFJ0310279-004951:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 61,
+"rel": "2010/2010MNRAS.402.2441D/3C_095:S:Opt:d2010.txt",
+"file": "061__2010__2010MNRAS.402.2441D__3C_095:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 63,
+"rel": "2009/2009MNRAS.399..683J/24/6dFJ0405340-130814:S:VR:j2009.txt",
+"file": "063__2009__2009MNRAS.399..683J__24__6dFJ0405340-130814:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 63,
+"rel": "2010/2010MNRAS.402.2441D/HB89_0403-132:S:Opt:d2010.txt",
+"file": "063__2010__2010MNRAS.402.2441D__HB89_0403-132:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 63,
+"rel": "2012/2012RMxAA..48....9T/HB89_0403-132:S:HB:tcc2012.txt",
+"file": "063__2012__2012RMxAA..48....9T__HB89_0403-132:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 63,
+"rel": "2012/2012RMxAA..48....9T/HB89_0403-132:S:MgII:tcc2012.txt",
+"file": "063__2012__2012RMxAA..48....9T__HB89_0403-132:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 64,
+"rel": "2009/2009MNRAS.399..683J/137/6dFJ0417168-055345:S:VR:j2009.txt",
+"file": "064__2009__2009MNRAS.399..683J__137__6dFJ0417168-055345:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 64,
+"rel": "2010/2010MNRAS.402.2441D/3C_110:S:Opt:d2010.txt",
+"file": "064__2010__2010MNRAS.402.2441D__3C_110:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "1977/1977AuJPh..30..187W/NGC_1566:S:HI:wg1977.txt",
+"file": "065__1977__1977AuJPh..30..187W__NGC_1566:S:HI:wg1977.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "1982/1982A+AS...50..451R/NGC1566:S:HI:r1982.txt",
+"file": "065__1982__1982A+AS...50..451R__NGC1566:S:HI:r1982.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "1992/1992ApJS...81..413M/ESO_157-G20:S:HI:mfb1992.txt",
+"file": "065__1992__1992ApJS...81..413M__ESO_157-G20:S:HI:mfb1992.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:LH:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:LH:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:LH_ex0:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:LH_ex0:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:LH_ex1:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:LH_ex1:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:LH_ex2:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:LH_ex2:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:LL1:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:LL1:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:LL2:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:LL2:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SH:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SH:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SH_ex0:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SH_ex0:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SH_ex1:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SH_ex1:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SH_ex2:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SH_ex2:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL1:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL1:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL1_ex0:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL1_ex0:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL1_ex1:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL1_ex1:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL1_ex2:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL1_ex2:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL2:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL2:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL2_ex0:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL2_ex0:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL2_ex1:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL2_ex1:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2003/2003PASP..115..928K/NGC_1566:S:SL2_ex2:kab2003.txt",
+"file": "065__2003__2003PASP..115..928K__NGC_1566:S:SL2_ex2:kab2003.txt",
+"ok": true
+},
+{
+"row": 65,
+"rel": "2004/2004AJ....128...16K/HIPASS_J0419-54:S:HI:ksk2004.txt",
+"file": "065__2004__2004AJ....128...16K__HIPASS_J0419-54:S:HI:ksk2004.txt",
+"ok": true
+},
+{
+"row": 66,
+"rel": "2009/2009MNRAS.399..683J/137/6dFJ0423158-012033:S:VR:j2009.txt",
+"file": "066__2009__2009MNRAS.399..683J__137__6dFJ0423158-012033:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 66,
+"rel": "2010/2010MNRAS.402.2441D/HB89_0420-014:S:Opt:d2010.txt",
+"file": "066__2010__2010MNRAS.402.2441D__HB89_0420-014:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 66,
+"rel": "2012/2012RMxAA..48....9T/HB89_0420-014:S:MgII:tcc2012.txt",
+"file": "066__2012__2012RMxAA..48....9T__HB89_0420-014:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2008/2008ApJS..178..280B/3C_120:S:FIR:b2008.txt",
+"file": "068__2008__2008ApJS..178..280B__3C_120:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2012/2012RMxAA..48....9T/3C_120:S:HB:tcc2012.txt",
+"file": "068__2012__2012RMxAA..48....9T__3C_120:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:CII158.3x3.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:CII158.c.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:CII158.u5x5.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:NII122.3x3.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:NII122.c.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:NII122.u5x5.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OI145.3x3.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OI145.c.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OI145.u5x5.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OI63.3x3.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OI63.c.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OI63.u5x5.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OIII52.3x3.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OIII52.3x3.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OIII52.c.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OIII52.c.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OIII52.u5x5.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OIII52.u5x5.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OIII88.3x3.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OIII88.c.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 68,
+"rel": "2016/2016ApJS..226...19F/3C_120:S:OIII88.u5x5.txt",
+"file": "068__2016__2016ApJS..226...19F__3C_120:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 70,
+"rel": "2009/2009MNRAS.399..683J/27/6dFJ0441173-431343:S:VR:j2009.txt",
+"file": "070__2009__2009MNRAS.399..683J__27__6dFJ0441173-431343:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 72,
+"rel": "2009/2009MNRAS.399..683J/27/6dFJ0452301-295335:S:VR:j2009.txt",
+"file": "072__2009__2009MNRAS.399..683J__27__6dFJ0452301-295335:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 74,
+"rel": "2000/2000UZC...C......0F/05/CGCG_0513.6-0012:S:UBVR:f2000.txt",
+"file": "074__2000__2000UZC...C......0F__05__CGCG_0513.6-0012:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 74,
+"rel": "2005/2005A+A...430..373T/PGC_017013:S:HI:tch2005.txt",
+"file": "074__2005__2005A+A...430..373T__PGC_017013:S:HI:tch2005.txt",
+"ok": true
+},
+{
+"row": 74,
+"rel": "2009/2009MNRAS.399..683J/30/6dFJ0516114-000859:S:VR:j2009.txt",
+"file": "074__2009__2009MNRAS.399..683J__30__6dFJ0516114-000859:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 76,
+"rel": "1984/1984ApJ...277...92M/UGC_03374:S:HI:m1984.txt",
+"file": "076__1984__1984ApJ...277...92M__UGC_03374:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 76,
+"rel": "2005/2005ApJS..160..149S/UGC_03374:S:HI:shg2005.txt",
+"file": "076__2005__2005ApJS..160..149S__UGC_03374:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 78,
+"rel": "2010/2010MNRAS.402.2441D/WISEA_J063002.50+690503.8:S:Opt:d2010.txt",
+"file": "078__2010__2010MNRAS.402.2441D__WISEA_J063002.50+690503.8:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 81,
+"rel": "2004/2004A+A...416..515D/MRK_0374:S:HI:dc2004.txt",
+"file": "081__2004__2004A+A...416..515D__MRK_0374:S:HI:dc2004.txt",
+"ok": true
+},
+{
+"row": 82,
+"rel": "2009/2009MNRAS.399..683J/39/6dFJ0708415-493306:S:VR:j2009.txt",
+"file": "082__2009__2009MNRAS.399..683J__39__6dFJ0708415-493306:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 84,
+"rel": "2000/2000ApJS..126..133W/FBQS_J074352.0+271239:S:w2000.txt",
+"file": "084__2000__2000ApJS..126..133W__FBQS_J074352.0+271239:S:w2000.txt",
+"ok": true
+},
+{
+"row": 85,
+"rel": "2000/2000ApJS..126..133W/FBQS_J074417.4+375317:S:w2000.txt",
+"file": "085__2000__2000ApJS..126..133W__FBQS_J074417.4+375317:S:w2000.txt",
+"ok": true
+},
+{
+"row": 86,
+"rel": "2000/2000ApJS..126..133W/FBQS_J074541.6+314256:S:w2000.txt",
+"file": "086__2000__2000ApJS..126..133W__FBQS_J074541.6+314256:S:w2000.txt",
+"ok": true
+},
+{
+"row": 94,
+"rel": "1992/1992ApJS...80..109B/PG_0804+761:S:B_V:bg1992.txt",
+"file": "094__1992__1992ApJS...80..109B__PG_0804+761:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 99,
+"rel": "2000/2000ApJS..126..133W/FBQS_J083052.0+241059:S:w2000.txt",
+"file": "099__2000__2000ApJS..126..133W__FBQS_J083052.0+241059:S:w2000.txt",
+"ok": true
+},
+{
+"row": 99,
+"rel": "2012/2012RMxAA..48....9T/HB89_0827+243:S:MgII:tcc2012.txt",
+"file": "099__2012__2012RMxAA..48....9T__HB89_0827+243:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 106,
+"rel": "2010/2010MNRAS.402.2441D/3C_207:S:Opt:d2010.txt",
+"file": "106__2010__2010MNRAS.402.2441D__3C_207:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 106,
+"rel": "2012/2012RMxAA..48....9T/3C_207:S:MgII:tcc2012.txt",
+"file": "106__2012__2012RMxAA..48....9T__3C_207:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 108,
+"rel": "1992/1992ApJS...80..109B/PG_0838+770:S:B_V:bg1992.txt",
+"file": "108__1992__1992ApJS...80..109B__PG_0838+770:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 114,
+"rel": "2010/2010MNRAS.402.2441D/HB89_0850+440:S:Opt:d2010.txt",
+"file": "114__2010__2010MNRAS.402.2441D__HB89_0850+440:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 123,
+"rel": "1989/1989AJ.....98..524H/MRK_0704:S:HI:h1989.txt",
+"file": "123__1989__1989AJ.....98..524H__MRK_0704:S:HI:h1989.txt",
+"ok": true
+},
+{
+"row": 129,
+"rel": "1992/1992ApJS...80..109B/PG_0921+525:S:B_V:bg1992.txt",
+"file": "129__1992__1992ApJS...80..109B__PG_0921+525:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 130,
+"rel": "1992/1992ApJS...80..109B/PG_0923+201:S:B_V:bg1992.txt",
+"file": "130__1992__1992ApJS...80..109B__PG_0923+201:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 144,
+"rel": "1992/1992ApJS...80..109B/PG_0947+396:S:B_V:bg1992.txt",
+"file": "144__1992__1992ApJS...80..109B__PG_0947+396:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 146,
+"rel": "1992/1992ApJS...80..109B/PG_0953+414:S:B_V:bg1992.txt",
+"file": "146__1992__1992ApJS...80..109B__PG_0953+414:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 146,
+"rel": "2010/2010MNRAS.402.2441D/PG_0953+414:S:Opt:d2010.txt",
+"file": "146__2010__2010MNRAS.402.2441D__PG_0953+414:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 147,
+"rel": "1996/1996ApJS..107..541L/HB89_0954+556:S:Opt:l1996.txt",
+"file": "147__1996__1996ApJS..107..541L__HB89_0954+556:S:Opt:l1996.txt",
+"ok": true
+},
+{
+"row": 152,
+"rel": "2010/2010MNRAS.402.2441D/PG_1001+291:S:Opt:d2010.txt",
+"file": "152__2010__2010MNRAS.402.2441D__PG_1001+291:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 153,
+"rel": "1992/1992ApJS...80..109B/PG_1001+054:S:B_V:bg1992.txt",
+"file": "153__1992__1992ApJS...80..109B__PG_1001+054:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 154,
+"rel": "2000/2000ApJS..126..133W/FBQS_J100445.7+222519:S:w2000.txt",
+"file": "154__2000__2000ApJS..126..133W__FBQS_J100445.7+222519:S:w2000.txt",
+"ok": true
+},
+{
+"row": 157,
+"rel": "2009/2009MNRAS.399..683J/46/6dFJ1005554-230325:S:VR:j2009.txt",
+"file": "157__2009__2009MNRAS.399..683J__46__6dFJ1005554-230325:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 158,
+"rel": "1992/1992ApJS...80..109B/PG_1004+130:S:B_V:bg1992.txt",
+"file": "158__1992__1992ApJS...80..109B__PG_1004+130:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 158,
+"rel": "2010/2010MNRAS.402.2441D/PG_1004+130:S:Opt:d2010.txt",
+"file": "158__2010__2010MNRAS.402.2441D__PG_1004+130:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 161,
+"rel": "2000/2000ApJS..126..133W/FBQS_J101000.7+300321:S:w2000.txt",
+"file": "161__2000__2000ApJS..126..133W__FBQS_J101000.7+300321:S:w2000.txt",
+"ok": true
+},
+{
+"row": 162,
+"rel": "2000/2000ApJS..126..133W/FBQS_J101027.5+413238:S:w2000.txt",
+"file": "162__2000__2000ApJS..126..133W__FBQS_J101027.5+413238:S:w2000.txt",
+"ok": true
+},
+{
+"row": 164,
+"rel": "1992/1992ApJS...80..109B/PG_1011-040:S:B_V:bg1992.txt",
+"file": "164__1992__1992ApJS...80..109B__PG_1011-040:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 164,
+"rel": "2009/2009MNRAS.399..683J/48/6dFJ1014207-041841:S:VR:j2009.txt",
+"file": "164__2009__2009MNRAS.399..683J__48__6dFJ1014207-041841:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 166,
+"rel": "2003/20032dF...C...0000C/782/2dFGRS_N221Z105:S:OPT:c2003.txt",
+"file": "166__2003__20032dF...C...0000C__782__2dFGRS_N221Z105:S:OPT:c2003.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1978/1978ApJ...223..391D/NGC_3227:S:HI:dr1978.txt",
+"file": "168__1978__1978ApJ...223..391D__NGC_3227:S:HI:dr1978.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1979/1979A+A....75...19B/NGC_3227:S:HI:bcf1979.txt",
+"file": "168__1979__1979A+A....75...19B__NGC_3227:S:HI:bcf1979.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1979/1979ApJS...40..527P/UGC_05620:S:HI:p1979.txt",
+"file": "168__1979__1979ApJS...40..527P__UGC_05620:S:HI:p1979.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1982/1982ApJ...260...75M/NGC_3227:S:HI:m1982.txt",
+"file": "168__1982__1982ApJ...260...75M__NGC_3227:S:HI:m1982.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1983/1983ApJS...53..269D/UGC_05620:S:HI:d1983.txt",
+"file": "168__1983__1983ApJS...53..269D__UGC_05620:S:HI:d1983.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1984/1984ApJ...277...92M/NGC_3227:S:HI:m1984.txt",
+"file": "168__1984__1984ApJ...277...92M__NGC_3227:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1992/1992ApJS...79..255K/NGC_3227:S:UBVR:k1992.txt",
+"file": "168__1992__1992ApJS...79..255K__NGC_3227:S:UBVR:k1992.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1995/1995ApJS...98..477H/NGC_3227:S:B:hfs1995.txt",
+"file": "168__1995__1995ApJS...98..477H__NGC_3227:S:B:hfs1995.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "1995/1995ApJS...98..477H/NGC_3227:S:R:hfs1995.txt",
+"file": "168__1995__1995ApJS...98..477H__NGC_3227:S:R:hfs1995.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2001/2001A+A...378..370V/NGC_3227:S:HI:vmg2001.txt",
+"file": "168__2001__2001A+A...378..370V__NGC_3227:S:HI:vmg2001.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2006/2006A+A...457...61R/NGC_3227:S:JHK:rrp2006.txt",
+"file": "168__2006__2006A+A...457...61R__NGC_3227:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:CII158.3x3.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:CII158.c.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:CII158.u5x5.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:NII122.3x3.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:NII122.c.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:NII122.u5x5.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:NIII57.3x3.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:NIII57.c.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:NIII57.u5x5.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OI145.3x3.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OI145.c.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OI145.u5x5.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OI63.3x3.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OI63.c.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OI63.u5x5.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OIII88.3x3.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OIII88.c.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2016/2016ApJS..226...19F/NGC_3227:S:OIII88.u5x5.txt",
+"file": "168__2016__2016ApJS..226...19F__NGC_3227:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 168,
+"rel": "2018/2018ApJ...861...49H/02/UGC_05620:S:HI:hgk2018.txt",
+"file": "168__2018__2018ApJ...861...49H__02__UGC_05620:S:HI:hgk2018.txt",
+"ok": true
+},
+{
+"row": 170,
+"rel": "1992/1992ApJS...80..109B/PG_1022+519:S:B_V:bg1992.txt",
+"file": "170__1992__1992ApJS...80..109B__PG_1022+519:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 173,
+"rel": "2000/2000ApJS..126..133W/FBQS_J103059.1+310255:S:w2000.txt",
+"file": "173__2000__2000ApJS..126..133W__FBQS_J103059.1+310255:S:w2000.txt",
+"ok": true
+},
+{
+"row": 179,
+"rel": "1992/1992ApJS...80..109B/PG_1048+342:S:B_V:bg1992.txt",
+"file": "179__1992__1992ApJS...80..109B__PG_1048+342:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 180,
+"rel": "1992/1992ApJS...80..109B/PG_1049-005:S:B_V:bg1992.txt",
+"file": "180__1992__1992ApJS...80..109B__PG_1049-005:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 183,
+"rel": "2012/2012RMxAA..48....9T/HB89_1055+201:S:MgII:tcc2012.txt",
+"file": "183__2012__2012RMxAA..48....9T__HB89_1055+201:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 185,
+"rel": "1992/1992ApJS...80..109B/PG_1100+772:S:B_V:bg1992.txt",
+"file": "185__1992__1992ApJS...80..109B__PG_1100+772:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 185,
+"rel": "2010/2010MNRAS.402.2441D/PG_1100+772:S:Opt:d2010.txt",
+"file": "185__2010__2010MNRAS.402.2441D__PG_1100+772:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 187,
+"rel": "1992/1992ApJS...80..109B/PG_1103-006:S:B_V:bg1992.txt",
+"file": "187__1992__1992ApJS...80..109B__PG_1103-006:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "1992/1992ApJS...79..255K/NGC_3516:S:UBVR:k1992.txt",
+"file": "188__1992__1992ApJS...79..255K__NGC_3516:S:UBVR:k1992.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "1995/1995ApJS...98..477H/NGC_3516:S:B:hfs1995.txt",
+"file": "188__1995__1995ApJS...98..477H__NGC_3516:S:B:hfs1995.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "1995/1995ApJS...98..477H/NGC_3516:S:R:hfs1995.txt",
+"file": "188__1995__1995ApJS...98..477H__NGC_3516:S:R:hfs1995.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:CII158.3x3.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:CII158.c.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:CII158.u5x5.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:NII122.3x3.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:NII122.c.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:NII122.u5x5.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OI145.3x3.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OI145.c.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OI145.u5x5.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OI63.3x3.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OI63.c.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OI63.u5x5.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OIII88.3x3.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OIII88.c.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 188,
+"rel": "2016/2016ApJS..226...19F/NGC_3516:S:OIII88.u5x5.txt",
+"file": "188__2016__2016ApJS..226...19F__NGC_3516:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 190,
+"rel": "2004/2004MNRAS.349.1397C/ra11/2QZ_J110936.3+005110:S:V:scb2004.txt",
+"file": "190__2004__2004MNRAS.349.1397C__ra11__2QZ_J110936.3+005110:S:V:scb2004.txt",
+"ok": true
+},
+{
+"row": 191,
+"rel": "2004/2004MNRAS.349.1397C/ra11/2QZ_J111054.9+004853:S:V:scb2004.txt",
+"file": "191__2004__2004MNRAS.349.1397C__ra11__2QZ_J111054.9+004853:S:V:scb2004.txt",
+"ok": true
+},
+{
+"row": 192,
+"rel": "1999/1999A+AS..134..483H/HS_1108+5806:S:Opt:H1999.txt",
+"file": "192__1999__1999A+AS..134..483H__HS_1108+5806:S:Opt:H1999.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "1992/1992ApJS...80..109B/PG_1114+445:S:B_V:bg1992.txt",
+"file": "195__1992__1992ApJS...80..109B__PG_1114+445:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "2016/2016ApJS..226...19F/PG_1114+445:S:CII158.3x3.txt",
+"file": "195__2016__2016ApJS..226...19F__PG_1114+445:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "2016/2016ApJS..226...19F/PG_1114+445:S:CII158.c.txt",
+"file": "195__2016__2016ApJS..226...19F__PG_1114+445:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "2016/2016ApJS..226...19F/PG_1114+445:S:CII158.u5x5.txt",
+"file": "195__2016__2016ApJS..226...19F__PG_1114+445:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "2016/2016ApJS..226...19F/PG_1114+445:S:OI63.3x3.txt",
+"file": "195__2016__2016ApJS..226...19F__PG_1114+445:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "2016/2016ApJS..226...19F/PG_1114+445:S:OI63.c.txt",
+"file": "195__2016__2016ApJS..226...19F__PG_1114+445:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 195,
+"rel": "2016/2016ApJS..226...19F/PG_1114+445:S:OI63.u5x5.txt",
+"file": "195__2016__2016ApJS..226...19F__PG_1114+445:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 196,
+"rel": "1992/1992ApJS...80..109B/PG_1115+407:S:B_V:bg1992.txt",
+"file": "196__1992__1992ApJS...80..109B__PG_1115+407:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 199,
+"rel": "1992/1992ApJS...80..109B/PG_1116+215:S:B_V:bg1992.txt",
+"file": "199__1992__1992ApJS...80..109B__PG_1116+215:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 199,
+"rel": "2010/2010MNRAS.402.2441D/PG_1116+215:S:Opt:d2010.txt",
+"file": "199__2010__2010MNRAS.402.2441D__PG_1116+215:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 206,
+"rel": "1992/1992ApJS...80..109B/PG_1121+422:S:B_V:bg1992.txt",
+"file": "206__1992__1992ApJS...80..109B__PG_1121+422:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 211,
+"rel": "1992/1992ApJS...80..109B/PG_1126-041:S:B_V:bg1992.txt",
+"file": "211__1992__1992ApJS...80..109B__PG_1126-041:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 211,
+"rel": "2006/2006A+A...457...61R/PG_1126-041:S:JHK:rrp2006.txt",
+"file": "211__2006__2006A+A...457...61R__PG_1126-041:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 211,
+"rel": "2009/2009MNRAS.399..683J/127/6dFJ1129167-042407:S:VR:j2009.txt",
+"file": "211__2009__2009MNRAS.399..683J__127__6dFJ1129167-042407:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 217,
+"rel": "2000/2000ApJS..126..133W/FBQS_J113709.4+390723:S:w2000.txt",
+"file": "217__2000__2000ApJS..126..133W__FBQS_J113709.4+390723:S:w2000.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "1998/1998A+AS..130..333T/PGC_036101:S:HI:tbc1998.txt",
+"file": "218__1998__1998A+AS..130..333T__PGC_036101:S:HI:tbc1998.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2009/2009MNRAS.399..683J/55/6dFJ1139017-374419:S:VR:j2009.txt",
+"file": "218__2009__2009MNRAS.399..683J__55__6dFJ1139017-374419:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:CII158.3x3.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:CII158.c.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:CII158.u5x5.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:NII122.3x3.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:NII122.c.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:NII122.u5x5.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:NIII57.3x3.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:NIII57.c.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:NIII57.u5x5.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OI145.3x3.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OI145.c.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OI145.u5x5.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OI63.3x3.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OI63.c.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OI63.u5x5.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OIII88.3x3.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OIII88.c.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 218,
+"rel": "2016/2016ApJS..226...19F/NGC_3783:S:OIII88.u5x5.txt",
+"file": "218__2016__2016ApJS..226...19F__NGC_3783:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 219,
+"rel": "2009/2009MNRAS.399..683J/137/6dFJ1139107-135043:S:VR:j2009.txt",
+"file": "219__2009__2009MNRAS.399..683J__137__6dFJ1139107-135043:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 222,
+"rel": "2011/2011MNRAS.413..971D/SDSS/14/GAMAJ114121.75+014803.5:S:d2011.txt",
+"file": "222__2011__2011MNRAS.413..971D__SDSS__14__GAMAJ114121.75+014803.5:S:d2011.txt",
+"ok": true
+},
+{
+"row": 223,
+"rel": "2004/2004MNRAS.349.1397C/ra11/2QZ_J114718.0-013208:S:V:scb2004.txt",
+"file": "223__2004__2004MNRAS.349.1397C__ra11__2QZ_J114718.0-013208:S:V:scb2004.txt",
+"ok": true
+},
+{
+"row": 223,
+"rel": "2011/2011MNRAS.413..971D/SDSS/9/GAMAJ114718.05-013206.9:S:d2011.txt",
+"file": "223__2011__2011MNRAS.413..971D__SDSS__9__GAMAJ114718.05-013206.9:S:d2011.txt",
+"ok": true
+},
+{
+"row": 229,
+"rel": "1992/1992ApJS...80..109B/PG_1151+117:S:B_V:bg1992.txt",
+"file": "229__1992__1992ApJS...80..109B__PG_1151+117:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 235,
+"rel": "2000/2000ApJS..126..133W/FBQS_J115931.8+291443:S:w2000.txt",
+"file": "235__2000__2000ApJS..126..133W__FBQS_J115931.8+291443:S:w2000.txt",
+"ok": true
+},
+{
+"row": 235,
+"rel": "2012/2012RMxAA..48....9T/HB89_1156+295:S:MgII:tcc2012.txt",
+"file": "235__2012__2012RMxAA..48....9T__HB89_1156+295:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 236,
+"rel": "2003/20032dF...C...0000C/787/2dFGRS_N177Z062:S:OPT:c2003.txt",
+"file": "236__2003__20032dF...C...0000C__787__2dFGRS_N177Z062:S:OPT:c2003.txt",
+"ok": true
+},
+{
+"row": 236,
+"rel": "2009/2009MNRAS.399..683J/57/6dFJ1201144-034041:S:VR:j2009.txt",
+"file": "236__2009__2009MNRAS.399..683J__57__6dFJ1201144-034041:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "1978/1978ApJ...223..391D/NGC_4051:S:HI:dr1978.txt",
+"file": "237__1978__1978ApJ...223..391D__NGC_4051:S:HI:dr1978.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "1980/1980A+AS...40..295H/NGC_4051:S:B:hbc1980.txt",
+"file": "237__1980__1980A+AS...40..295H__NGC_4051:S:B:hbc1980.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "1995/1995ApJS...98..477H/NGC_4051:S:B:hfs1995.txt",
+"file": "237__1995__1995ApJS...98..477H__NGC_4051:S:B:hfs1995.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "1995/1995ApJS...98..477H/NGC_4051:S:R:hfs1995.txt",
+"file": "237__1995__1995ApJS...98..477H__NGC_4051:S:R:hfs1995.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2006/2006A+A...457...61R/NGC_4051:S:JHK:rrp2006.txt",
+"file": "237__2006__2006A+A...457...61R__NGC_4051:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2006/2006ApJS..164...81M/NGC_4051:S:Opt:mk2006.txt",
+"file": "237__2006__2006ApJS..164...81M__NGC_4051:S:Opt:mk2006.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2006/2006ApJS..164...81M/NGC_4051_nuc:S:Opt:mk2006.txt",
+"file": "237__2006__2006ApJS..164...81M__NGC_4051_nuc:S:Opt:mk2006.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2008/2008ApJS..178..280B/NGC_4051:S:FIR:b2008.txt",
+"file": "237__2008__2008ApJS..178..280B__NGC_4051:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:CII158.3x3.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:CII158.c.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:CII158.u5x5.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:NII122.3x3.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:NII122.c.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:NII122.u5x5.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:NIII57.3x3.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:NIII57.c.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:NIII57.u5x5.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OI145.3x3.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OI145.c.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OI145.u5x5.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OI63.3x3.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OI63.c.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OI63.u5x5.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OIII88.3x3.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OIII88.c.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 237,
+"rel": "2016/2016ApJS..226...19F/NGC_4051:S:OIII88.u5x5.txt",
+"file": "237__2016__2016ApJS..226...19F__NGC_4051:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 238,
+"rel": "1992/1992ApJS...80..109B/PG_1202+281:S:B_V:bg1992.txt",
+"file": "238__1992__1992ApJS...80..109B__PG_1202+281:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 238,
+"rel": "2010/2010MNRAS.402.2441D/GQ_Com:S:Opt:d2010.txt",
+"file": "238__2010__2010MNRAS.402.2441D__GQ_Com:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "1978/1978ApJ...223..391D/NGC_4151:S:HI:dr1978.txt",
+"file": "239__1978__1978ApJ...223..391D__NGC_4151:S:HI:dr1978.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "1988/1988ApJS...67....1T/UGC_07166:S:HI:tc1988.txt",
+"file": "239__1988__1988ApJS...67....1T__UGC_07166:S:HI:tc1988.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "1995/1995ApJS...98..477H/NGC_4151:S:B:hfs1995.txt",
+"file": "239__1995__1995ApJS...98..477H__NGC_4151:S:B:hfs1995.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "1995/1995ApJS...98..477H/NGC_4151:S:R:hfs1995.txt",
+"file": "239__1995__1995ApJS...98..477H__NGC_4151:S:R:hfs1995.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2000/2000UZC...C......0F/12/CGCG_1208.0+3941:S:UBVR:f2000.txt",
+"file": "239__2000__2000UZC...C......0F__12__CGCG_1208.0+3941:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2006/2006A+A...457...61R/NGC_4151:S:JHK:rrp2006.txt",
+"file": "239__2006__2006A+A...457...61R__NGC_4151:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2008/2008ApJS..178..280B/NGC_4151:S:FIR:b2008.txt",
+"file": "239__2008__2008ApJS..178..280B__NGC_4151:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:CII158.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:CII158.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:CII158.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:NII122.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:NII122.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:NII122.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:NIII57.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:NIII57.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:NIII57.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OI145.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OI145.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OI145.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OI63.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OI63.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OI63.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OIII52.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OIII52.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OIII52.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OIII52.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OIII52.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OIII52.u5x5.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OIII88.3x3.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OIII88.c.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 239,
+"rel": "2016/2016ApJS..226...19F/NGC_4151:S:OIII88.u5x5.txt",
+"file": "239__2016__2016ApJS..226...19F__NGC_4151:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 242,
+"rel": "1992/1992ApJS...80..109B/PG_1211+143:S:B_V:bg1992.txt",
+"file": "242__1992__1992ApJS...80..109B__PG_1211+143:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 242,
+"rel": "2008/2008ApJS..178..280B/PG_1211+143:S:FIR:b2008.txt",
+"file": "242__2008__2008ApJS..178..280B__PG_1211+143:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 246,
+"rel": "2000/2000UZC...C......0F/12/CGCG_1215.9+3005:S:UBVR:f2000.txt",
+"file": "246__2000__2000UZC...C......0F__12__CGCG_1215.9+3005:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 246,
+"rel": "2006/2006A+A...457...61R/MRK_0766:S:JHK:rrp2006.txt",
+"file": "246__2006__2006A+A...457...61R__MRK_0766:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 247,
+"rel": "1992/1992ApJS...80..109B/PG_1216+069:S:B_V:bg1992.txt",
+"file": "247__1992__1992ApJS...80..109B__PG_1216+069:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 247,
+"rel": "2010/2010MNRAS.402.2441D/PG_1216+069:S:Opt:d2010.txt",
+"file": "247__2010__2010MNRAS.402.2441D__PG_1216+069:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 251,
+"rel": "2000/2000ApJS..126..331J/MRK_0205:S:Opt:j2000_c.txt",
+"file": "251__2000__2000ApJS..126..331J__MRK_0205:S:Opt:j2000_c.txt",
+"ok": true
+},
+{
+"row": 251,
+"rel": "2000/2000ApJS..126..331J/MRK_0205:S:Opt:j2000_i.txt",
+"file": "251__2000__2000ApJS..126..331J__MRK_0205:S:Opt:j2000_i.txt",
+"ok": true
+},
+{
+"row": 251,
+"rel": "2010/2010MNRAS.402.2441D/MRK_0205:S:Opt:d2010.txt",
+"file": "251__2010__2010MNRAS.402.2441D__MRK_0205:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "1978/1978ApJ...223..391D/NGC_4395:S:HI:dr1978.txt",
+"file": "255__1978__1978ApJ...223..391D__NGC_4395:S:HI:dr1978.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "1980/1980A+AS...41..189R/NGC_4395:S:HI:r1980.txt",
+"file": "255__1980__1980A+AS...41..189R__NGC_4395:S:HI:r1980.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "1995/1995ApJS...98..477H/NGC_4395:S:B:hfs1995.txt",
+"file": "255__1995__1995ApJS...98..477H__NGC_4395:S:B:hfs1995.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "1995/1995ApJS...98..477H/NGC_4395:S:R:hfs1995.txt",
+"file": "255__1995__1995ApJS...98..477H__NGC_4395:S:R:hfs1995.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "2000/2000UZC...C......0F/12/CGCG_1223.4+3349:S:UBVR:f2000.txt",
+"file": "255__2000__2000UZC...C......0F__12__CGCG_1223.4+3349:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "2005/2005ApJS..160..149S/UGC_07524:S:HI:shg2005.txt",
+"file": "255__2005__2005ApJS..160..149S__UGC_07524:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "2007/2007MNRAS.382.1552L/NGC_4395:S:Opt:l2015.txt",
+"file": "255__2007__2007MNRAS.382.1552L__NGC_4395:S:Opt:l2015.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "2008/2008MNRAS.390..466E/UGC_07524:S:Ha:eam2008.txt",
+"file": "255__2008__2008MNRAS.390..466E__UGC_07524:S:Ha:eam2008.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "2015/2015ApJS..217...13M/NGC_4395:S:NIR:mrm2015.txt",
+"file": "255__2015__2015ApJS..217...13M__NGC_4395:S:NIR:mrm2015.txt",
+"ok": true
+},
+{
+"row": 255,
+"rel": "2018/2018ApJ...861...49H/03/UGC_07524:S:HI:hgk2018.txt",
+"file": "255__2018__2018ApJ...861...49H__03__UGC_07524:S:HI:hgk2018.txt",
+"ok": true
+},
+{
+"row": 256,
+"rel": "2004/2004MNRAS.349.1397C/ra12/2QZ_J122558.4-005227:S:V:scb2004.txt",
+"file": "256__2004__2004MNRAS.349.1397C__ra12__2QZ_J122558.4-005227:S:V:scb2004.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "1992/1992ApJS...80..109B/PG_1226+023:S:B_V:bg1992.txt",
+"file": "257__1992__1992ApJS...80..109B__PG_1226+023:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2009/2009A+A...495.1033B/3C_273:S:B:bcc2009.txt",
+"file": "257__2009__2009A+A...495.1033B__3C_273:S:B:bcc2009.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2009/2009A+A...495.1033B/3C_273:S:RI:bcc2009.txt",
+"file": "257__2009__2009A+A...495.1033B__3C_273:S:RI:bcc2009.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2012/2012RMxAA..48....9T/HB89_1226+023:S:HB:tcc2012.txt",
+"file": "257__2012__2012RMxAA..48....9T__HB89_1226+023:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:CII158.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:CII158.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:CII158.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:NII122.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:NII122.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:NII122.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:NIII57.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:NIII57.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:NIII57.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OI145.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OI145.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OI145.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OI63.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OI63.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OI63.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OIII52.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OIII52.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OIII52.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OIII52.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OIII52.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OIII52.u5x5.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OIII88.3x3.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OIII88.c.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 257,
+"rel": "2016/2016ApJS..226...19F/3C_273:S:OIII88.u5x5.txt",
+"file": "257__2016__2016ApJS..226...19F__3C_273:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 260,
+"rel": "1992/1992ApJS...80..109B/PG_1229+204:S:B_V:bg1992.txt",
+"file": "260__1992__1992ApJS...80..109B__PG_1229+204:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 260,
+"rel": "2000/2000UZC...C......0F/12/CGCG_1229.5+2025:S:UBVR:f2000.txt",
+"file": "260__2000__2000UZC...C......0F__12__CGCG_1229.5+2025:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "1987/1987MNRAS.224..953S/NGC_4593:S:HI:s1987.txt",
+"file": "266__1987__1987MNRAS.224..953S__NGC_4593:S:HI:s1987.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:CII158.3x3.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:CII158.c.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:CII158.u5x5.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:NII122.3x3.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:NII122.c.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:NII122.u5x5.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:NIII57.3x3.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:NIII57.c.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:NIII57.u5x5.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OI145.3x3.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OI145.c.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OI145.u5x5.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OI63.3x3.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OI63.c.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OI63.u5x5.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OIII88.3x3.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OIII88.c.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 266,
+"rel": "2016/2016ApJS..226...19F/NGC_4593:S:OIII88.u5x5.txt",
+"file": "266__2016__2016ApJS..226...19F__NGC_4593:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 273,
+"rel": "1993/1993ApJS...86....5K/NGC_4748:S:UV:kbc1993.txt",
+"file": "273__1993__1993ApJS...86....5K__NGC_4748:S:UV:kbc1993.txt",
+"ok": true
+},
+{
+"row": 273,
+"rel": "2006/2006A+A...457...61R/NGC_4748:S:JHK:rrp2006.txt",
+"file": "273__2006__2006A+A...457...61R__NGC_4748:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "1995/1995ApJS...98..129K/UGC_08058:S:B:ksv1995.txt",
+"file": "278__1995__1995ApJS...98..129K__UGC_08058:S:B:ksv1995.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "1995/1995ApJS...98..129K/UGC_08058:S:R:ksv1995.txt",
+"file": "278__1995__1995ApJS...98..129K__UGC_08058:S:R:ksv1995.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2000/2000UZC...C......0F/12/CGCG_1254.0+5709:S:UBVR:f2000.txt",
+"file": "278__2000__2000UZC...C......0F__12__CGCG_1254.0+5709:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2006/2006ApJS..164...81M/UGC_08058:S:Opt:mk2006.txt",
+"file": "278__2006__2006ApJS..164...81M__UGC_08058:S:Opt:mk2006.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2008/2008ApJS..178..280B/MRK_0231:S:FIR:b2008.txt",
+"file": "278__2008__2008ApJS..178..280B__MRK_0231:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:CII158.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:CII158.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:CII158.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:NII122.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:NII122.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:NII122.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:NIII57.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:NIII57.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:NIII57.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OI145.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OI145.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OI145.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OI63.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OI63.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OI63.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OIII52.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OIII52.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OIII52.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OIII52.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OIII52.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OIII52.u5x5.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OIII88.3x3.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OIII88.c.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 278,
+"rel": "2016/2016ApJS..226...19F/MRK_0231:S:OIII88.u5x5.txt",
+"file": "278__2016__2016ApJS..226...19F__MRK_0231:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 281,
+"rel": "1992/1992ApJS...80..109B/PG_1259+593:S:B_V:bg1992.txt",
+"file": "281__1992__1992ApJS...80..109B__PG_1259+593:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 283,
+"rel": "1992/1992ApJS...80..109B/PG_1302-102:S:B_V:bg1992.txt",
+"file": "283__1992__1992ApJS...80..109B__PG_1302-102:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 283,
+"rel": "2012/2012RMxAA..48....9T/HB89_1302-102:S:HB:tcc2012.txt",
+"file": "283__2012__2012RMxAA..48....9T__HB89_1302-102:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 287,
+"rel": "1992/1992ApJS...80..109B/PG_1307+085:S:B_V:bg1992.txt",
+"file": "287__1992__1992ApJS...80..109B__PG_1307+085:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 287,
+"rel": "2010/2010MNRAS.402.2441D/PG_1307+085:S:Opt:d2010.txt",
+"file": "287__2010__2010MNRAS.402.2441D__PG_1307+085:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 289,
+"rel": "1992/1992ApJS...80..109B/PG_1309+355:S:B_V:bg1992.txt",
+"file": "289__1992__1992ApJS...80..109B__PG_1309+355:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 289,
+"rel": "2000/2000ApJS..126..133W/FBQS_J131217.7+351521:S:w2000.txt",
+"file": "289__2000__2000ApJS..126..133W__FBQS_J131217.7+351521:S:w2000.txt",
+"ok": true
+},
+{
+"row": 289,
+"rel": "2010/2010MNRAS.402.2441D/FBQS_J131217.7+351521:S:Opt:d2010.txt",
+"file": "289__2010__2010MNRAS.402.2441D__FBQS_J131217.7+351521:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 290,
+"rel": "1992/1992ApJS...80..109B/PG_1310-108:S:B_V:bg1992.txt",
+"file": "290__1992__1992ApJS...80..109B__PG_1310-108:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 290,
+"rel": "2009/2009MNRAS.399..683J/64/6dFJ1313058-110742:S:VR:j2009.txt",
+"file": "290__2009__2009MNRAS.399..683J__64__6dFJ1313058-110742:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 298,
+"rel": "2006/2006A+A...457...61R/TON_0156:S:JHK:rrp2006.txt",
+"file": "298__2006__2006A+A...457...61R__TON_0156:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 301,
+"rel": "1992/1992ApJS...80..109B/PG_1322+659:S:B_V:bg1992.txt",
+"file": "301__1992__1992ApJS...80..109B__PG_1322+659:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 302,
+"rel": "2009/2009MNRAS.399..683J/134/6dFJ1325194-382453:S:VR:j2009.txt",
+"file": "302__2009__2009MNRAS.399..683J__134__6dFJ1325194-382453:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 305,
+"rel": "2000/2000ApJS..126..133W/FBQS_J133108.2+303032:S:w2000.txt",
+"file": "305__2000__2000ApJS..126..133W__FBQS_J133108.2+303032:S:w2000.txt",
+"ok": true
+},
+{
+"row": 305,
+"rel": "2012/2012RMxAA..48....9T/HB89_1328+307:S:MgII:tcc2012.txt",
+"file": "305__2012__2012RMxAA..48....9T__HB89_1328+307:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 308,
+"rel": "2009/2009MNRAS.399..683J/68/6dFJ1341139-005315:S:VR:j2009.txt",
+"file": "308__2009__2009MNRAS.399..683J__68__6dFJ1341139-005315:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 313,
+"rel": "1992/1992ApJS...80..109B/PG_1341+258:S:B_V:bg1992.txt",
+"file": "313__1992__1992ApJS...80..109B__PG_1341+258:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 319,
+"rel": "2006/2006A+A...457...61R/MRK_0279:S:JHK:rrp2006.txt",
+"file": "319__2006__2006A+A...457...61R__MRK_0279:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 320,
+"rel": "1992/1992ApJS...80..109B/PG_1351+640:S:B_V:bg1992.txt",
+"file": "320__1992__1992ApJS...80..109B__PG_1351+640:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 321,
+"rel": "1992/1992ApJS...80..109B/PG_1352+183:S:B_V:bg1992.txt",
+"file": "321__1992__1992ApJS...80..109B__PG_1352+183:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 323,
+"rel": "2012/2012RMxAA..48....9T/HB89_1354+195:S:HB:tcc2012.txt",
+"file": "323__2012__2012RMxAA..48....9T__HB89_1354+195:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 323,
+"rel": "2012/2012RMxAA..48....9T/HB89_1354+195:S:MgII:tcc2012.txt",
+"file": "323__2012__2012RMxAA..48....9T__HB89_1354+195:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 331,
+"rel": "1992/1992ApJS...80..109B/PG_1402+261:S:B_V:bg1992.txt",
+"file": "331__1992__1992ApJS...80..109B__PG_1402+261:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 331,
+"rel": "2000/2000ApJS..126..133W/FBQS_J140516.1+255534:S:w2000.txt",
+"file": "331__2000__2000ApJS..126..133W__FBQS_J140516.1+255534:S:w2000.txt",
+"ok": true
+},
+{
+"row": 333,
+"rel": "1992/1992ApJS...80..109B/PG_1404+226:S:B_V:bg1992.txt",
+"file": "333__1992__1992ApJS...80..109B__PG_1404+226:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 345,
+"rel": "1992/1992ApJS...80..109B/PG_1411+442:S:B_V:bg1992.txt",
+"file": "345__1992__1992ApJS...80..109B__PG_1411+442:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 348,
+"rel": "1992/1992ApJS...80..109B/PG_1415+451:S:B_V:bg1992.txt",
+"file": "348__1992__1992ApJS...80..109B__PG_1415+451:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 351,
+"rel": "2007/2007DEEP2.3...0000:/DEEP2_12008225:S:R:2007dr3.txt",
+"file": "351__2007__2007DEEP2.3...0000:__DEEP2_12008225:S:R:2007dr3.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "1979/1979A+A....75...19B/NGC_5548:S:HI:bcf1979.txt",
+"file": "353__1979__1979A+A....75...19B__NGC_5548:S:HI:bcf1979.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "1984/1984ApJ...277...92M/NGC_5548:S:HI:m1984.txt",
+"file": "353__1984__1984ApJ...277...92M__NGC_5548:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "1992/1992ApJS...79..255K/NGC_5548:S:UBVR:k1992.txt",
+"file": "353__1992__1992ApJS...79..255K__NGC_5548:S:UBVR:k1992.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "1995/1995ApJS...98..477H/NGC_5548:S:B:hfs1995.txt",
+"file": "353__1995__1995ApJS...98..477H__NGC_5548:S:B:hfs1995.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "1995/1995ApJS...98..477H/NGC_5548:S:R:hfs1995.txt",
+"file": "353__1995__1995ApJS...98..477H__NGC_5548:S:R:hfs1995.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2000/2000UZC...C......0F/14/CGCG_1415.7+2522:S:UBVR:f2000.txt",
+"file": "353__2000__2000UZC...C......0F__14__CGCG_1415.7+2522:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2005/2005ApJS..160..149S/UGC_09149:S:HI:shg2005.txt",
+"file": "353__2005__2005ApJS..160..149S__UGC_09149:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2006/2006A+A...457...61R/NGC_5548:S:JHK:rrp2006.txt",
+"file": "353__2006__2006A+A...457...61R__NGC_5548:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2010/2010PASJ...62.1509O/NGC_5548:S:K:oii2010.txt",
+"file": "353__2010__2010PASJ...62.1509O__NGC_5548:S:K:oii2010.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2010/2010PASJ...62.1509O/NGC_5548:S:L:oii2010.txt",
+"file": "353__2010__2010PASJ...62.1509O__NGC_5548:S:L:oii2010.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2011/2011AJ....142..170H/A01/UGC_009149:S:HI:hgm2011.txt",
+"file": "353__2011__2011AJ....142..170H__A01__UGC_009149:S:HI:hgm2011.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2016/2016ApJS..226...19F/NGC_5548:S:CII158.3x3.txt",
+"file": "353__2016__2016ApJS..226...19F__NGC_5548:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2016/2016ApJS..226...19F/NGC_5548:S:CII158.c.txt",
+"file": "353__2016__2016ApJS..226...19F__NGC_5548:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2016/2016ApJS..226...19F/NGC_5548:S:CII158.u5x5.txt",
+"file": "353__2016__2016ApJS..226...19F__NGC_5548:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 353,
+"rel": "2018/2018ApJ...861...49H/04/UGC_09149:S:HI:hgk2018.txt",
+"file": "353__2018__2018ApJ...861...49H__04__UGC_09149:S:HI:hgk2018.txt",
+"ok": true
+},
+{
+"row": 355,
+"rel": "1992/1992ApJS...80..109B/PG_1416-129:S:B_V:bg1992.txt",
+"file": "355__1992__1992ApJS...80..109B__PG_1416-129:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 356,
+"rel": "2004/2004MNRAS.349.1397C/ra14/2QZ_J141921.0-003653:S:V:scb2004.txt",
+"file": "356__2004__2004MNRAS.349.1397C__ra14__2QZ_J141921.0-003653:S:V:scb2004.txt",
+"ok": true
+},
+{
+"row": 368,
+"rel": "1992/1992ApJS...80..109B/PG_1425+267:S:B_V:bg1992.txt",
+"file": "368__1992__1992ApJS...80..109B__PG_1425+267:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 368,
+"rel": "2000/2000ApJS..126..133W/FBQS_J142735.6+263214:S:w2000.txt",
+"file": "368__2000__2000ApJS..126..133W__FBQS_J142735.6+263214:S:w2000.txt",
+"ok": true
+},
+{
+"row": 368,
+"rel": "2010/2010MNRAS.402.2441D/HB89_1425+267:S:Opt:d2010.txt",
+"file": "368__2010__2010MNRAS.402.2441D__HB89_1425+267:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 369,
+"rel": "1992/1992ApJS...80..109B/PG_1426+015:S:B_V:bg1992.txt",
+"file": "369__1992__1992ApJS...80..109B__PG_1426+015:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 369,
+"rel": "2016/2016ApJS..226...19F/MRK_1383:S:CII158.3x3.txt",
+"file": "369__2016__2016ApJS..226...19F__MRK_1383:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 369,
+"rel": "2016/2016ApJS..226...19F/MRK_1383:S:CII158.c.txt",
+"file": "369__2016__2016ApJS..226...19F__MRK_1383:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 369,
+"rel": "2016/2016ApJS..226...19F/MRK_1383:S:CII158.u5x5.txt",
+"file": "369__2016__2016ApJS..226...19F__MRK_1383:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 371,
+"rel": "1992/1992ApJS...80..109B/PG_1427+480:S:B_V:bg1992.txt",
+"file": "371__1992__1992ApJS...80..109B__PG_1427+480:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 377,
+"rel": "1992/1992ApJS...80..109B/PG_1435-067:S:B_V:bg1992.txt",
+"file": "377__1992__1992ApJS...80..109B__PG_1435-067:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 378,
+"rel": "1992/1992ApJS...80..109B/PG_1440+356:S:B_V:bg1992.txt",
+"file": "378__1992__1992ApJS...80..109B__PG_1440+356:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 378,
+"rel": "2006/2006A+A...457...61R/MRK_0478:S:JHK:rrp2006.txt",
+"file": "378__2006__2006A+A...457...61R__MRK_0478:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 378,
+"rel": "2016/2016ApJS..226...19F/MRK_0478:S:CII158.3x3.txt",
+"file": "378__2016__2016ApJS..226...19F__MRK_0478:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 378,
+"rel": "2016/2016ApJS..226...19F/MRK_0478:S:CII158.c.txt",
+"file": "378__2016__2016ApJS..226...19F__MRK_0478:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 378,
+"rel": "2016/2016ApJS..226...19F/MRK_0478:S:CII158.u5x5.txt",
+"file": "378__2016__2016ApJS..226...19F__MRK_0478:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 380,
+"rel": "1992/1992ApJS...80..109B/PG_1444+407:S:B_V:bg1992.txt",
+"file": "380__1992__1992ApJS...80..109B__PG_1444+407:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 381,
+"rel": "1992/1992ApJS...80..109B/PG_1448+273:S:B_V:bg1992.txt",
+"file": "381__1992__1992ApJS...80..109B__PG_1448+273:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 381,
+"rel": "2006/2006A+A...457...61R/PG_1448+273:S:JHK:rrp2006.txt",
+"file": "381__2006__2006A+A...457...61R__PG_1448+273:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 383,
+"rel": "2009/2009MNRAS.399..683J/77/6dFJ1454274-374733:S:VR:j2009.txt",
+"file": "383__2009__2009MNRAS.399..683J__77__6dFJ1454274-374733:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 385,
+"rel": "1992/1992ApJS...80..109B/PG_1501+106:S:B_V:bg1992.txt",
+"file": "385__1992__1992ApJS...80..109B__PG_1501+106:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 385,
+"rel": "2000/2000ApJS..126..331J/MRK_0841:S:Opt:j2000_c.txt",
+"file": "385__2000__2000ApJS..126..331J__MRK_0841:S:Opt:j2000_c.txt",
+"ok": true
+},
+{
+"row": 385,
+"rel": "2000/2000ApJS..126..331J/MRK_0841:S:Opt:j2000_i.txt",
+"file": "385__2000__2000ApJS..126..331J__MRK_0841:S:Opt:j2000_i.txt",
+"ok": true
+},
+{
+"row": 385,
+"rel": "2013/2013A+A...558A..68G/MRK_0841:S:R:g2013.txt",
+"file": "385__2013__2013A+A...558A..68G__MRK_0841:S:R:g2013.txt",
+"ok": true
+},
+{
+"row": 387,
+"rel": "1992/1992ApJS...80..109B/PG_1512+370:S:B_V:bg1992.txt",
+"file": "387__1992__1992ApJS...80..109B__PG_1512+370:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 387,
+"rel": "2000/2000ApJS..126..133W/FBQS_J151443.0+365050:S:w2000.txt",
+"file": "387__2000__2000ApJS..126..133W__FBQS_J151443.0+365050:S:w2000.txt",
+"ok": true
+},
+{
+"row": 392,
+"rel": "2000/2000ApJS..126..133W/FBQS_J152701.8+245249:S:w2000.txt",
+"file": "392__2000__2000ApJS..126..133W__FBQS_J152701.8+245249:S:w2000.txt",
+"ok": true
+},
+{
+"row": 395,
+"rel": "1992/1992ApJS...80..109B/PG_1534+580:S:B_V:bg1992.txt",
+"file": "395__1992__1992ApJS...80..109B__PG_1534+580:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 397,
+"rel": "1992/1992ApJS...80..109B/PG_1535+547:S:B_V:bg1992.txt",
+"file": "397__1992__1992ApJS...80..109B__PG_1535+547:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 402,
+"rel": "1992/1992ApJS...80..109B/PG_1543+489:S:B_V:bg1992.txt",
+"file": "402__1992__1992ApJS...80..109B__PG_1543+489:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 403,
+"rel": "1992/1992ApJS...80..109B/PG_1545+210:S:B_V:bg1992.txt",
+"file": "403__1992__1992ApJS...80..109B__PG_1545+210:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 403,
+"rel": "2010/2010MNRAS.402.2441D/PG_1545+210:S:Opt:d2010.txt",
+"file": "403__2010__2010MNRAS.402.2441D__PG_1545+210:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 405,
+"rel": "1992/1992ApJS...80..109B/PG_1552+085:S:B_V:bg1992.txt",
+"file": "405__1992__1992ApJS...80..109B__PG_1552+085:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 406,
+"rel": "2000/2000ApJS..126..133W/FBQS_J155729.9+330447:S:w2000.txt",
+"file": "406__2000__2000ApJS..126..133W__FBQS_J155729.9+330447:S:w2000.txt",
+"ok": true
+},
+{
+"row": 408,
+"rel": "1984/1984AJ.....89..758H/UGC_10120:I:HI:h1984.txt",
+"file": "408__1984__1984AJ.....89..758H__UGC_10120:I:HI:h1984.txt",
+"ok": true
+},
+{
+"row": 408,
+"rel": "1984/1984ApJ...277...92M/MRK_0493:S:HI:m1984.txt",
+"file": "408__1984__1984ApJ...277...92M__MRK_0493:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 408,
+"rel": "1987/1987ApJS...63..515L/UGC_10120:S:HI:l1987.txt",
+"file": "408__1987__1987ApJS...63..515L__UGC_10120:S:HI:l1987.txt",
+"ok": true
+},
+{
+"row": 408,
+"rel": "2000/2000UZC...C......0F/15/CGCG_1557.3+3510:S:UBVR:f2000.txt",
+"file": "408__2000__2000UZC...C......0F__15__CGCG_1557.3+3510:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 408,
+"rel": "2006/2006A+A...457...61R/MRK_0493:S:JHK:rrp2006.txt",
+"file": "408__2006__2006A+A...457...61R__MRK_0493:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 410,
+"rel": "1992/1992ApJS...80..109B/PG_1613+658:S:B_V:bg1992.txt",
+"file": "410__1992__1992ApJS...80..109B__PG_1613+658:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 410,
+"rel": "2016/2016ApJS..226...19F/MRK_0876:S:CII158.3x3.txt",
+"file": "410__2016__2016ApJS..226...19F__MRK_0876:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 410,
+"rel": "2016/2016ApJS..226...19F/MRK_0876:S:CII158.c.txt",
+"file": "410__2016__2016ApJS..226...19F__MRK_0876:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 410,
+"rel": "2016/2016ApJS..226...19F/MRK_0876:S:CII158.u5x5.txt",
+"file": "410__2016__2016ApJS..226...19F__MRK_0876:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 411,
+"rel": "1992/1992ApJS...80..109B/PG_1612+261:S:B_V:bg1992.txt",
+"file": "411__1992__1992ApJS...80..109B__PG_1612+261:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 411,
+"rel": "2006/2006A+A...457...61R/PG_1612+261:S:JHK:rrp2006.txt",
+"file": "411__2006__2006A+A...457...61R__PG_1612+261:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 412,
+"rel": "2009/2009MNRAS.399..683J/82/6dFJ1615191-093613:S:VR:j2009.txt",
+"file": "412__2009__2009MNRAS.399..683J__82__6dFJ1615191-093613:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 416,
+"rel": "1992/1992ApJS...80..109B/PG_1617+175:S:B_V:bg1992.txt",
+"file": "416__1992__1992ApJS...80..109B__PG_1617+175:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 419,
+"rel": "1992/1992ApJS...80..109B/PG_1626+554:S:B_V:bg1992.txt",
+"file": "419__1992__1992ApJS...80..109B__PG_1626+554:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 422,
+"rel": "2000/2000ApJS..126..133W/FBQS_J163020.7+375656:S:w2000.txt",
+"file": "422__2000__2000ApJS..126..133W__FBQS_J163020.7+375656:S:w2000.txt",
+"ok": true
+},
+{
+"row": 423,
+"rel": "2000/2000ApJS..126..133W/FBQS_J163302.0+392427:S:w2000.txt",
+"file": "423__2000__2000ApJS..126..133W__FBQS_J163302.0+392427:S:w2000.txt",
+"ok": true
+},
+{
+"row": 425,
+"rel": "1996/1996ApJS..107..541L/3C_345:S:Opt:l1996.txt",
+"file": "425__1996__1996ApJS..107..541L__3C_345:S:Opt:l1996.txt",
+"ok": true
+},
+{
+"row": 425,
+"rel": "2000/2000ApJS..126..133W/FBQS_J164258.7+394837:S:w2000.txt",
+"file": "425__2000__2000ApJS..126..133W__FBQS_J164258.7+394837:S:w2000.txt",
+"ok": true
+},
+{
+"row": 425,
+"rel": "2012/2012RMxAA..48....9T/3C_345:S:CIV:tcc2012.txt",
+"file": "425__2012__2012RMxAA..48....9T__3C_345:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 425,
+"rel": "2012/2012RMxAA..48....9T/3C_345:S:HB:tcc2012.txt",
+"file": "425__2012__2012RMxAA..48....9T__3C_345:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 425,
+"rel": "2012/2012RMxAA..48....9T/3C_345:S:MgII:tcc2012.txt",
+"file": "425__2012__2012RMxAA..48....9T__3C_345:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 428,
+"rel": "1992/1992ApJS...80..109B/PG_1700+518:S:B_V:bg1992.txt",
+"file": "428__1992__1992ApJS...80..109B__PG_1700+518:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 428,
+"rel": "2016/2016ApJS..226...19F/PG_1700+518:S:CII158.3x3.txt",
+"file": "428__2016__2016ApJS..226...19F__PG_1700+518:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 428,
+"rel": "2016/2016ApJS..226...19F/PG_1700+518:S:CII158.c.txt",
+"file": "428__2016__2016ApJS..226...19F__PG_1700+518:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 428,
+"rel": "2016/2016ApJS..226...19F/PG_1700+518:S:CII158.u5x5.txt",
+"file": "428__2016__2016ApJS..226...19F__PG_1700+518:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 429,
+"rel": "1992/1992ApJS...80..109B/PG_1704+608:S:B_V:bg1992.txt",
+"file": "429__1992__1992ApJS...80..109B__PG_1704+608:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 429,
+"rel": "2006/2006A+A...457...61R/3C_351:S:JHK:rrp2006.txt",
+"file": "429__2006__2006A+A...457...61R__3C_351:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 430,
+"rel": "2000/2000ApJS..126..133W/FBQS_J170634.1+361508:S:w2000.txt",
+"file": "430__2000__2000ApJS..126..133W__FBQS_J170634.1+361508:S:w2000.txt",
+"ok": true
+},
+{
+"row": 437,
+"rel": "2008/2008ApJS..178..280B/8C_1821+643:S:FIR:b2008.txt",
+"file": "437__2008__2008ApJS..178..280B__8C_1821+643:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 437,
+"rel": "2010/2010MNRAS.402.2441D/HB89_1821+643:S:Opt:d2010.txt",
+"file": "437__2010__2010MNRAS.402.2441D__HB89_1821+643:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 439,
+"rel": "1996/1996ApJS..107..541L/3C_390.3:S:Opt:l1996.txt",
+"file": "439__1996__1996ApJS..107..541L__3C_390.3:S:Opt:l1996.txt",
+"ok": true
+},
+{
+"row": 439,
+"rel": "2009/2009A+A...495.1033B/3C_390.3:S:B:bcc2009.txt",
+"file": "439__2009__2009A+A...495.1033B__3C_390.3:S:B:bcc2009.txt",
+"ok": true
+},
+{
+"row": 439,
+"rel": "2009/2009A+A...495.1033B/3C_390.3:S:RI:bcc2009.txt",
+"file": "439__2009__2009A+A...495.1033B__3C_390.3:S:RI:bcc2009.txt",
+"ok": true
+},
+{
+"row": 439,
+"rel": "2012/2012RMxAA..48....9T/3C_390.3:S:CIV:tcc2012.txt",
+"file": "439__2012__2012RMxAA..48....9T__3C_390.3:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 439,
+"rel": "2012/2012RMxAA..48....9T/3C_390.3:S:HB:tcc2012.txt",
+"file": "439__2012__2012RMxAA..48....9T__3C_390.3:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 439,
+"rel": "2012/2012RMxAA..48....9T/3C_390.3:S:MgII:tcc2012.txt",
+"file": "439__2012__2012RMxAA..48....9T__3C_390.3:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 441,
+"rel": "2000/2000UZC...C......0F/19/CGCG_1903.9+4223:S:UBVR:f2000.txt",
+"file": "441__2000__2000UZC...C......0F__19__CGCG_1903.9+4223:S:UBVR:f2000.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2009/2009MNRAS.399..683J/130/6dFJ1921142-584013:S:VR:j2009.txt",
+"file": "442__2009__2009MNRAS.399..683J__130__6dFJ1921142-584013:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:CII158.3x3.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:CII158.c.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:CII158.u5x5.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:OI63.3x3.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:OI63.c.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:OI63.u5x5.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:OIII88.3x3.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:OIII88.c.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 442,
+"rel": "2016/2016ApJS..226...19F/ESO_141-_G_055:S:OIII88.u5x5.txt",
+"file": "442__2016__2016ApJS..226...19F__ESO_141-_G_055:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 443,
+"rel": "1996/1996ApJS..107..541L/HB89_1928+738:S:Opt:l1996.txt",
+"file": "443__1996__1996ApJS..107..541L__HB89_1928+738:S:Opt:l1996.txt",
+"ok": true
+},
+{
+"row": 443,
+"rel": "2012/2012RMxAA..48....9T/HB89_1928+738:S:HB:tcc2012.txt",
+"file": "443__2012__2012RMxAA..48....9T__HB89_1928+738:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "1978/1978A+A....68..321S/NGC_6814:S:HI:s1978.txt",
+"file": "444__1978__1978A+A....68..321S__NGC_6814:S:HI:s1978.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "1984/1984ApJ...277...92M/NGC_6814:S:HI:m1984.txt",
+"file": "444__1984__1984ApJ...277...92M__NGC_6814:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "1988/1988ApJS...67....1T/NGC_6814:S:HI:tc1988.txt",
+"file": "444__1988__1988ApJS...67....1T__NGC_6814:S:HI:tc1988.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "2004/2004AJ....128...16K/HIPASS_J1942-10:S:HI:ksk2004.txt",
+"file": "444__2004__2004AJ....128...16K__HIPASS_J1942-10:S:HI:ksk2004.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "2005/2005ApJS..160..149S/AGC_590025:S:HI:shg2005.txt",
+"file": "444__2005__2005ApJS..160..149S__AGC_590025:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "2009/2009MNRAS.399..683J/90/6dFJ1942406-101925:S:VR:j2009.txt",
+"file": "444__2009__2009MNRAS.399..683J__90__6dFJ1942406-101925:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 444,
+"rel": "2015/2015MNRAS.447.1531C/part1/PGC_063545:S:HI:ct2015.txt",
+"file": "444__2015__2015MNRAS.447.1531C__part1__PGC_063545:S:HI:ct2015.txt",
+"ok": true
+},
+{
+"row": 445,
+"rel": "2009/2009MNRAS.399..683J/91/6dFJ2005530-413442:S:VR:j2009.txt",
+"file": "445__2009__2009MNRAS.399..683J__91__6dFJ2005530-413442:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 446,
+"rel": "2009/2009MNRAS.399..683J/92/6dFJ2021516-311723:S:VR:j2009.txt",
+"file": "446__2009__2009MNRAS.399..683J__92__6dFJ2021516-311723:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2006/2006A+A...457...61R/MRK_0509:S:JHK:rrp2006.txt",
+"file": "447__2006__2006A+A...457...61R__MRK_0509:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2008/2008ApJS..178..280B/MRK_0509:S:FIR:b2008.txt",
+"file": "447__2008__2008ApJS..178..280B__MRK_0509:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:CII158.3x3.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:CII158.c.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:CII158.u5x5.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:NII122.3x3.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:NII122.c.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:NII122.u5x5.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OI145.3x3.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OI145.c.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OI145.u5x5.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OI63.3x3.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OI63.c.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OI63.u5x5.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OIII88.3x3.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OIII88.c.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 447,
+"rel": "2016/2016ApJS..226...19F/MRK_0509:S:OIII88.u5x5.txt",
+"file": "447__2016__2016ApJS..226...19F__MRK_0509:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 448,
+"rel": "1992/1992ApJS...80..109B/PG_2112+059:S:B_V:bg1992.txt",
+"file": "448__1992__1992ApJS...80..109B__PG_2112+059:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 449,
+"rel": "2012/2012RMxAA..48....9T/HB89_2128-123:S:CIV:tcc2012.txt",
+"file": "449__2012__2012RMxAA..48....9T__HB89_2128-123:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 449,
+"rel": "2012/2012RMxAA..48....9T/HB89_2128-123:S:HB:tcc2012.txt",
+"file": "449__2012__2012RMxAA..48....9T__HB89_2128-123:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 449,
+"rel": "2012/2012RMxAA..48....9T/HB89_2128-123:S:MgII:tcc2012.txt",
+"file": "449__2012__2012RMxAA..48....9T__HB89_2128-123:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 450,
+"rel": "1992/1992ApJS...80..109B/PG_2130+099:S:B_V:bg1992.txt",
+"file": "450__1992__1992ApJS...80..109B__PG_2130+099:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 450,
+"rel": "2005/2005ApJS..160..149S/UGC_11763:S:HI:shg2005.txt",
+"file": "450__2005__2005ApJS..160..149S__UGC_11763:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 451,
+"rel": "2009/2009MNRAS.399..683J/102/6dFJ2136231-622401:S:VR:j2009.txt",
+"file": "451__2009__2009MNRAS.399..683J__102__6dFJ2136231-622401:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 452,
+"rel": "2009/2009MNRAS.399..683J/135/6dFJ2137452-143256:S:VR:j2009.txt",
+"file": "452__2009__2009MNRAS.399..683J__135__6dFJ2137452-143256:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 453,
+"rel": "2010/2010MNRAS.402.2441D/HB89_2141+175:S:Opt:d2010.txt",
+"file": "453__2010__2010MNRAS.402.2441D__HB89_2141+175:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 454,
+"rel": "2010/2010MNRAS.402.2441D/HB89_2201+315:S:Opt:d2010.txt",
+"file": "454__2010__2010MNRAS.402.2441D__HB89_2201+315:S:Opt:d2010.txt",
+"ok": true
+},
+{
+"row": 454,
+"rel": "2012/2012RMxAA..48....9T/HB89_2201+315:S:CIV:tcc2012.txt",
+"file": "454__2012__2012RMxAA..48....9T__HB89_2201+315:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 454,
+"rel": "2012/2012RMxAA..48....9T/HB89_2201+315:S:HB:tcc2012.txt",
+"file": "454__2012__2012RMxAA..48....9T__HB89_2201+315:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 454,
+"rel": "2012/2012RMxAA..48....9T/HB89_2201+315:S:MgII:tcc2012.txt",
+"file": "454__2012__2012RMxAA..48....9T__HB89_2201+315:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 455,
+"rel": "2012/2012RMxAA..48....9T/HB89_2216-038:S:CIV:tcc2012.txt",
+"file": "455__2012__2012RMxAA..48....9T__HB89_2216-038:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 455,
+"rel": "2012/2012RMxAA..48....9T/HB89_2216-038:S:MgII:tcc2012.txt",
+"file": "455__2012__2012RMxAA..48....9T__HB89_2216-038:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 457,
+"rel": "1992/1992ApJS...80..109B/PG_2233+134:S:B_V:bg1992.txt",
+"file": "457__1992__1992ApJS...80..109B__PG_2233+134:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 458,
+"rel": "1984/1984ApJ...277...92M/ARK_564:S:HI:m1984.txt",
+"file": "458__1984__1984ApJ...277...92M__ARK_564:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 458,
+"rel": "2005/2005ApJS..160..149S/UGC_12163:S:HI:shg2005.txt",
+"file": "458__2005__2005ApJS..160..149S__UGC_12163:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 458,
+"rel": "2006/2006A+A...457...61R/ARK_564:S:JHK:rrp2006.txt",
+"file": "458__2006__2006A+A...457...61R__ARK_564:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 458,
+"rel": "2011/2011AJ....142..170H/A01/UGC_012163:S:HI:hgm2011.txt",
+"file": "458__2011__2011AJ....142..170H__A01__UGC_012163:S:HI:hgm2011.txt",
+"ok": true
+},
+{
+"row": 458,
+"rel": "2018/2018ApJ...861...49H/05/UGC_12163:S:HI:hgk2018.txt",
+"file": "458__2018__2018ApJ...861...49H__05__UGC_12163:S:HI:hgk2018.txt",
+"ok": true
+},
+{
+"row": 459,
+"rel": "2012/2012RMxAA..48....9T/HB89_2243-123:S:CIV:tcc2012.txt",
+"file": "459__2012__2012RMxAA..48....9T__HB89_2243-123:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 459,
+"rel": "2012/2012RMxAA..48....9T/HB89_2243-123:S:HB:tcc2012.txt",
+"file": "459__2012__2012RMxAA..48....9T__HB89_2243-123:S:HB:tcc2012.txt",
+"ok": true
+},
+{
+"row": 459,
+"rel": "2012/2012RMxAA..48....9T/HB89_2243-123:S:MgII:tcc2012.txt",
+"file": "459__2012__2012RMxAA..48....9T__HB89_2243-123:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 461,
+"rel": "2012/2012RMxAA..48....9T/3C_454.3:S:CIV:tcc2012.txt",
+"file": "461__2012__2012RMxAA..48....9T__3C_454.3:S:CIV:tcc2012.txt",
+"ok": true
+},
+{
+"row": 461,
+"rel": "2012/2012RMxAA..48....9T/HB89_2251+158:S:MgII:tcc2012.txt",
+"file": "461__2012__2012RMxAA..48....9T__HB89_2251+158:S:MgII:tcc2012.txt",
+"ok": true
+},
+{
+"row": 462,
+"rel": "2009/2009MNRAS.399..683J/110/6dFJ2254059-173455:S:VR:j2009.txt",
+"file": "462__2009__2009MNRAS.399..683J__110__6dFJ2254059-173455:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 463,
+"rel": "1992/1992ApJS...80..109B/PG_2251+113:S:B_V:bg1992.txt",
+"file": "463__1992__1992ApJS...80..109B__PG_2251+113:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1979/1979A+A....75...19B/NGC_7469:S:HI:bcf1979.txt",
+"file": "464__1979__1979A+A....75...19B__NGC_7469:S:HI:bcf1979.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1982/1982A+A...109..155R/NGC_7469:S:HI:rh1982.txt",
+"file": "464__1982__1982A+A...109..155R__NGC_7469:S:HI:rh1982.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1982/1982ApJ...260...75M/NGC_7469:S:HI:m1982.txt",
+"file": "464__1982__1982ApJ...260...75M__NGC_7469:S:HI:m1982.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1984/1984ApJ...277...92M/NGC_7469:S:HI:m1984.txt",
+"file": "464__1984__1984ApJ...277...92M__NGC_7469:S:HI:m1984.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1988/1988ApJ...335..104M/UGC_12332:S:HI:ms1988.txt",
+"file": "464__1988__1988ApJ...335..104M__UGC_12332:S:HI:ms1988.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1992/1992ApJS...79..255K/NGC_7469:S:UBVR:k1992.txt",
+"file": "464__1992__1992ApJS...79..255K__NGC_7469:S:UBVR:k1992.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1995/1995ApJS...98..129K/NGC_7469:S:B:ksv1995.txt",
+"file": "464__1995__1995ApJS...98..129K__NGC_7469:S:B:ksv1995.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "1995/1995ApJS...98..129K/NGC_7469:S:R:ksv1995.txt",
+"file": "464__1995__1995ApJS...98..129K__NGC_7469:S:R:ksv1995.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2005/2005ApJS..160..149S/UGC_12332:S:HI:shg2005.txt",
+"file": "464__2005__2005ApJS..160..149S__UGC_12332:S:HI:shg2005.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2006/2006A+A...457...61R/NGC_7469:S:JHK:rrp2006.txt",
+"file": "464__2006__2006A+A...457...61R__NGC_7469:S:JHK:rrp2006.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2006/2006ApJS..164...81M/NGC_7469:S:Opt:mk2006.txt",
+"file": "464__2006__2006ApJS..164...81M__NGC_7469:S:Opt:mk2006.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2008/2008ApJS..178..280B/NGC_7469:S:FIR:b2008.txt",
+"file": "464__2008__2008ApJS..178..280B__NGC_7469:S:FIR:b2008.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2015/2015ApJS..217...13M/NGC_7469:S:NIR:mrm2015.txt",
+"file": "464__2015__2015ApJS..217...13M__NGC_7469:S:NIR:mrm2015.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:CII158.3x3.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:CII158.3x3.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:CII158.c.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:CII158.c.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:CII158.u5x5.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:CII158.u5x5.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:NII122.3x3.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:NII122.3x3.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:NII122.c.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:NII122.c.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:NII122.u5x5.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:NII122.u5x5.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:NIII57.3x3.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:NIII57.3x3.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:NIII57.c.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:NIII57.c.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:NIII57.u5x5.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:NIII57.u5x5.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OI145.3x3.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OI145.3x3.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OI145.c.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OI145.c.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OI145.u5x5.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OI145.u5x5.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OI63.3x3.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OI63.3x3.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OI63.c.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OI63.c.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OI63.u5x5.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OI63.u5x5.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OIII88.3x3.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OIII88.3x3.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OIII88.c.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OIII88.c.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2016/2016ApJS..226...19F/NGC_7469:S:OIII88.u5x5.txt",
+"file": "464__2016__2016ApJS..226...19F__NGC_7469:S:OIII88.u5x5.txt",
+"ok": true
+},
+{
+"row": 464,
+"rel": "2018/2018ApJ...861...49H/05/UGC_12332:S:HI:hgk2018.txt",
+"file": "464__2018__2018ApJ...861...49H__05__UGC_12332:S:HI:hgk2018.txt",
+"ok": true
+},
+{
+"row": 467,
+"rel": "1992/1992ApJS...80..109B/PG_2308+098:S:B_V:bg1992.txt",
+"file": "467__1992__1992ApJS...80..109B__PG_2308+098:S:B_V:bg1992.txt",
+"ok": true
+},
+{
+"row": 470,
+"rel": "2009/2009MNRAS.399..683J/115/6dFJ2341456-004641:S:VR:j2009.txt",
+"file": "470__2009__2009MNRAS.399..683J__115__6dFJ2341456-004641:S:VR:j2009.txt",
+"ok": true
+},
+{
+"row": 473,
+"rel": "2009/2009MNRAS.399..683J/116/6dFJ2351561-010913:S:VR:j2009.txt",
+"file": "473__2009__2009MNRAS.399..683J__116__6dFJ2351561-010913:S:VR:j2009.txt",
+"ok": true
+}
+]

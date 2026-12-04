@@ -84,3 +84,14 @@ switches UVFIT_SINGLE=1, UVFIT_FE3=1, default = two-Gaussian C III], no Fe III):
 Conclusion: the C III] peak is model-dependent at the 200-400 km/s level and is
 only a coarse (~500 km/s) redshift check; count it only where stable across
 models.  Mg II two-component is strongly favoured (BIC +43) and stable.
+
+## NED text spectra (2026-12-03)
+astroquery's Ned.get_spectra returns FITS only; NED also serves many spectra as
+TEXT (UZC/FAST, Torrealba+2012 SPM, 6dF, 2dF, NFGS, H I profiles digitised from
+papers, Cornell/ALFALFA H I ...).  GTR found the gap via CGCG 535-012.
+survey_ned_all.py lists every file on NED's NEDspectra page (ned_all_listing.json);
+missing .txt files are downloaded to data_v23/optical_lit/ned_txt/ (manifest
+ned_txt_manifest.json) and read by build_optical3.py (run after build_optical2,
+before fit_uv_lines).  Result: 108 objects gain panels; 345/366 with optical/H I.
+Torrealba+2012 wavelength zero point: vs SDSS (1 object) -151 km/s, vs 3C 273
+-114 km/s -- treat Torrealba [O III] offsets as uncertain by ~100-150 km/s.
