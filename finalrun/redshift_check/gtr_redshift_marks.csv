@@ -1,13 +1,16 @@
 row,status,note
+1,ok,
 2,look,P may be better than W
 3,ok,
 4,ok,NED better than used (but says N)
+5,ok,
 6,ok,narrow O lines trump Balmer lines
 7,ok,
 8,ok,
 9,ok,
 11,look,Reshift slightly too low?
-13,fix,Redshift way wrong.
+12,ok,
+13,ok,Red dot-dash seems best to me.
 14,ok,N better than used?
 15,ok,
 16,look,redshift too high?
@@ -16,11 +19,12 @@ row,status,note
 19,ok,
 20,ok,
 21,ok,N better than used?
-22,look,All the UVES lines look very different.  FOS CIII very odd
+22,look,[Claude 12-04: I Zw 1's [O III] is famously blueshifted; narrow H-beta (UVES) is +220. Host-galaxy H I: Springob 2005 0.061169 ±5 km/s and RC3 0.061086 -> +400 km/s. Proposed override 0.061169 (H I).] I don't know how to decide what is right.  All the UVES lines look very different.  FOS CIII very odd
 23,ok,
-24,ok,
+24,ok,Looks fine to me.
 25,ok,
-27,look,"Probably fine, but why no optical spectrum"
+26,ok,"[marked OK at GTR's request 2026-12-04: good enough, no optical spectrum; Mg II agrees]"
+27,ok,Used consistent with HI
 28,look,redshift too high?
 29,ok,
 30,ok,
@@ -42,29 +46,34 @@ row,status,note
 46,ok,
 47,ok,
 49,ok,
+50,ok,"[marked OK at GTR's request 2026-12-04: good enough, no optical spectrum]"
 51,ok,
-52,ok,[z revised 2026-11-30: please re-check]
+52,look,"[Claude 12-04: I find no clean detection in the one H I profile (1984), and both 6dF spectra put [O III] at the revised value. Keep revised.] N may be better than revised based on HI.  That wouldn't be crazy for a windy OIII."
 54,ok,NED better than used (but says N for used)
-55,look,redshift too high?
+55,ok,Red dot-dash seems best to me.
 56,ok,
 57,ok,
 58,ok,
 59,ok,
 61,look,NED slightly better at OII
 62,ok,Based on OII over MgII
-63,look,Not well constrained?
+63,fix,[Claude 12-04: two Torrealba spectra give [O III] +77±21 and +119±26 (mean +98); their [O II] +456 (S/N 11) disagrees. Proposed override 0.57101 (mean [O III]); Torrealba may read ~100 km/s low.] 2012 spectrum suggests slightly higher than value used.
 64,ok,
-65,look,ESO and HST data don't seem to be on same wavelength scale
+65,look,"[Claude 12-04: H I, three profiles: -25±2 km/s = NED 0.005017, under half a pixel. Keep, or adopt NED.] NED value may be slightly better."
 66,ok,
 67,ok,[z revised 2026-11-30: please re-check]
 68,ok,
+69,ok,"[marked OK at GTR's request 2026-12-04: good enough, no spectrum anywhere]"
 70,ok,
 72,look,Redshift is too low if anything.
 73,ok,
-74,ok,N better than used?
+74,look,[Claude 12-04: H I +60 (S/N 5) vs revised +129: within a pixel. Revised is fine.] Revised seems OK.
 75,ok,
+76,look,N seems slightly more accurate
+77,ok,
+78,ok,[marked OK at GTR's request 2026-12-04: good enough; the 0.374 alternative is ruled out by C III]]
 79,look,UVES data look odd
-81,look,Redshift looks too low
+81,look,"[Claude 12-04: the DESI fibre is on the object (<1 arcsec). DESI [O III] +431 (sigma 90, S/N 13); one H I profile at +11 (S/N 9). Unresolved: a single-dish H I beam can include a neighbour. Keep revised unless you prefer H I.] Revised seems inconsistent with HI, but then OIII makes no sense."
 82,ok,
 84,ok,
 85,ok,Based on OII over MgII
@@ -92,11 +101,11 @@ row,status,note
 116,ok,
 119,ok,Based on OII over OIII
 122,ok,
-123,look,Redshift looks too low.
+123,ok,The red dot-dashed looks good to me.
 125,ok,
 126,ok,Override seems appropriate
 129,ok,
-130,look,N may be better?
+130,,"[z revised again 2026-12-03 to NED 0.192696 = [O II] peak: please re-check] Yes, the peak of OII is probably a better choice."
 131,look,"MgII is redshifted, but OII and OIII define systemic."
 132,ok,
 134,ok,
@@ -118,9 +127,9 @@ row,status,note
 161,ok,
 162,ok,
 164,look,redshift slightly too low
-166,look,redshift way too high
+166,ok,Red dot-dash seems best to me.
 167,ok,
-168,fix,Looks odd
+168,look,"[Claude 12-04: reading H I: systemic = midpoint between the profile's edges. Eight independent profiles agree; the profile is lopsided (strong horn at +100, NGC 3227 interacts with NGC 3226), so the 20%-level midpoint is the robust one: -25±10 km/s. Far-IR lines +17. The 1992 spectrum is integrated light. Keep 0.0039.] I don't know how to read/interpret the HI.  z seems high from OIII in 1992, but Not sure that is the best indicator"
 169,look,N is better than W
 170,ok,
 173,ok,
@@ -133,6 +142,7 @@ row,status,note
 181,ok,
 182,ok,
 183,ok,
+185,ok,[marked OK at GTR's request 2026-12-04: good enough; Marziani 1996 and C III] agree]
 187,ok,
 188,look,The 2 STIS spectra don't seem to agree.
 189,ok,
@@ -155,9 +165,10 @@ row,status,note
 215,ok,
 216,look,redshift slightly too low
 217,ok,
-218,ok,
+218,look,"[Claude 12-04: 6dF [O III] +2 (S/N 101), H I +41, NED +68: all within a pixel. Keep.] N may be better based on HI and not terrible for OIII either"
 219,look,NED slightly better at OIII?
 220,ok,
+221,ok,[marked OK at GTR's request 2026-12-04: good enough; Marziani 1996 -91 km/s]
 222,ok,
 223,ok,
 224,ok,
@@ -170,9 +181,9 @@ row,status,note
 234,ok,
 235,ok,
 236,ok,
-237,look,
+237,look,"[Claude 12-04: the two 2006 spectra are different apertures: the NUCLEUS ([O III] -117, S/N 60) and a 200x240 arcsec drift scan of the whole galaxy ([O III] +170 at S/N 9, weak, dominated by disk H II regions). STIS -15, 1980 -67; H I midpoint +2 = the value used. Keep.] Two spectra from same 2006 paper seem to disagree on whether redshift is high or low??"
 238,ok,
-239,look,I can't believe that these are the best spectra of NGC41
+239,ok,
 240,ok,
 242,ok,
 244,look,W must fit 2 OIII components
@@ -180,9 +191,10 @@ row,status,note
 246,ok,N better than S?
 247,ok,
 248,ok,
+251,ok,[marked OK at GTR's request 2026-12-04: good enough; Huchra 1990 and Mg II agree]
 252,ok,N better than used?
 254,ok,
-255,look,Some evidence that redshift is too high (or that there are problems)
+255,fix,"[Claude 12-04: the two spectra with lines near -240 km/s (2007 MNRAS, Ho 1995) were de-redshifted files: at z = 0.0008 our rest-frame test could not tell, now fixed and both excluded. Observed-frame evidence: SDSS [O III] +90, UZC H-alpha +82, four H I profiles +75±3, so z = 0.00105. 0.0008 is a one-significant-figure value and is ~80 km/s too LOW, not high. Proposed override 0.001051 (H I).] We should use the peak of OIII or OII, but ask ourselves how an NGC redshift could be off by that much?  SDSS doesn't seems to match MNRAS, difference of systems?"
 256,ok,
 257,look,"Most famous quasar, but see if OIII is too low?"
 258,look,close enough
@@ -192,7 +204,7 @@ row,status,note
 263,ok,
 264,ok,
 265,look,"Difficult case, chosen value is justified, however"
-266,ok,
+266,ok,Agree with revised.
 270,ok,
 271,ok,
 272,look,N may be slightly better
@@ -203,6 +215,7 @@ row,status,note
 278,ok,
 280,ok,
 281,ok,
+283,ok,I have no strong reason to change it.
 285,ok,
 286,ok,
 287,ok,
@@ -216,7 +229,7 @@ row,status,note
 297,ok,
 298,ok,
 299,ok,
-300,ok,
+300,ok,I assume that the OII spike is noise and that MgII looks good enough.
 301,ok,
 302,ok,
 305,ok,
@@ -224,22 +237,24 @@ row,status,note
 308,ok,
 310,ok,
 311,ok,
-312,ok,
+312,ok,I think OK.  NED looks like it is on a wind component.  W is marking core.
 313,ok,
 315,ok,
 316,ok,
 317,ok,
 319,ok,
+320,ok,[marked OK at GTR's request 2026-12-04: good enough; Marziani 1996 and Mg II agree]
 321,ok,
 322,ok,
 323,ok,
 324,look,Halfway between W and N would be best.
+325,ok,OK if really no spectra.
 327,ok,
 328,ok,
 329,ok,
 331,look,Redshift is too low if anything.
 332,ok,
-333,ok,
+333,look,"OIII is a mess.  An argument could be made for the peak of OIII, but I assume that W is fitting multiple components and picking the peak of the systemic component."
 336,ok,
 337,ok,
 338,ok,
@@ -255,7 +270,7 @@ row,status,note
 348,ok,
 350,ok,
 351,ok,
-353,ok,
+353,look,"[Claude 12-04: H I is weak and inconsistent (midpoints +73 to +205, S/N 5-15); UZC [O III] -14. Keep.] NED may be better but 1992 and 1999 spectra don't seem to be on same system."
 354,ok,
 355,ok,N better than used
 356,ok,
@@ -271,12 +286,14 @@ row,status,note
 369,ok,N better than used
 371,look,"Used is fine, but N or P may be better?"
 375,ok,
+377,ok,[marked OK at GTR's request 2026-12-04: good enough; 0.129 from GTR's earlier blend-registration override]
 378,ok,
 379,ok,
 380,look,"SDSS uses the reddest peak in OIII, which could be right"
 381,ok,
 382,ok,
 383,look,Could be slightly too low.
+385,ok,[marked OK at GTR's request 2026-12-04: good enough; UZC measurement]
 386,ok,[z revised 2026-11-30: please re-check]
 387,ok,
 388,ok,
@@ -294,10 +311,12 @@ row,status,note
 405,ok,
 406,ok,
 407,ok,
-408,look,NED slightly better?
+408,look,"[Claude 12-04: two H I profiles disagree (+71, -38); UZC [O III] -96. Keep.] Data seem contradictory, but Used is not crazy?"
+410,ok,[marked OK at GTR's request 2026-12-04: good enough; NED's 0.12109 is the outlier]
 411,ok,
 412,ok,
 414,ok,
+416,ok,[marked OK at GTR's request 2026-12-04: good enough; two papers measured 0.114]
 417,ok,
 418,ok,
 419,ok,
@@ -311,29 +330,38 @@ row,status,note
 432,ok,
 433,ok,
 436,look,check source again
-439,look,Well known odd object.  Possible that redshift should be higher
+437,ok,[marked OK at GTR's request 2026-12-04: good enough; 2018 MNRAS -34 km/s]
+439,fix,"[Claude 12-04: Torrealba [O III] +137±17, narrow H-beta +144; 2009 spectrum narrow H-alpha +77; NED 0.056135 is +172. Torrealba may read ~100 km/s low. Proposed override 0.056135 (NED, consistent with [O III]).] 2012 and 2009 spectra don't seem to be on same system.  But the peak of OIII is at higher redshift for both."
+440,ok,"[marked OK at GTR's request 2026-12-04: good enough, no spectrum anywhere]"
 441,ok,
 442,ok,
-444,ok,
+443,ok,I have no strong reason to change it.
+444,ok,I see no reason to change.
 445,ok,
 446,ok,
 447,ok,
+448,ok,"[marked OK at GTR's request 2026-12-04: good enough; literature spread 0.457-0.466, BG92 used H-beta]"
+449,fix,"[Claude 12-04: yes. Torrealba [O III] +278±6 gives z = 0.50099, i.e. the 0.501 most papers quote; the UVES [O II] agrees (+278). Proposed override 0.50099.] We should use the peak of OIII.  Is that the 0.501?"
 450,ok,"OIII and OII are too low, but that will make Ha and Hb look too high."
 451,ok,[z revised 2026-11-30: please re-check]
 452,ok,
+453,ok,Not worth making a small chang
 454,ok,
 455,ok,
 457,ok,
-458,look,"Chosen based on CIII, but could be higher"
+458,look,"[Claude 12-04: three independent H I profiles agree: +190±10 km/s, z = 0.024672 (NED's 0.024684 is the H I value). Proposed override 0.024672.] It seems like the HI agrees well with NED (or NED is from that).  We should consider that value."
 459,look,Halfway between used and Sulentic might be better.
+460,ok,
 461,look,UVES spectra odd?
 462,ok,
-463,look,Looks too high?
-464,ok,
+463,ok,"Red dot-dashed is closest to OIII peak, but it is pretty broad, so I'm inclined to think that the solid black might be closer to systemic."
+464,look,"[Claude 12-04: H I, six profiles: +34±12 km/s (half a pixel). The 1992 spectrum is integrated light over a large aperture, so its [O II] (-331) is not systemic. Keep (or adopt the H I value 0.016385).] 1992 and 2006 spectra don't seem to be on same system.  Check before deciding."
+465,ok,[marked OK at GTR's request 2026-12-04: good enough; 6dF spectrum agrees]
 466,ok,
+467,look,"Used seems fine, but no other spectra?"
 468,ok,
 470,ok,
-471,fix,Redshift is too low.
+471,ok,"Red dot-dashed look OK for OIII, but is too low for OII.   The third largest value (from LAMOST?) looks like it could be a good fit to the systemic component of OIII "
 472,ok,
 473,ok,
 474,ok,
