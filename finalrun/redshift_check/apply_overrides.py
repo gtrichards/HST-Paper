@@ -25,13 +25,14 @@ for r in rows:
         except Exception: pass
     if r.get("pubs"):
         a = np.array([p["dv"] for p in r["pubs"]]); r.update(pub_lo=float(a.min()), pub_hi=float(a.max()), pub_med=float(np.median(a)))
-    r.pop("z_prevrev", None); r.pop("rule", None)
+    r.pop("z_prevrev", None); r.pop("rule", None); r.pop("z_final", None)
     if FINAL is not None:
         # GTR 2026-12-04: the final redshift comes from the rules (apply_rules.py),
         # matched by row; the revision in force before the rules is shown too.
         f = FINAL.get(r["row"])
         if f is not None:
             r["rule"] = f["rule"] + ((" -- " + f["note"]) if f.get("note") else "")
+            r["z_final"] = f["z_final"]
             import re as _re
             m_ = _re.search(r"candidate (0\.\d+)", f.get("note") or "")
             r.pop("z_rejected", None)
