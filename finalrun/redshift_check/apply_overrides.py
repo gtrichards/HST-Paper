@@ -13,6 +13,27 @@ key = {str(o).strip(): float(z) for o, z in zip(ov.object, ov.z)}
 import os
 FINAL = {o["row"]: o for o in json.load(open(S + "/../rules_final.json"))} if os.path.exists(S + "/../rules_final.json") else None
 PREV = json.load(open(S + "/z_prev_revision.json")) if os.path.exists(S + "/z_prev_revision.json") else {}
+def why(f):
+    """Plain-language origin of the final redshift (GTR 2026-12-04)."""
+    rule, ft, zc = f["rule"], f.get("fit"), f["z_cat"]
+    cat = "the catalog value %.6f" % zc
+    if rule.startswith("1"):
+        return ("Rule 1 (narrow lines): the core of %s fitted in the %s spectrum, %+d km/s from %s "
+                "(more than two 69 km/s pixels), S/N %d." % (ft["line"], ft["src"], ft["dv"], cat, ft["snr"]))
+    if rule.startswith("2"):
+        what = "the host galaxy's published H I 21-cm redshift" if "H I" in rule else "the host galaxy's far-infrared lines (Herschel PACS)"
+        return "Rule 2 (host gas): %s, more than two pixels from %s." % (what, cat)
+    if rule.startswith("3"):
+        src = rule.split("-> ", 1)[1]
+        return ("Rule 3: %s was copied by Zheng et al. (2019) and is not a measurement; replaced by %s."
+                % (cat, ("the narrow-line " + src) if "core" in src else ("the published measurement " + src)))
+    if "rejected" in rule:
+        return ("Rule 4: %s is kept. Rule 1 proposed %s (red dashed line), rejected on inspection: %s"
+                % (cat, f["note"].split(":")[0].replace("candidate ", ""), f["note"].split(": ", 1)[1]))
+    if "host gas agrees" in rule:
+        return "Rule 4: %s is kept; the host galaxy's H I agrees with it within two pixels (host gas outranks the narrow lines)." % cat
+    return ("Rule 4: %s is kept; %s" % (cat, ("the narrow-line core (%+d km/s, %s) is within two pixels of it." % (ft["dv"], ft["src"]))
+            if ft else "there is no qualifying narrow-line fit (S/N >= 10) to test it."))
 n = 0
 for r in rows:
     zt = r.get("z_table", r["z"]); r["z"] = zt; r["z_table"] = zt
@@ -25,7 +46,7 @@ for r in rows:
         except Exception: pass
     if r.get("pubs"):
         a = np.array([p["dv"] for p in r["pubs"]]); r.update(pub_lo=float(a.min()), pub_hi=float(a.max()), pub_med=float(np.median(a)))
-    r.pop("z_prevrev", None); r.pop("rule", None); r.pop("z_final", None)
+    r.pop("z_prevrev", None); r.pop("rule", None); r.pop("z_final", None); r.pop("final_why", None)
     if FINAL is not None:
         # GTR 2026-12-04: the final redshift comes from the rules (apply_rules.py),
         # matched by row; the revision in force before the rules is shown too.
@@ -33,6 +54,7 @@ for r in rows:
         if f is not None:
             r["rule"] = f["rule"] + ((" -- " + f["note"]) if f.get("note") else "")
             r["z_final"] = f["z_final"]
+            r["final_why"] = why(f)
             import re as _re
             m_ = _re.search(r"candidate (0\.\d+)", f.get("note") or "")
             r.pop("z_rejected", None)

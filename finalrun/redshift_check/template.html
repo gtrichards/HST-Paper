@@ -212,7 +212,8 @@ function specBlock(r){
   const has={}; sp.cands.forEach(c=>has[c.kind]=true);
   let lg='<div class="speclegend">';
   if(r.z_final!==undefined){ const dfin=CKMS*(r.z_final-r.z)/(1+r.z);
-    lg+='<span style="font-weight:700;width:100%">FINAL proposed z = '+Number(r.z_final).toFixed(6)+(Math.abs(dfin)<=20?' \u2014 the same as Table 1 (solid black line)':' ('+(dfin>0?'+':'')+Math.round(dfin)+' km/s from Table 1; amber line)')+'</span>'; }
+    lg+='<span style="font-weight:700;width:100%">FINAL proposed z = '+Number(r.z_final).toFixed(6)+(Math.abs(dfin)<=20?' \u2014 the same as Table 1 (solid black line)':' ('+(dfin>0?'+':'')+Math.round(dfin)+' km/s from Table 1; amber line)')+'</span>';
+    if(r.final_why) lg+='<span style="width:100%">Origin: '+esc(r.final_why)+'</span>'; }
   lg+='<span><i></i>z used in Table 1: '+Number(r.z).toFixed(5)+'</span>';
   const dvOf=k=>{ const c=sp.cands.find(x=>x.kind===k); return c?c.dv:null; };
   const same=(a,b)=>a!==null&&b!==null&&Math.abs(a-b)<20;
