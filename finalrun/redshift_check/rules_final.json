@@ -1,0 +1,5033 @@
+[
+{
+"row": 1,
+"name": "RXS-J00057-5007",
+"z_cat": 0.0333,
+"z_table1": 0.0333,
+"z_prev": 0.033446,
+"z_final": 0.033446,
+"rule": "3 not a measurement -> 1988AJ.....95..284D",
+"note": "",
+"fit": null
+},
+{
+"row": 2,
+"name": "LBQS0003+0146",
+"z_cat": 0.233371515304252,
+"z_table1": 0.233371515304252,
+"z_prev": null,
+"z_final": 0.233372,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 66,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 3,
+"name": "ICRF J000559.2+160949",
+"z_cat": 0.4504,
+"z_table1": 0.4504,
+"z_prev": null,
+"z_final": 0.4504,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 4,
+"name": "Mrk 335",
+"z_cat": 0.025418,
+"z_table1": 0.025418,
+"z_prev": 0.026064,
+"z_final": 0.02608,
+"rule": "1 narrow lines: [O III] 5007 core (ESO UVES (ADP.2020-06-19T09:16:12.))",
+"note": "",
+"fit": {
+"dv": 193,
+"snr": 24,
+"src": "ESO UVES (ADP.2020-06-19T09:16:12.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 5,
+"name": "Mrk 1501",
+"z_cat": 0.08934,
+"z_table1": 0.08934,
+"z_prev": null,
+"z_final": 0.08934,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 6,
+"name": "2MASX J00122399-1022269",
+"z_cat": 0.2287656532346176,
+"z_table1": 0.2287656532346176,
+"z_prev": null,
+"z_final": 0.228766,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 1,
+"snr": 12,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 7,
+"name": "PB 8142",
+"z_cat": 0.4924766666950629,
+"z_table1": 0.4924766666950629,
+"z_prev": null,
+"z_final": 0.492477,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -65,
+"snr": 22,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 8,
+"name": "LBQS0017+0209",
+"z_cat": 0.4021788710946813,
+"z_table1": 0.4021788710946813,
+"z_prev": null,
+"z_final": 0.402179,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 9,
+"name": "QSO0020+287",
+"z_cat": 0.5144468180121746,
+"z_table1": 0.5144468180121746,
+"z_prev": null,
+"z_final": 0.514447,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -32,
+"snr": 17,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 11,
+"name": "LEDA 1790",
+"z_cat": 0.1451,
+"z_table1": 0.1451,
+"z_prev": null,
+"z_final": 0.1451,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 65,
+"snr": 21,
+"src": "HST STIS G750M (1452 s)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 12,
+"name": "Z 535-12",
+"z_cat": 0.047643,
+"z_table1": 0.047643,
+"z_prev": null,
+"z_final": 0.047643,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 5,
+"snr": 13,
+"src": "UZC (Falco et al. 1999) (NED text; CGCG_",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 13,
+"name": "LEDA 3095439",
+"z_cat": 0.12,
+"z_table1": 0.12,
+"z_prev": 0.124007,
+"z_final": 0.124016,
+"rule": "1 narrow lines: [O III] 5007 core (LAMOST DR9 obsid 475312066)",
+"note": "",
+"fit": {
+"dv": 1075,
+"snr": 22,
+"src": "LAMOST DR9 obsid 475312066",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 14,
+"name": "2MASX-J00391586-5117013",
+"z_cat": 0.029,
+"z_table1": 0.029,
+"z_prev": 0.028241,
+"z_final": 0.028231,
+"rule": "1 narrow lines: [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"note": "",
+"fit": {
+"dv": -224,
+"snr": 17,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 15,
+"name": "LEDA 2100384",
+"z_cat": 0.08,
+"z_table1": 0.08,
+"z_prev": null,
+"z_final": 0.08,
+"rule": "4 catalog (no measurement found)",
+"note": "",
+"fit": null
+},
+{
+"row": 16,
+"name": "2MASS J00435499+4234302",
+"z_cat": 0.191,
+"z_table1": 0.191,
+"z_prev": null,
+"z_final": 0.191,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -105,
+"snr": 31,
+"src": "LAMOST DR9 obsid 256701205",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 17,
+"name": "MC0042+101",
+"z_cat": 0.5857,
+"z_table1": 0.5857,
+"z_prev": null,
+"z_final": 0.5857,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 105,
+"snr": 19,
+"src": "DESI DR1 bright (z_DESI 0.58693)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 18,
+"name": "87GB 004432.0+030343",
+"z_cat": 0.6231,
+"z_table1": 0.6231,
+"z_prev": null,
+"z_final": 0.6231,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 19,
+"name": "ZTF J004818.97+394111.8",
+"z_cat": 0.135,
+"z_table1": 0.135,
+"z_prev": null,
+"z_final": 0.135,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 20,
+"name": "2MASS J00505073+3536429",
+"z_cat": 0.058,
+"z_table1": 0.058,
+"z_prev": null,
+"z_final": 0.058017,
+"rule": "3 not a measurement -> [O III] 5007 core (LAMOST DR9 obsid 491602063)",
+"note": "",
+"fit": {
+"dv": 5,
+"snr": 20,
+"src": "LAMOST DR9 obsid 491602063",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 21,
+"name": "Mrk 1148",
+"z_cat": 0.064,
+"z_table1": 0.064,
+"z_prev": 0.064337,
+"z_final": 0.064336,
+"rule": "3 not a measurement -> [O III] 5007 core (LAMOST DR9 obsid 285912185)",
+"note": "",
+"fit": {
+"dv": 95,
+"snr": 18,
+"src": "LAMOST DR9 obsid 285912185",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 22,
+"name": "I Zw 1",
+"z_cat": 0.0605,
+"z_table1": 0.059756,
+"z_prev": 0.061169,
+"z_final": 0.061128,
+"rule": "2 host gas: H I (published)",
+"note": "",
+"fit": {
+"dv": -522,
+"snr": 14,
+"src": "ESO UVES (ADP.2020-06-19T09:31:36.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 23,
+"name": "2MASS J00534614+2232224",
+"z_cat": 0.1477439224844126,
+"z_table1": 0.1477439224844126,
+"z_prev": null,
+"z_final": 0.147744,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 24,
+"name": "LEDA 3237",
+"z_cat": 0.1543,
+"z_table1": 0.1543,
+"z_prev": null,
+"z_final": 0.1543,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 53,
+"snr": 22,
+"src": "LAMOST DR9 obsid 379401164",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 25,
+"name": "[OKM2018] SWIFT J0056.9+1472",
+"z_cat": 0.1718091498586923,
+"z_table1": 0.1718091498586923,
+"z_prev": null,
+"z_final": 0.171809,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 26,
+"name": "TON-S180",
+"z_cat": 0.062,
+"z_table1": 0.062,
+"z_prev": null,
+"z_final": 0.062,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 27,
+"name": "Mrk 352",
+"z_cat": 0.01486,
+"z_table1": 0.01486,
+"z_prev": null,
+"z_final": 0.01486,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": null
+},
+{
+"row": 28,
+"name": "LEDA 3095485",
+"z_cat": 0.062817,
+"z_table1": 0.062817,
+"z_prev": null,
+"z_final": 0.062817,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 29,
+"name": "LBQS 0100+0205",
+"z_cat": 0.3938332691580054,
+"z_table1": 0.3938332691580054,
+"z_prev": null,
+"z_final": 0.393833,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -40,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 30,
+"name": "0107-0019",
+"z_cat": 0.7379901791928926,
+"z_table1": 0.7379901791928926,
+"z_prev": null,
+"z_final": 0.73799,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 31,
+"name": "QSO J0110+0019",
+"z_cat": 0.8062830165193169,
+"z_table1": 0.8062830165193169,
+"z_prev": null,
+"z_final": 0.806283,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 32,
+"name": "B20110+29",
+"z_cat": 0.3625039458420198,
+"z_table1": 0.3625039458420198,
+"z_prev": null,
+"z_final": 0.362504,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -67,
+"snr": 18,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 33,
+"name": "0115+027",
+"z_cat": 0.6671563257126756,
+"z_table1": 0.6671563257126756,
+"z_prev": null,
+"z_final": 0.667156,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -66,
+"snr": 20,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 34,
+"name": "Ton S 210",
+"z_cat": 0.116,
+"z_table1": 0.116,
+"z_prev": null,
+"z_final": 0.116,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -28,
+"snr": 11,
+"src": "ESO FORS2 (ADP.2023-12-08T11:09:11.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 35,
+"name": "ESO 113-45",
+"z_cat": 0.0461,
+"z_table1": 0.045859,
+"z_prev": null,
+"z_final": 0.0461,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -13,
+"snr": 18,
+"src": "ESO UVES (ADP.2020-06-19T09:12:56.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 36,
+"name": "QSO J0125-0006",
+"z_cat": 1.0732091996381183,
+"z_table1": 1.073209199638118,
+"z_prev": null,
+"z_final": 1.073209,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 37,
+"name": "RXJ0134-42",
+"z_cat": 0.237,
+"z_table1": 0.237,
+"z_prev": null,
+"z_final": 0.237,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 38,
+"name": "ICRF J013738.3-243053",
+"z_cat": 0.835,
+"z_table1": 0.835,
+"z_prev": null,
+"z_final": 0.835,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 39,
+"name": "2MASS J01395577+0619225",
+"z_cat": 0.3963243714693187,
+"z_table1": 0.3963243714693187,
+"z_prev": null,
+"z_final": 0.396324,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 40,
+"name": "PHL1093",
+"z_cat": 0.26,
+"z_table1": 0.26,
+"z_prev": null,
+"z_final": 0.26,
+"rule": "4 catalog (rule-1 candidate rejected)",
+"note": "candidate 0.263321 (+790, DESI DR1 bright (z_DESI 0.26379)): weak DESI lines; fit locks onto noise",
+"fit": {
+"dv": 790,
+"snr": 24,
+"src": "DESI DR1 bright (z_DESI 0.26379)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 41,
+"name": "0152+0023",
+"z_cat": 0.5893996319847848,
+"z_table1": 0.5893996319847848,
+"z_prev": null,
+"z_final": 0.5894,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 42,
+"name": "QSO J0153+0009",
+"z_cat": 0.8371579292878569,
+"z_table1": 0.8371579292878569,
+"z_prev": null,
+"z_final": 0.837158,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -64,
+"snr": 18,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 43,
+"name": "2MASS J01553002-0857040",
+"z_cat": 0.1649267928357659,
+"z_table1": 0.1649267928357659,
+"z_prev": null,
+"z_final": 0.164927,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -16,
+"snr": 32,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 44,
+"name": "LEDA 3095555",
+"z_cat": 0.1337249806307565,
+"z_table1": 0.1337249806307565,
+"z_prev": 0.132822,
+"z_final": 0.132839,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -234,
+"snr": 32,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 45,
+"name": "Mrk 1014",
+"z_cat": 0.1627878673997119,
+"z_table1": 0.1627878673997119,
+"z_prev": 0.163161,
+"z_final": 0.162788,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 114,
+"snr": 25,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 46,
+"name": "ICRF J020157.1-113233",
+"z_cat": 0.6713,
+"z_table1": 0.6713,
+"z_prev": null,
+"z_final": 0.6713,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 47,
+"name": "Mrk 1018",
+"z_cat": 0.04261,
+"z_table1": 0.04261,
+"z_prev": null,
+"z_final": 0.04261,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -7,
+"snr": 17,
+"src": "SDSS (via NED)",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 49,
+"name": "NGC 863",
+"z_cat": 0.026385,
+"z_table1": 0.026385,
+"z_prev": null,
+"z_final": 0.026385,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -47,
+"snr": 12,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 50,
+"name": "PKS0214+10",
+"z_cat": 0.408,
+"z_table1": 0.408,
+"z_prev": null,
+"z_final": 0.408,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 51,
+"name": "2MASS J02201457-0728591",
+"z_cat": 0.2137721031735916,
+"z_table1": 0.2137721031735916,
+"z_prev": null,
+"z_final": 0.213772,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 1,
+"snr": 20,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 52,
+"name": "Mrk 1044",
+"z_cat": 0.0161,
+"z_table1": 0.0161,
+"z_prev": 0.01582,
+"z_final": 0.015811,
+"rule": "3 not a measurement -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"note": "",
+"fit": {
+"dv": -85,
+"snr": 17,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 54,
+"name": "NGC 985",
+"z_cat": 0.04271,
+"z_table1": 0.04271,
+"z_prev": 0.042964,
+"z_final": 0.04271,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 77,
+"snr": 30,
+"src": "ESO XSHOOTER (ADP.2019-11-05T13:57:50.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 55,
+"name": "LEDA 10293",
+"z_cat": 0.102,
+"z_table1": 0.102,
+"z_prev": 0.101384,
+"z_final": 0.101399,
+"rule": "1 narrow lines: [O III] 5007 core (ESO UVES (ADP.2020-06-19T15:26:46.))",
+"note": "",
+"fit": {
+"dv": -164,
+"snr": 30,
+"src": "ESO UVES (ADP.2020-06-19T15:26:46.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 56,
+"name": "QSO B0250+0055",
+"z_cat": 1.0323859071656216,
+"z_table1": 1.032385907165622,
+"z_prev": null,
+"z_final": 1.032386,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 57,
+"name": "0253-0138",
+"z_cat": 0.8793399655676271,
+"z_table1": 0.8793399655676271,
+"z_prev": null,
+"z_final": 0.87934,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 58,
+"name": "ESO 31-8",
+"z_cat": 0.027619,
+"z_table1": 0.027619,
+"z_prev": null,
+"z_final": 0.027619,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 59,
+"name": "LEDA 138607",
+"z_cat": 0.0804266222243994,
+"z_table1": 0.0804266222243994,
+"z_prev": null,
+"z_final": 0.080427,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -40,
+"snr": 62,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 61,
+"name": "3C 95",
+"z_cat": 0.616,
+"z_table1": 0.616,
+"z_prev": null,
+"z_final": 0.616,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 62,
+"snr": 20,
+"src": "ESO UVES (ADP.2020-07-10T20:17:40.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 62,
+"name": "2MASSI J0352305-071102",
+"z_cat": 0.9658738719295776,
+"z_table1": 0.9658738719295776,
+"z_prev": null,
+"z_final": 0.965874,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 39,
+"snr": 13,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 63,
+"name": "PKS0403-13",
+"z_cat": 0.5705,
+"z_table1": 0.5705,
+"z_prev": 0.57101,
+"z_final": 0.5705,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 64,
+"name": "3C110",
+"z_cat": 0.7744,
+"z_table1": 0.7744,
+"z_prev": null,
+"z_final": 0.7744,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 65,
+"name": "NGC1566-NUC",
+"z_cat": 0.0051,
+"z_table1": 0.0051,
+"z_prev": null,
+"z_final": 0.0051,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": -51,
+"snr": 41,
+"src": "ESO XSHOOTER (ADP.2022-08-26T10:57:21.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 66,
+"name": "PKS0420-01",
+"z_cat": 0.915,
+"z_table1": 0.915,
+"z_prev": null,
+"z_final": 0.915,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 67,
+"name": "LB 1727",
+"z_cat": 0.104,
+"z_table1": 0.104,
+"z_prev": 0.1041,
+"z_final": 0.104066,
+"rule": "3 not a measurement -> [O III] 5007 core (ESO XSHOOTER (ADP.2021-10-25T09:57:53.))",
+"note": "",
+"fit": {
+"dv": 18,
+"snr": 29,
+"src": "ESO XSHOOTER (ADP.2021-10-25T09:57:53.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 68,
+"name": "3C 120",
+"z_cat": 0.03301,
+"z_table1": 0.033,
+"z_prev": null,
+"z_final": 0.03301,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 7,
+"snr": 42,
+"src": "LAMOST DR9 obsid 778807066",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 69,
+"name": "LEDA 3095694",
+"z_cat": 0.069001,
+"z_table1": 0.069001,
+"z_prev": null,
+"z_final": 0.069001,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 70,
+"name": "QSO J0441-4313",
+"z_cat": 0.5938,
+"z_table1": 0.5938,
+"z_prev": null,
+"z_final": 0.5938,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 72,
+"name": "IR0450-2958",
+"z_cat": 0.2855,
+"z_table1": 0.2855,
+"z_prev": null,
+"z_final": 0.2855,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 73,
+"name": "J04561-2159",
+"z_cat": 0.5346,
+"z_table1": 0.5346,
+"z_prev": null,
+"z_final": 0.5346,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 74,
+"name": "AKN120",
+"z_cat": 0.0323,
+"z_table1": 0.0323,
+"z_prev": 0.032744,
+"z_final": 0.0323,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 134,
+"snr": 17,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 75,
+"name": "Pic A",
+"z_cat": 0.035,
+"z_table1": 0.035,
+"z_prev": null,
+"z_final": 0.035,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 20,
+"snr": 37,
+"src": "ESO XSHOOTER (ADP.2022-11-07T10:49:58.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 76,
+"name": "MCG8-11-11",
+"z_cat": 0.02048,
+"z_table1": 0.0205,
+"z_prev": null,
+"z_final": 0.02048,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": null
+},
+{
+"row": 77,
+"name": "QSO J0623-6436",
+"z_cat": 0.129,
+"z_table1": 0.129,
+"z_prev": 0.128889,
+"z_final": 0.128889,
+"rule": "3 not a measurement -> 1998A&A...333...48P",
+"note": "",
+"fit": null
+},
+{
+"row": 78,
+"name": "QSO B0624+6907",
+"z_cat": 0.3702,
+"z_table1": 0.3702,
+"z_prev": null,
+"z_final": 0.3702,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 79,
+"name": "QSO J0635-7516",
+"z_cat": 0.651,
+"z_table1": 0.651,
+"z_prev": null,
+"z_final": 0.651,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 81,
+"name": "MKN 374",
+"z_cat": 0.04263,
+"z_table1": 0.0426,
+"z_prev": 0.044098,
+"z_final": 0.044112,
+"rule": "1 narrow lines: [O III] 5007 core (DESI DR1 bright (z_DESI 0.04369))",
+"note": "",
+"fit": {
+"dv": 426,
+"snr": 13,
+"src": "DESI DR1 bright (z_DESI 0.04369)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 82,
+"name": "LEDA 88588",
+"z_cat": 0.0408,
+"z_table1": 0.0408,
+"z_prev": null,
+"z_final": 0.0408,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 84,
+"name": "ATO J115.9667+27.2109",
+"z_cat": 0.2527472175168159,
+"z_table1": 0.2527472175168159,
+"z_prev": null,
+"z_final": 0.252747,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 85,
+"name": "3C186",
+"z_cat": 1.0683583600565545,
+"z_table1": 1.068358360056554,
+"z_prev": null,
+"z_final": 1.068358,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 42,
+"snr": 13,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 86,
+"name": "FBQSJ074541.6+314256",
+"z_cat": 0.4613060573299271,
+"z_table1": 0.4613060573299271,
+"z_prev": null,
+"z_final": 0.461306,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 41,
+"snr": 25,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 87,
+"name": "2MASS J07505172+2454095",
+"z_cat": 0.4002136667185859,
+"z_table1": 0.4002136667185859,
+"z_prev": null,
+"z_final": 0.400214,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 88,
+"name": "ATO J117.7559+29.2386",
+"z_cat": 0.1210142853943256,
+"z_table1": 0.1210142853943256,
+"z_prev": null,
+"z_final": 0.121014,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -35,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 89,
+"name": "OI-287",
+"z_cat": 0.444415694712746,
+"z_table1": 0.444415694712746,
+"z_prev": null,
+"z_final": 0.444416,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -8,
+"snr": 20,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 91,
+"name": "2MASS J08010140+1848409",
+"z_cat": 0.1402260052859415,
+"z_table1": 0.139838,
+"z_prev": null,
+"z_final": 0.139433,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -209,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 94,
+"name": "PG 0804+761",
+"z_cat": 0.1,
+"z_table1": 0.1,
+"z_prev": null,
+"z_final": 0.1,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 80,
+"snr": 16,
+"src": "DESI DR1 backup (z_DESI 0.10109)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 96,
+"name": "7C 081438.10+224634.00",
+"z_cat": 0.9816571523524804,
+"z_table1": 0.9816571523524804,
+"z_prev": null,
+"z_final": 0.981657,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -3,
+"snr": 31,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 97,
+"name": "QSO J0820+2334",
+"z_cat": 0.4702859377768876,
+"z_table1": 0.4702859377768876,
+"z_prev": null,
+"z_final": 0.470286,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 98,
+"name": "2MASS J08265888+0611428",
+"z_cat": 0.4960378108732581,
+"z_table1": 0.4960378108732581,
+"z_prev": null,
+"z_final": 0.496038,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 99,
+"name": "ICRF J083052.0+241059",
+"z_cat": 0.942441182201089,
+"z_table1": 0.942441182201089,
+"z_prev": null,
+"z_final": 0.942441,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 102,
+"name": "2MASS J08333293+1644110",
+"z_cat": 0.4606448838511962,
+"z_table1": 0.4606448838511962,
+"z_prev": null,
+"z_final": 0.460645,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -94,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 103,
+"name": "[VV2006] J083510.4+035901",
+"z_cat": 0.4922651470899501,
+"z_table1": 0.4922651470899501,
+"z_prev": null,
+"z_final": 0.492265,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -21,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 105,
+"name": "US 1329",
+"z_cat": 0.2542151819471687,
+"z_table1": 0.2542,
+"z_prev": null,
+"z_final": 0.254215,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 49,
+"snr": 40,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 106,
+"name": "3C207",
+"z_cat": 0.6797683519885304,
+"z_table1": 0.6797683519885304,
+"z_prev": null,
+"z_final": 0.679768,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 60,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 107,
+"name": "2MASS J08434975+2619106",
+"z_cat": 0.2564214449372359,
+"z_table1": 0.256421,
+"z_prev": null,
+"z_final": 0.256421,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 70,
+"snr": 11,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 108,
+"name": "MCG+13-07-002",
+"z_cat": 0.132302,
+"z_table1": 0.132302,
+"z_prev": null,
+"z_final": 0.132302,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -97,
+"snr": 13,
+"src": "DESI DR1 bright (z_DESI 0.13270)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 109,
+"name": "2MASS J08453328+4749345",
+"z_cat": 0.3022557428196653,
+"z_table1": 0.3022557428196653,
+"z_prev": null,
+"z_final": 0.302256,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 15,
+"snr": 14,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 111,
+"name": "US 1766",
+"z_cat": 0.5423139383047447,
+"z_table1": 0.5423139383047447,
+"z_prev": null,
+"z_final": 0.542314,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 6,
+"snr": 10,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 112,
+"name": "US 1786",
+"z_cat": 0.481937232999726,
+"z_table1": 0.481937232999726,
+"z_prev": null,
+"z_final": 0.481937,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 114,
+"name": "US 1867",
+"z_cat": 0.5148567601522849,
+"z_table1": 0.5148567601522849,
+"z_prev": null,
+"z_final": 0.514857,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -99,
+"snr": 13,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 115,
+"name": "2MASSI J0859463+274534",
+"z_cat": 0.2441690756959724,
+"z_table1": 0.2441690756959724,
+"z_prev": null,
+"z_final": 0.244169,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 116,
+"name": "3C215",
+"z_cat": 0.4113,
+"z_table1": 0.4113,
+"z_prev": null,
+"z_final": 0.4113,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -13,
+"snr": 28,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 119,
+"name": "Q 0906+484",
+"z_cat": 0.1173292692546053,
+"z_table1": 0.1173,
+"z_prev": null,
+"z_final": 0.117329,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -87,
+"snr": 36,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 122,
+"name": "2MASS J09145142+4219570",
+"z_cat": 0.5503062464265024,
+"z_table1": 0.5503062464265024,
+"z_prev": null,
+"z_final": 0.550306,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 123,
+"name": "MKN 704",
+"z_cat": 0.02863,
+"z_table1": 0.0286,
+"z_prev": 0.02928,
+"z_final": 0.029277,
+"rule": "1 narrow lines: [O III] 5007 core (LAMOST DR9 obsid 200907208)",
+"note": "",
+"fit": {
+"dv": 189,
+"snr": 29,
+"src": "LAMOST DR9 obsid 200907208",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 125,
+"name": "Mrk 106",
+"z_cat": 0.12314997798642,
+"z_table1": 0.12314997798642,
+"z_prev": null,
+"z_final": 0.12315,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 27,
+"snr": 31,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 126,
+"name": "NGC2841UB3",
+"z_cat": 0.5569443329622199,
+"z_table1": 0.555381,
+"z_prev": null,
+"z_final": 0.556944,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 129,
+"name": "Mrk 110",
+"z_cat": 0.03529,
+"z_table1": 0.03529,
+"z_prev": null,
+"z_final": 0.03529,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -12,
+"snr": 33,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 130,
+"name": "Ton 1057",
+"z_cat": 0.1897071691256025,
+"z_table1": 0.1922,
+"z_prev": 0.192696,
+"z_final": 0.193004,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": 831,
+"snr": 12,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 131,
+"name": "J09270+3902",
+"z_cat": 0.6950468576134012,
+"z_table1": 0.6950468576134012,
+"z_prev": null,
+"z_final": 0.695047,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -84,
+"snr": 23,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 132,
+"name": "SBSG 0924+606B",
+"z_cat": 0.2957152827083427,
+"z_table1": 0.2957152827083427,
+"z_prev": null,
+"z_final": 0.295715,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -9,
+"snr": 14,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 134,
+"name": "US 737",
+"z_cat": 0.4585393208024262,
+"z_table1": 0.4585393208024262,
+"z_prev": null,
+"z_final": 0.458539,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -27,
+"snr": 13,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 140,
+"name": "LEDA 3095898",
+"z_cat": 0.1393702916149249,
+"z_table1": 0.1393702916149249,
+"z_prev": null,
+"z_final": 0.13937,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 37,
+"snr": 34,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 142,
+"name": "PG0946+301",
+"z_cat": 1.2234377647494208,
+"z_table1": 1.223437764749421,
+"z_prev": null,
+"z_final": 1.223438,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 144,
+"name": "LEDA 2149945",
+"z_cat": 0.2059008465834214,
+"z_table1": 0.2059008465834214,
+"z_prev": null,
+"z_final": 0.205901,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -18,
+"snr": 45,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 145,
+"name": "[VV2006] J095632.5+512824",
+"z_cat": 0.7141354909228184,
+"z_table1": 0.7141354909228184,
+"z_prev": null,
+"z_final": 0.714135,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 146,
+"name": "PG0953+415",
+"z_cat": 0.2347,
+"z_table1": 0.2347,
+"z_prev": null,
+"z_final": 0.2347,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 147,
+"name": "4C55-17",
+"z_cat": 0.8994548748714215,
+"z_table1": 0.8994548748714215,
+"z_prev": null,
+"z_final": 0.899455,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -21,
+"snr": 18,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 149,
+"name": "4C 00.34",
+"z_cat": 0.905131257489342,
+"z_table1": 0.905131257489342,
+"z_prev": null,
+"z_final": 0.903944,
+"rule": "1 narrow lines: [O II] 3727 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -187,
+"snr": 26,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 150,
+"name": "2MASS J10005499+2622423",
+"z_cat": 0.506057516827396,
+"z_table1": 0.506057516827396,
+"z_prev": null,
+"z_final": 0.506058,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 151,
+"name": "0959+68W1",
+"z_cat": 0.7713587521779437,
+"z_table1": 0.7713587521779437,
+"z_prev": null,
+"z_final": 0.771359,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 152,
+"name": "Ton 28",
+"z_cat": 0.3270439904371061,
+"z_table1": 0.329,
+"z_prev": null,
+"z_final": 0.327044,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 153,
+"name": "LEDA 29208",
+"z_cat": 0.1612385044965225,
+"z_table1": 0.1612385044965225,
+"z_prev": null,
+"z_final": 0.161239,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 154,
+"name": "PKS1001+22",
+"z_cat": 0.9804830875588424,
+"z_table1": 0.9804830875588424,
+"z_prev": null,
+"z_final": 0.980483,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 50,
+"snr": 16,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 157,
+"name": "ESO 499-41",
+"z_cat": 0.012816,
+"z_table1": 0.012816,
+"z_prev": null,
+"z_final": 0.012816,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 31,
+"snr": 30,
+"src": "6dFGS (Jones et al. 2009)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 158,
+"name": "4C 13.41",
+"z_cat": 0.2404609320966504,
+"z_table1": 0.2404609320966504,
+"z_prev": null,
+"z_final": 0.240461,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 0,
+"snr": 22,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 159,
+"name": "2MASS J10074455+5007467",
+"z_cat": 0.2118716093544684,
+"z_table1": 0.2118716093544684,
+"z_prev": null,
+"z_final": 0.211872,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 23,
+"snr": 30,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 161,
+"name": "Ton 488",
+"z_cat": 0.2562046014752111,
+"z_table1": 0.2562046014752111,
+"z_prev": null,
+"z_final": 0.256205,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 162,
+"name": "4C41.21",
+"z_cat": 0.6125954166688069,
+"z_table1": 0.6125954166688069,
+"z_prev": null,
+"z_final": 0.612595,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -47,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 164,
+"name": "QSO B1011-040",
+"z_cat": 0.058314,
+"z_table1": 0.058314,
+"z_prev": null,
+"z_final": 0.058314,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 166,
+"name": "Mrk 1253",
+"z_cat": 0.049986,
+"z_table1": 0.049986,
+"z_prev": 0.048926,
+"z_final": 0.048926,
+"rule": "1 narrow lines: [O III] 5007 core (ESO XSHOOTER (ADP.2020-03-05T11:00:35.))",
+"note": "",
+"fit": {
+"dv": -303,
+"snr": 133,
+"src": "ESO XSHOOTER (ADP.2020-03-05T11:00:35.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 167,
+"name": "2MASS J10215235+4645158",
+"z_cat": 0.204389520172524,
+"z_table1": 0.204389520172524,
+"z_prev": null,
+"z_final": 0.20439,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 4,
+"snr": 26,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 168,
+"name": "NGC 3227",
+"z_cat": 0.0039,
+"z_table1": 0.0039,
+"z_prev": null,
+"z_final": 0.0039,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": -119,
+"snr": 26,
+"src": "1992ApJS...79..255K (NED text; NGC_3227)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 169,
+"name": "2MASS J10233966+5233496",
+"z_cat": 0.1356801793143951,
+"z_table1": 0.1356801793143951,
+"z_prev": 0.13618,
+"z_final": 0.13568,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 170,
+"name": "Mrk 142",
+"z_cat": 0.04494,
+"z_table1": 0.04494,
+"z_prev": null,
+"z_final": 0.04494,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -13,
+"snr": 30,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 173,
+"name": "ICRF J103059.0+310255",
+"z_cat": 0.1777851648275505,
+"z_table1": 0.1777851648275505,
+"z_prev": null,
+"z_final": 0.177785,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 16,
+"snr": 31,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 174,
+"name": "2MASS J10332064+2740242",
+"z_cat": 0.5366955333305911,
+"z_table1": 0.5366955333305911,
+"z_prev": 0.535735,
+"z_final": 0.535708,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -193,
+"snr": 10,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 175,
+"name": "[VV2006] J103928.1+392342",
+"z_cat": 1.0113912769988356,
+"z_table1": 1.011391276998836,
+"z_prev": null,
+"z_final": 1.011391,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 176,
+"name": "2MASS J10423110+2213003",
+"z_cat": 1.006926431853759,
+"z_table1": 1.006926431853759,
+"z_prev": null,
+"z_final": 1.006926,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 177,
+"name": "QSO J1047-0047",
+"z_cat": 0.7410666405695336,
+"z_table1": 0.7410666405695336,
+"z_prev": null,
+"z_final": 0.741067,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 179,
+"name": "QSO B1048+342",
+"z_cat": 0.1670992347924374,
+"z_table1": 0.1670992347924374,
+"z_prev": null,
+"z_final": 0.167099,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -67,
+"snr": 34,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 180,
+"name": "PG 1049-005",
+"z_cat": 0.3600537624415858,
+"z_table1": 0.3600537624415858,
+"z_prev": null,
+"z_final": 0.360054,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 1,
+"snr": 31,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 181,
+"name": "4C61.20",
+"z_cat": 0.4211027940391447,
+"z_table1": 0.4211027940391447,
+"z_prev": null,
+"z_final": 0.421103,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 1,
+"snr": 46,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 182,
+"name": "QSO B1052-0004",
+"z_cat": 1.019575578495305,
+"z_table1": 1.019575578495305,
+"z_prev": null,
+"z_final": 1.019576,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 183,
+"name": "PKS1055+20",
+"z_cat": 1.1149535776656565,
+"z_table1": 1.114953577665657,
+"z_prev": null,
+"z_final": 1.114954,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 185,
+"name": "[OKM2018] SWIFT J1104.8+7689",
+"z_cat": 0.3116,
+"z_table1": 0.3116,
+"z_prev": null,
+"z_final": 0.3116,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 187,
+"name": "QSO B1103-006",
+"z_cat": 0.4269242330231856,
+"z_table1": 0.424,
+"z_prev": null,
+"z_final": 0.423662,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -685,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 188,
+"name": "NGC 3516",
+"z_cat": 0.0088,
+"z_table1": 0.0088,
+"z_prev": null,
+"z_final": 0.0088,
+"rule": "4 catalog (rule-1 candidate rejected)",
+"note": "candidate 0.008029 (-229, HST STIS G430L (4680 s)): the two STIS spectra disagree; G430L core not systemic",
+"fit": {
+"dv": -229,
+"snr": 25,
+"src": "HST STIS G430L (4680 s)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 189,
+"name": "MC1104+167",
+"z_cat": 0.6303065240905434,
+"z_table1": 0.6303065240905434,
+"z_prev": null,
+"z_final": 0.630307,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -24,
+"snr": 25,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 190,
+"name": "QSO J1109+0051",
+"z_cat": 0.9588849842035948,
+"z_table1": 0.9588849842035948,
+"z_prev": null,
+"z_final": 0.958885,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 191,
+"name": "2QZ J111054.9+004853",
+"z_cat": 0.7616487922652773,
+"z_table1": 0.7616487922652773,
+"z_prev": null,
+"z_final": 0.761649,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 192,
+"name": "2MASS J11113865+5750298",
+"z_cat": 0.4655455634926327,
+"z_table1": 0.4655455634926327,
+"z_prev": null,
+"z_final": 0.465546,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 194,
+"name": "3C254",
+"z_cat": 0.7348010249544691,
+"z_table1": 0.736619,
+"z_prev": null,
+"z_final": 0.7365,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": 294,
+"snr": 21,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 195,
+"name": "LEDA 34449",
+"z_cat": 0.1436504058603245,
+"z_table1": 0.1436504058603245,
+"z_prev": null,
+"z_final": 0.14365,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 108,
+"snr": 13,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 196,
+"name": "LEDA 34570",
+"z_cat": 0.1542077342911927,
+"z_table1": 0.1542077342911927,
+"z_prev": null,
+"z_final": 0.154208,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -38,
+"snr": 12,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 197,
+"name": "Z 291-51",
+"z_cat": 0.02787,
+"z_table1": 0.028107,
+"z_prev": null,
+"z_final": 0.02787,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 19,
+"snr": 44,
+"src": "SDSS DR18 spec-0951-52398-0129",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 199,
+"name": "Ton 1388",
+"z_cat": 0.1754931152427492,
+"z_table1": 0.1754931152427492,
+"z_prev": null,
+"z_final": 0.175493,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 201,
+"name": "RX J1119.7+5951",
+"z_cat": 0.4874069076444123,
+"z_table1": 0.4874069076444123,
+"z_prev": null,
+"z_final": 0.487407,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 52,
+"snr": 11,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 203,
+"name": "MC1118+12",
+"z_cat": 0.6830295641090576,
+"z_table1": 0.6830295641090576,
+"z_prev": null,
+"z_final": 0.68303,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -57,
+"snr": 26,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 204,
+"name": "QSO J1122+0318",
+"z_cat": 0.4751962607956035,
+"z_table1": 0.4751962607956035,
+"z_prev": null,
+"z_final": 0.475196,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -25,
+"snr": 11,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 206,
+"name": "2MASS J11243917+4201450",
+"z_cat": 0.2251139627299986,
+"z_table1": 0.2251139627299986,
+"z_prev": null,
+"z_final": 0.225114,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -92,
+"snr": 20,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 207,
+"name": "Mrk 40",
+"z_cat": 0.0211,
+"z_table1": 0.0211,
+"z_prev": 0.020616,
+"z_final": 0.020624,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS (via NED))",
+"note": "",
+"fit": {
+"dv": -140,
+"snr": 48,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 209,
+"name": "LB 10193",
+"z_cat": 0.4958102286884514,
+"z_table1": 0.4958102286884514,
+"z_prev": null,
+"z_final": 0.49581,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 211,
+"name": "Mrk 1298",
+"z_cat": 0.06,
+"z_table1": 0.06,
+"z_prev": 0.060453,
+"z_final": 0.060428,
+"rule": "3 not a measurement -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"note": "",
+"fit": {
+"dv": 121,
+"snr": 17,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 214,
+"name": "QSO J1133+0327",
+"z_cat": 0.5247866998371344,
+"z_table1": 0.5247866998371344,
+"z_prev": null,
+"z_final": 0.524787,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 215,
+"name": "1130+106Y",
+"z_cat": 0.5106034913646944,
+"z_table1": 0.5106034913646944,
+"z_prev": null,
+"z_final": 0.511426,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": 163,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 216,
+"name": "LBQS1132-0302",
+"z_cat": 0.236,
+"z_table1": 0.236,
+"z_prev": null,
+"z_final": 0.236,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 217,
+"name": "QSO J1137+3907",
+"z_cat": 1.0295869526141592,
+"z_table1": 1.029586952614159,
+"z_prev": null,
+"z_final": 1.029587,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 218,
+"name": "NGC 3783",
+"z_cat": 0.0095,
+"z_table1": 0.0095,
+"z_prev": null,
+"z_final": 0.0095,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": -5,
+"snr": 42,
+"src": "6dFGS (Jones et al. 2009)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 219,
+"name": "Crt A",
+"z_cat": 0.5562,
+"z_table1": 0.5562,
+"z_prev": null,
+"z_final": 0.5562,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 220,
+"name": "[VV2000] J113923.7+002301",
+"z_cat": 0.4721621210325112,
+"z_table1": 0.4721621210325112,
+"z_prev": null,
+"z_final": 0.472162,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 221,
+"name": "ICRF J113957.0+654749",
+"z_cat": 0.6465,
+"z_table1": 0.6465,
+"z_prev": null,
+"z_final": 0.6465,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 222,
+"name": "LBQS1138+0204",
+"z_cat": 0.3819158249060606,
+"z_table1": 0.3819158249060606,
+"z_prev": null,
+"z_final": 0.381916,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -46,
+"snr": 15,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 223,
+"name": "LBQS1144-0115",
+"z_cat": 0.3820187531289211,
+"z_table1": 0.3820187531289211,
+"z_prev": null,
+"z_final": 0.383108,
+"rule": "1 narrow lines: [O II] 3727 core (2QZ (Croom et al. 2004) (NED text; 2QZ_J)",
+"note": "",
+"fit": {
+"dv": 236,
+"snr": 10,
+"src": "2QZ (Croom et al. 2004) (NED text; 2QZ_J",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 224,
+"name": "MC1146+111",
+"z_cat": 0.8619548042232137,
+"z_table1": 0.8619548042232137,
+"z_prev": null,
+"z_final": 0.861955,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 226,
+"name": "LB 2126",
+"z_cat": 0.9767036167678352,
+"z_table1": 0.9767036167678352,
+"z_prev": null,
+"z_final": 0.976704,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 227,
+"name": "LB2136",
+"z_cat": 0.3334989960602603,
+"z_table1": 0.3334989960602603,
+"z_prev": null,
+"z_final": 0.333499,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 34,
+"snr": 30,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 228,
+"name": "LEDA 3096080",
+"z_cat": 0.1291216814377574,
+"z_table1": 0.1291216814377574,
+"z_prev": null,
+"z_final": 0.129122,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 0,
+"snr": 43,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 229,
+"name": "PG 1151+117",
+"z_cat": 0.1760325361726306,
+"z_table1": 0.176,
+"z_prev": null,
+"z_final": 0.176033,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -5,
+"snr": 36,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 231,
+"name": "CLASS-B1152+199-ABS01",
+"z_cat": 1.0188217611798192,
+"z_table1": 1.018821761179819,
+"z_prev": null,
+"z_final": 1.018822,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 5,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 233,
+"name": "J11586+6254",
+"z_cat": 0.5925190845721021,
+"z_table1": 0.5925190845721021,
+"z_prev": null,
+"z_final": 0.592519,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -24,
+"snr": 26,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 234,
+"name": "TEX1156+213",
+"z_cat": 0.3473328776538936,
+"z_table1": 0.3473328776538936,
+"z_prev": null,
+"z_final": 0.347333,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 23,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 235,
+"name": "4C29.45",
+"z_cat": 0.7246915169254025,
+"z_table1": 0.7246915169254025,
+"z_prev": null,
+"z_final": 0.724692,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -50,
+"snr": 15,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 236,
+"name": "Mrk 1310",
+"z_cat": 0.01956,
+"z_table1": 0.01956,
+"z_prev": null,
+"z_final": 0.01956,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -29,
+"snr": 38,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 237,
+"name": "NGC-4051",
+"z_cat": 0.002336,
+"z_table1": 0.002336,
+"z_prev": null,
+"z_final": 0.002336,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": -55,
+"snr": 38,
+"src": "1980A+AS...40..295H (NED text; NGC_4051)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 238,
+"name": "LEDA 38224",
+"z_cat": 0.1653512357998014,
+"z_table1": 0.1653512357998014,
+"z_prev": null,
+"z_final": 0.165351,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 38,
+"snr": 48,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 239,
+"name": "NGC4151",
+"z_cat": 0.00332,
+"z_table1": 0.00332,
+"z_prev": null,
+"z_final": 0.00332,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": null
+},
+{
+"row": 240,
+"name": "SDSS J121044.09+164533.1",
+"z_cat": 0.2164566400897719,
+"z_table1": 0.2164566400897719,
+"z_prev": null,
+"z_final": 0.216457,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 8,
+"snr": 30,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 242,
+"name": "PG 1211+143",
+"z_cat": 0.0811,
+"z_table1": 0.0811,
+"z_prev": null,
+"z_final": 0.0811,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -39,
+"snr": 19,
+"src": "LAMOST DR9 obsid 743212171",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 244,
+"name": "Ton 1480",
+"z_cat": 0.6158108315502357,
+"z_table1": 0.6158108315502357,
+"z_prev": null,
+"z_final": 0.615811,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -79,
+"snr": 41,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 245,
+"name": "Q1214+1804",
+"z_cat": 0.3733307764234906,
+"z_table1": 0.3733307764234906,
+"z_prev": null,
+"z_final": 0.373331,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 246,
+"name": "NGC 4253",
+"z_cat": 0.0124,
+"z_table1": 0.0124,
+"z_prev": 0.013001,
+"z_final": 0.013005,
+"rule": "1 narrow lines: [O III] 5007 core (HST STIS G430M (2148 s))",
+"note": "",
+"fit": {
+"dv": 179,
+"snr": 35,
+"src": "HST STIS G430M (2148 s)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 247,
+"name": "PG 1216+069",
+"z_cat": 0.3322,
+"z_table1": 0.3322,
+"z_prev": null,
+"z_final": 0.3322,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -25,
+"snr": 14,
+"src": "LAMOST DR9 obsid 96215012",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 248,
+"name": "Q 1217+023",
+"z_cat": 0.2401944177935127,
+"z_table1": 0.2402,
+"z_prev": null,
+"z_final": 0.240194,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -31,
+"snr": 41,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 251,
+"name": "Mrk 205",
+"z_cat": 0.0711,
+"z_table1": 0.0711,
+"z_prev": null,
+"z_final": 0.0711,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 252,
+"name": "Mrk 50",
+"z_cat": 0.0234,
+"z_table1": 0.0234,
+"z_prev": 0.023683,
+"z_final": 0.0234,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 83,
+"snr": 17,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 254,
+"name": "2MASS J12253479-0247571",
+"z_cat": 0.1954394957730914,
+"z_table1": 0.1954394957730914,
+"z_prev": null,
+"z_final": 0.195439,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -18,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 255,
+"name": "NGC4395",
+"z_cat": 0.0008,
+"z_table1": 0.0008,
+"z_prev": 0.001051,
+"z_final": 0.0008,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": 89,
+"snr": 39,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 256,
+"name": "QSO J1225-0052",
+"z_cat": 0.9636067293003566,
+"z_table1": 0.9636067293003566,
+"z_prev": null,
+"z_final": 0.963607,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 257,
+"name": "3C 273",
+"z_cat": 0.1583,
+"z_table1": 0.1583,
+"z_prev": null,
+"z_final": 0.1583,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 258,
+"name": "2MASS J12305003+0115226",
+"z_cat": 0.117,
+"z_table1": 0.117,
+"z_prev": null,
+"z_final": 0.117,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 259,
+"name": "Q1229-0207",
+"z_cat": 1.04259567632235,
+"z_table1": 1.04259567632235,
+"z_prev": null,
+"z_final": 1.042596,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 260,
+"name": "Mrk 771",
+"z_cat": 0.064,
+"z_table1": 0.064,
+"z_prev": null,
+"z_final": 0.064,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 261,
+"name": "2MASS J12323582+0603098",
+"z_cat": 0.083473,
+"z_table1": 0.083473,
+"z_prev": null,
+"z_final": 0.083473,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 122,
+"snr": 16,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 263,
+"name": "LBQS1230+0947",
+"z_cat": 0.4159893726063489,
+"z_table1": 0.4159893726063489,
+"z_prev": null,
+"z_final": 0.415989,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 15,
+"snr": 27,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 264,
+"name": "[VV2006] J123734.4+444731",
+"z_cat": 0.461239247122457,
+"z_table1": 0.461239247122457,
+"z_prev": null,
+"z_final": 0.461239,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -13,
+"snr": 34,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 265,
+"name": "LBQS 1235+1807",
+"z_cat": 0.4534610520264962,
+"z_table1": 0.4534610520264962,
+"z_prev": null,
+"z_final": 0.453461,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 266,
+"name": "NGC 4593",
+"z_cat": 0.009,
+"z_table1": 0.009,
+"z_prev": 0.008444,
+"z_final": 0.008444,
+"rule": "2 host gas: far-IR lines (Herschel)",
+"note": "",
+"fit": null
+},
+{
+"row": 270,
+"name": "B21248+30",
+"z_cat": 1.0606118009282,
+"z_table1": 1.0606118009282,
+"z_prev": null,
+"z_final": 1.060612,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 271,
+"name": "QSO B1248+401",
+"z_cat": 1.0359922452657977,
+"z_table1": 1.035992245265798,
+"z_prev": null,
+"z_final": 1.035992,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 272,
+"name": "2MASS J12514225+2404355",
+"z_cat": 0.188207138877108,
+"z_table1": 0.188207138877108,
+"z_prev": 0.188725,
+"z_final": 0.188207,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 124,
+"snr": 21,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 273,
+"name": "IR1249-13",
+"z_cat": 0.01463,
+"z_table1": 0.0146,
+"z_prev": null,
+"z_final": 0.01463,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 274,
+"name": "2E 2879",
+"z_cat": 0.3199889175596515,
+"z_table1": 0.3199889175596515,
+"z_prev": null,
+"z_final": 0.319989,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -11,
+"snr": 50,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 275,
+"name": "[VV96] J125415.5+480850",
+"z_cat": 0.5026702821830085,
+"z_table1": 0.5026702821830085,
+"z_prev": null,
+"z_final": 0.50267,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -12,
+"snr": 24,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 276,
+"name": "PKS1252+11",
+"z_cat": 0.8750498488432586,
+"z_table1": 0.8750498488432586,
+"z_prev": null,
+"z_final": 0.87505,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 278,
+"name": "Mrk 231",
+"z_cat": 0.04147,
+"z_table1": 0.04147,
+"z_prev": null,
+"z_final": 0.04147,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 280,
+"name": "LEDA 1440438",
+"z_cat": 0.1422236107727236,
+"z_table1": 0.1422236107727236,
+"z_prev": null,
+"z_final": 0.142224,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -102,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 281,
+"name": "PG1259+593",
+"z_cat": 0.4761056550203191,
+"z_table1": 0.4761056550203191,
+"z_prev": null,
+"z_final": 0.476106,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 283,
+"name": "ICRF J130533.0-103319",
+"z_cat": 0.2783,
+"z_table1": 0.2783,
+"z_prev": null,
+"z_final": 0.2783,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 285,
+"name": "3C281",
+"z_cat": 0.6017533501626714,
+"z_table1": 0.6017533501626714,
+"z_prev": null,
+"z_final": 0.601753,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 286,
+"name": "1306+3021",
+"z_cat": 0.8094234182920599,
+"z_table1": 0.808897,
+"z_prev": null,
+"z_final": 0.809423,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -104,
+"snr": 23,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 287,
+"name": "LEDA 45656",
+"z_cat": 0.1544022990126218,
+"z_table1": 0.1544022990126218,
+"z_prev": null,
+"z_final": 0.154402,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 72,
+"snr": 33,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 289,
+"name": "Ton 1565",
+"z_cat": 0.1829260552701501,
+"z_table1": 0.1829260552701501,
+"z_prev": null,
+"z_final": 0.182926,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -64,
+"snr": 21,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 290,
+"name": "PG1310-1051",
+"z_cat": 0.0343,
+"z_table1": 0.0343,
+"z_prev": null,
+"z_final": 0.0343,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 291,
+"name": "Q1311+0217",
+"z_cat": 0.3072050494185137,
+"z_table1": 0.3072050494185137,
+"z_prev": null,
+"z_final": 0.307205,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -30,
+"snr": 18,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 292,
+"name": "PB 3456",
+"z_cat": 0.463691899536254,
+"z_table1": 0.463691899536254,
+"z_prev": null,
+"z_final": 0.463692,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 294,
+"name": "1317+5203",
+"z_cat": 1.054859817444746,
+"z_table1": 1.054859817444746,
+"z_prev": null,
+"z_final": 1.05486,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 295,
+"name": "LBQS1317-0142",
+"z_cat": 0.225,
+"z_table1": 0.225,
+"z_prev": null,
+"z_final": 0.225,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 296,
+"name": "Ton 153",
+"z_cat": 1.0164812610891576,
+"z_table1": 1.016481261089158,
+"z_prev": null,
+"z_final": 1.016481,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 297,
+"name": "2MASS J13205941+2957282",
+"z_cat": 0.2062562995478283,
+"z_table1": 0.2062562995478283,
+"z_prev": null,
+"z_final": 0.206256,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 41,
+"snr": 33,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 298,
+"name": "TON156",
+"z_cat": 0.5496371458213126,
+"z_table1": 0.5496371458213126,
+"z_prev": null,
+"z_final": 0.549637,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 299,
+"name": "ATO J200.4373+03.5154",
+"z_cat": 0.2685675796918334,
+"z_table1": 0.268568,
+"z_prev": null,
+"z_final": 0.268568,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 5,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 300,
+"name": "TON157",
+"z_cat": 0.9718249091051288,
+"z_table1": 0.9718249091051288,
+"z_prev": null,
+"z_final": 0.971825,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 301,
+"name": "PG1322+659",
+"z_cat": 0.1674,
+"z_table1": 0.168,
+"z_prev": null,
+"z_final": 0.1674,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 302,
+"name": "LEDA 88835",
+"z_cat": 0.0667,
+"z_table1": 0.065799,
+"z_prev": null,
+"z_final": 0.065153,
+"rule": "1 narrow lines: [O III] 5007 core (6dFGS (Jones et al. 2009))",
+"note": "",
+"fit": {
+"dv": -435,
+"snr": 17,
+"src": "6dFGS (Jones et al. 2009)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 305,
+"name": "3C 286",
+"z_cat": 0.8495430998896137,
+"z_table1": 0.8495430998896137,
+"z_prev": null,
+"z_final": 0.849543,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 60,
+"snr": 15,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 307,
+"name": "PG1333+176",
+"z_cat": 0.5527732016129306,
+"z_table1": 0.5527732016129306,
+"z_prev": null,
+"z_final": 0.552773,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 308,
+"name": "LBQS-1338-0038",
+"z_cat": 0.2367316779315824,
+"z_table1": 0.2367316779315824,
+"z_prev": null,
+"z_final": 0.236732,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 48,
+"snr": 13,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 310,
+"name": "3C 288.1",
+"z_cat": 0.9628518226516242,
+"z_table1": 0.9628518226516242,
+"z_prev": null,
+"z_final": 0.962852,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 311,
+"name": "LBQS 1340-0020",
+"z_cat": 0.7867421695036091,
+"z_table1": 0.7867421695036091,
+"z_prev": null,
+"z_final": 0.786742,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 312,
+"name": "LBQS 1340-0038",
+"z_cat": 0.3269400977285094,
+"z_table1": 0.3269400977285094,
+"z_prev": null,
+"z_final": 0.32694,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 313,
+"name": "Ton 730",
+"z_cat": 0.086539683507218,
+"z_table1": 0.086539683507218,
+"z_prev": null,
+"z_final": 0.08654,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -17,
+"snr": 22,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 315,
+"name": "2MASS J13470152+2154008",
+"z_cat": 0.5022094289925365,
+"z_table1": 0.5022094289925365,
+"z_prev": null,
+"z_final": 0.502209,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -17,
+"snr": 12,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 316,
+"name": "[VV2006] J134844.8+024948",
+"z_cat": 1.044319055875876,
+"z_table1": 1.044319055875876,
+"z_prev": null,
+"z_final": 1.044319,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 317,
+"name": "QSO1348+263",
+"z_cat": 0.5959381387080663,
+"z_table1": 0.5959381387080663,
+"z_prev": null,
+"z_final": 0.595938,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 319,
+"name": "Mrk 279",
+"z_cat": 0.030451,
+"z_table1": 0.030451,
+"z_prev": null,
+"z_final": 0.030451,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 320,
+"name": "PG1351+640",
+"z_cat": 0.0882,
+"z_table1": 0.0882,
+"z_prev": null,
+"z_final": 0.0882,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 321,
+"name": "PB 4142",
+"z_cat": 0.1509130171767141,
+"z_table1": 0.1509130171767141,
+"z_prev": null,
+"z_final": 0.150913,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 322,
+"name": "LEDA 2816068",
+"z_cat": 0.1218034353514376,
+"z_table1": 0.1218034353514376,
+"z_prev": null,
+"z_final": 0.121803,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 19,
+"snr": 40,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 323,
+"name": "[OKM2018] SWIFT J1357.0+1929",
+"z_cat": 0.7196077067036691,
+"z_table1": 0.7196077067036691,
+"z_prev": null,
+"z_final": 0.719608,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -38,
+"snr": 12,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 324,
+"name": "2MASS J13571260+1704439",
+"z_cat": 0.1509047488583722,
+"z_table1": 0.1509047488583722,
+"z_prev": null,
+"z_final": 0.150905,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -62,
+"snr": 36,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 325,
+"name": "QSO B1355-4138",
+"z_cat": 0.3145,
+"z_table1": 0.3145,
+"z_prev": null,
+"z_final": 0.3145,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 327,
+"name": "ZTF J140251.20+263117.6",
+"z_cat": 0.1877570936158482,
+"z_table1": 0.1877570936158482,
+"z_prev": null,
+"z_final": 0.187757,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 14,
+"snr": 13,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 328,
+"name": "CSO 606",
+"z_cat": 0.4592440194679221,
+"z_table1": 0.4592440194679221,
+"z_prev": null,
+"z_final": 0.459244,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 329,
+"name": "1401+0951",
+"z_cat": 0.4377786544007207,
+"z_table1": 0.4377786544007207,
+"z_prev": null,
+"z_final": 0.437779,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 85,
+"snr": 21,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 331,
+"name": "PG1402+261",
+"z_cat": 0.1633,
+"z_table1": 0.164,
+"z_prev": null,
+"z_final": 0.1633,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 332,
+"name": "RM720",
+"z_cat": 0.4679143181185927,
+"z_table1": 0.4679143181185927,
+"z_prev": null,
+"z_final": 0.467914,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -79,
+"snr": 10,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 333,
+"name": "PG1404+226",
+"z_cat": 0.098618442998925,
+"z_table1": 0.098618442998925,
+"z_prev": null,
+"z_final": 0.097431,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -324,
+"snr": 12,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 336,
+"name": "RM229",
+"z_cat": 0.4699624136891457,
+"z_table1": 0.4699624136891457,
+"z_prev": null,
+"z_final": 0.469962,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -47,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 337,
+"name": "RM160",
+"z_cat": 0.3591800968828488,
+"z_table1": 0.3591800968828488,
+"z_prev": null,
+"z_final": 0.35918,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -4,
+"snr": 22,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 338,
+"name": "RM267",
+"z_cat": 0.5876903758638382,
+"z_table1": 0.5876903758638382,
+"z_prev": null,
+"z_final": 0.58769,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 339,
+"name": "RM622",
+"z_cat": 0.5714794870408313,
+"z_table1": 0.5714794870408313,
+"z_prev": null,
+"z_final": 0.571479,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -50,
+"snr": 18,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 340,
+"name": "CXOMP J141123.4+521331",
+"z_cat": 0.4720930256692396,
+"z_table1": 0.4720930256692396,
+"z_prev": null,
+"z_final": 0.472093,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 341,
+"name": "[HB91] 1410+525",
+"z_cat": 0.4226841326747823,
+"z_table1": 0.4226841326747823,
+"z_prev": null,
+"z_final": 0.422684,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 342,
+"name": "RM101",
+"z_cat": 0.4576771273079948,
+"z_table1": 0.4576771273079948,
+"z_prev": null,
+"z_final": 0.457677,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -12,
+"snr": 27,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 343,
+"name": "RM822",
+"z_cat": 0.2885116067353971,
+"z_table1": 0.2885116067353971,
+"z_prev": null,
+"z_final": 0.288512,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -65,
+"snr": 17,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 344,
+"name": "RM782",
+"z_cat": 0.3630632535664089,
+"z_table1": 0.362268,
+"z_prev": null,
+"z_final": 0.36224,
+"rule": "1 narrow lines: [O III] 5007 core (SDSS)",
+"note": "",
+"fit": {
+"dv": -181,
+"snr": 21,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 345,
+"name": "LEDA 50824",
+"z_cat": 0.089,
+"z_table1": 0.089,
+"z_prev": 0.089545,
+"z_final": 0.089542,
+"rule": "1 narrow lines: [O III] 5007 core (LAMOST DR9 obsid 456713032)",
+"note": "",
+"fit": {
+"dv": 149,
+"snr": 18,
+"src": "LAMOST DR9 obsid 456713032",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 346,
+"name": "2MASS J14162560+5354386",
+"z_cat": 0.2629867801421608,
+"z_table1": 0.2629867801421608,
+"z_prev": null,
+"z_final": 0.262987,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -37,
+"snr": 37,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 347,
+"name": "RM840",
+"z_cat": 0.2439194164670547,
+"z_table1": 0.2439194164670547,
+"z_prev": null,
+"z_final": 0.243919,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -22,
+"snr": 22,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 348,
+"name": "LEDA 51016",
+"z_cat": 0.1138140055114756,
+"z_table1": 0.1138140055114756,
+"z_prev": null,
+"z_final": 0.113814,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 350,
+"name": "RM746",
+"z_cat": 0.6826971739085261,
+"z_table1": 0.6826971739085261,
+"z_prev": null,
+"z_final": 0.682697,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 351,
+"name": "3XMM J141724.5+523025",
+"z_cat": 0.4820421700226696,
+"z_table1": 0.4820421700226696,
+"z_prev": null,
+"z_final": 0.482042,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -22,
+"snr": 14,
+"src": "2007DEEP2.3...0000: (NED text; DEEP2_120",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 353,
+"name": "NGC 5548",
+"z_cat": 0.0168,
+"z_table1": 0.0168,
+"z_prev": null,
+"z_final": 0.0168,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": -20,
+"snr": 11,
+"src": "2000UZC...C......0F",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 354,
+"name": "SDSS J141830.20+522212.4",
+"z_cat": 0.8208482614373188,
+"z_table1": 0.8208482614373188,
+"z_prev": null,
+"z_final": 0.820848,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 355,
+"name": "PG1416-129",
+"z_cat": 0.1294,
+"z_table1": 0.1294,
+"z_prev": 0.128948,
+"z_final": 0.1294,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -114,
+"snr": 34,
+"src": "ESO XSHOOTER (ADP.2021-08-04T11:53:32.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 356,
+"name": "QSO J1419-0036",
+"z_cat": 0.9701837918058638,
+"z_table1": 0.9701837918058638,
+"z_prev": null,
+"z_final": 0.970184,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 357,
+"name": "RM300",
+"z_cat": 0.6459553822986581,
+"z_table1": 0.6459553822986581,
+"z_prev": null,
+"z_final": 0.645955,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 22,
+"snr": 15,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 359,
+"name": "RM320",
+"z_cat": 0.2646824252554376,
+"z_table1": 0.2646824252554376,
+"z_prev": null,
+"z_final": 0.264682,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 38,
+"snr": 26,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 360,
+"name": "[VV2006] J142052.4+525621",
+"z_cat": 0.6779450876299261,
+"z_table1": 0.6779450876299261,
+"z_prev": null,
+"z_final": 0.677945,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 361,
+"name": "RM781",
+"z_cat": 0.2637910400216207,
+"z_table1": 0.2637910400216207,
+"z_prev": null,
+"z_final": 0.263791,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -44,
+"snr": 29,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 362,
+"name": "SDSS J142112.29+524147.2",
+"z_cat": 0.8425340437103421,
+"z_table1": 0.8425340437103421,
+"z_prev": null,
+"z_final": 0.842534,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 363,
+"name": "QSO1419+48",
+"z_cat": 0.0726340994398477,
+"z_table1": 0.0726,
+"z_prev": null,
+"z_final": 0.072634,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 7,
+"snr": 15,
+"src": "SDSS",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 366,
+"name": "E1423+201",
+"z_cat": 0.213546609218755,
+"z_table1": 0.2135,
+"z_prev": null,
+"z_final": 0.213547,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 367,
+"name": "Mrk813",
+"z_cat": 0.1107561091936612,
+"z_table1": 0.1107561091936612,
+"z_prev": null,
+"z_final": 0.110756,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 368,
+"name": "Ton 202",
+"z_cat": 0.363731051231133,
+"z_table1": 0.363731051231133,
+"z_prev": null,
+"z_final": 0.363731,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -27,
+"snr": 33,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 369,
+"name": "Mrk 1383",
+"z_cat": 0.086,
+"z_table1": 0.086,
+"z_prev": 0.086427,
+"z_final": 0.086545,
+"rule": "1 narrow lines: [O III] 5007 core (ESO UVES (ADP.2021-08-27T07:09:28.))",
+"note": "",
+"fit": {
+"dv": 150,
+"snr": 16,
+"src": "ESO UVES (ADP.2021-08-27T07:09:28.)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 371,
+"name": "2MASS J14294306+4747262",
+"z_cat": 0.2201802978449285,
+"z_table1": 0.2201802978449285,
+"z_prev": null,
+"z_final": 0.22018,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 74,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 375,
+"name": "Mrk 817",
+"z_cat": 0.031328,
+"z_table1": 0.031328,
+"z_prev": null,
+"z_final": 0.031328,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 377,
+"name": "LEDA 52314",
+"z_cat": 0.126,
+"z_table1": 0.129,
+"z_prev": null,
+"z_final": 0.126,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 378,
+"name": "Mrk 478",
+"z_cat": 0.0771,
+"z_table1": 0.0771,
+"z_prev": null,
+"z_final": 0.0771,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 379,
+"name": "2MASS J14441467+0633067",
+"z_cat": 0.2082787421218677,
+"z_table1": 0.2082787421218677,
+"z_prev": null,
+"z_final": 0.208279,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 27,
+"snr": 44,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 380,
+"name": "2MASS J14464593+4035057",
+"z_cat": 0.2705840249572124,
+"z_table1": 0.2705840249572124,
+"z_prev": null,
+"z_final": 0.270584,
+"rule": "4 catalog (rule-1 candidate rejected)",
+"note": "candidate 0.266549 (-952, SDSS): SDSS [O III] has two peaks; the fit takes the blue one",
+"fit": {
+"dv": -952,
+"snr": 15,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 381,
+"name": "2MASX J14510879+2709272",
+"z_cat": 0.0648217705016947,
+"z_table1": 0.0648217705016947,
+"z_prev": null,
+"z_final": 0.064822,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 13,
+"snr": 45,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 382,
+"name": "CSO 1075",
+"z_cat": 0.4643861529384748,
+"z_table1": 0.4643861529384748,
+"z_prev": null,
+"z_final": 0.464386,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 42,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 383,
+"name": "PKS1451-375",
+"z_cat": 0.314,
+"z_table1": 0.314,
+"z_prev": null,
+"z_final": 0.314,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 385,
+"name": "Mrk 841",
+"z_cat": 0.036422,
+"z_table1": 0.036422,
+"z_prev": null,
+"z_final": 0.036422,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 386,
+"name": "Mrk 1392",
+"z_cat": 0.0359,
+"z_table1": 0.0359,
+"z_prev": 0.035884,
+"z_final": 0.036005,
+"rule": "3 not a measurement -> [O III] 5007 core (SDSS (via NED))",
+"note": "",
+"fit": {
+"dv": 30,
+"snr": 21,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 387,
+"name": "J15147+3650",
+"z_cat": 0.3709649298938686,
+"z_table1": 0.3709649298938686,
+"z_prev": null,
+"z_final": 0.370965,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 19,
+"snr": 41,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 388,
+"name": "LEDA 54782",
+"z_cat": 0.135780889147247,
+"z_table1": 0.135780889147247,
+"z_prev": null,
+"z_final": 0.135781,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 14,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 389,
+"name": "2MASS J15213967+0337292",
+"z_cat": 0.1262864548589803,
+"z_table1": 0.1262864548589803,
+"z_prev": null,
+"z_final": 0.126286,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 17,
+"snr": 28,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 390,
+"name": "QSO J1525+0026",
+"z_cat": 0.8031388423475001,
+"z_table1": 0.8031388423475001,
+"z_prev": null,
+"z_final": 0.803139,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 391,
+"name": "2MASS J15265460+5655124",
+"z_cat": 0.4819870471821878,
+"z_table1": 0.4819870471821878,
+"z_prev": null,
+"z_final": 0.481987,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 392,
+"name": "QSO J1527+2452",
+"z_cat": 0.99545899087509,
+"z_table1": 0.99545899087509,
+"z_prev": null,
+"z_final": 0.995459,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 394,
+"name": "2MASS J15322879+0453581",
+"z_cat": 0.2182197726059885,
+"z_table1": 0.2182197726059885,
+"z_prev": null,
+"z_final": 0.21822,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 70,
+"snr": 24,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 395,
+"name": "Mrk 290",
+"z_cat": 0.0302,
+"z_table1": 0.0302,
+"z_prev": 0.030473,
+"z_final": 0.030485,
+"rule": "3 not a measurement -> [O III] 5007 core (SDSS (via NED))",
+"note": "",
+"fit": {
+"dv": 83,
+"snr": 24,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 397,
+"name": "Mrk 486",
+"z_cat": 0.0389,
+"z_table1": 0.038854,
+"z_prev": null,
+"z_final": 0.0389,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 399,
+"name": "PG1538+477",
+"z_cat": 0.7720745622785224,
+"z_table1": 0.7720745622785224,
+"z_prev": null,
+"z_final": 0.772075,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -19,
+"snr": 33,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 401,
+"name": "HS1543+5921",
+"z_cat": 0.8118231558161655,
+"z_table1": 0.8118231558161655,
+"z_prev": null,
+"z_final": 0.811823,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 402,
+"name": "QSO B1544+4855",
+"z_cat": 0.4009103960055726,
+"z_table1": 0.4009103960055726,
+"z_prev": null,
+"z_final": 0.40091,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 403,
+"name": "ICRF J154743.5+205216",
+"z_cat": 0.264302369358326,
+"z_table1": 0.264302369358326,
+"z_prev": null,
+"z_final": 0.264302,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -13,
+"snr": 29,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 405,
+"name": "PG1552+085",
+"z_cat": 0.1194697544164308,
+"z_table1": 0.1194697544164308,
+"z_prev": null,
+"z_final": 0.11947,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 406,
+"name": "7C 1555+3313",
+"z_cat": 0.9410762926407744,
+"z_table1": 0.9410762926407744,
+"z_prev": null,
+"z_final": 0.941076,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 407,
+"name": "2MASS J15583777+0813455",
+"z_cat": 0.5171013912709157,
+"z_table1": 0.5171013912709157,
+"z_prev": null,
+"z_final": 0.517101,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 0,
+"snr": 16,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 408,
+"name": "Mrk 493",
+"z_cat": 0.0313,
+"z_table1": 0.0313,
+"z_prev": null,
+"z_final": 0.0313,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": {
+"dv": -65,
+"snr": 14,
+"src": "SDSS (via NED)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 410,
+"name": "Mrk 876",
+"z_cat": 0.129,
+"z_table1": 0.129,
+"z_prev": null,
+"z_final": 0.129,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 411,
+"name": "J16142+2604",
+"z_cat": 0.1308076966203416,
+"z_table1": 0.1308076966203416,
+"z_prev": null,
+"z_final": 0.130808,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 32,
+"snr": 25,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 412,
+"name": "2MASS J16151905-0936132",
+"z_cat": 0.06496,
+"z_table1": 0.06496,
+"z_prev": null,
+"z_final": 0.06496,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 414,
+"name": "3C 332.0",
+"z_cat": 0.1509745000065142,
+"z_table1": 0.1509745000065142,
+"z_prev": null,
+"z_final": 0.150975,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 2,
+"snr": 31,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 416,
+"name": "PG 1617+175",
+"z_cat": 0.114,
+"z_table1": 0.114,
+"z_prev": null,
+"z_final": 0.114,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 417,
+"name": "3C334.0",
+"z_cat": 0.5557573210067811,
+"z_table1": 0.5557573210067811,
+"z_prev": null,
+"z_final": 0.555757,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 418,
+"name": "3C336.0",
+"z_cat": 0.9266396761050272,
+"z_table1": 0.9266396761050272,
+"z_prev": null,
+"z_final": 0.92664,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 419,
+"name": "QSO B1626+5529",
+"z_cat": 0.1326,
+"z_table1": 0.1322,
+"z_prev": null,
+"z_final": 0.1326,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 422,
+"name": "1628.6+3806",
+"z_cat": 0.3943505986216355,
+"z_table1": 0.3943505986216355,
+"z_prev": null,
+"z_final": 0.394351,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 34,
+"snr": 29,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 423,
+"name": "7C 163119.39+393037.00",
+"z_cat": 1.0241461463636192,
+"z_table1": 1.024146146363619,
+"z_prev": null,
+"z_final": 1.024146,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 425,
+"name": "3C345",
+"z_cat": 0.593116942918676,
+"z_table1": 0.593415,
+"z_prev": null,
+"z_final": 0.593117,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 427,
+"name": "2MASS J16595894+6202181",
+"z_cat": 0.2326870796856196,
+"z_table1": 0.2326870796856196,
+"z_prev": null,
+"z_final": 0.232687,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -6,
+"snr": 25,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 428,
+"name": "PG1700+518",
+"z_cat": 0.292,
+"z_table1": 0.292,
+"z_prev": null,
+"z_final": 0.292,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -53,
+"snr": 13,
+"src": "LAMOST DR9 obsid 585108110",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 429,
+"name": "3C351",
+"z_cat": 0.3719797196745716,
+"z_table1": 0.3719797196745716,
+"z_prev": null,
+"z_final": 0.37198,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 25,
+"snr": 40,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 430,
+"name": "7C 170448.10+361856.00",
+"z_cat": 0.9166898715211488,
+"z_table1": 0.9166898715211488,
+"z_prev": null,
+"z_final": 0.91669,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -23,
+"snr": 13,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 432,
+"name": "QSO J1715+5747",
+"z_cat": 0.6975058971258566,
+"z_table1": 0.6975058971258566,
+"z_prev": null,
+"z_final": 0.697506,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 433,
+"name": "QSO J1716+5654",
+"z_cat": 0.9392134048975468,
+"z_table1": 0.9392134048975468,
+"z_prev": null,
+"z_final": 0.939213,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 436,
+"name": "PDS 456",
+"z_cat": 0.185,
+"z_table1": 0.185,
+"z_prev": null,
+"z_final": 0.185,
+"rule": "4 catalog (no measurement found)",
+"note": "",
+"fit": null
+},
+{
+"row": 437,
+"name": "H1821+643",
+"z_cat": 0.2972,
+"z_table1": 0.2972,
+"z_prev": null,
+"z_final": 0.2972,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 439,
+"name": "3C390.3",
+"z_cat": 0.0555,
+"z_table1": 0.0555,
+"z_prev": 0.056135,
+"z_final": 0.0555,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 440,
+"name": "1RXS J185800.9+485020",
+"z_cat": 0.079,
+"z_table1": 0.079,
+"z_prev": null,
+"z_final": 0.079,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 441,
+"name": "Z 229-15",
+"z_cat": 0.02788,
+"z_table1": 0.02788,
+"z_prev": null,
+"z_final": 0.02788,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 442,
+"name": "ESO 141-55",
+"z_cat": 0.037109,
+"z_table1": 0.037109,
+"z_prev": null,
+"z_final": 0.037109,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 65,
+"snr": 10,
+"src": "6dFGS (Jones et al. 2009)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 443,
+"name": "4C73-18",
+"z_cat": 0.3021,
+"z_table1": 0.3021,
+"z_prev": null,
+"z_final": 0.3021,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 444,
+"name": "NGC 6814",
+"z_cat": 0.00521,
+"z_table1": 0.00521,
+"z_prev": null,
+"z_final": 0.00521,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": null
+},
+{
+"row": 445,
+"name": "LEDA 3096578",
+"z_cat": 0.079632,
+"z_table1": 0.079632,
+"z_prev": null,
+"z_final": 0.079632,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 15,
+"snr": 33,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 446,
+"name": "ESO 462-9",
+"z_cat": 0.019277,
+"z_table1": 0.019277,
+"z_prev": null,
+"z_final": 0.019277,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -38,
+"snr": 31,
+"src": "6dFGS (Jones et al. 2009)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 447,
+"name": "Mrk 509",
+"z_cat": 0.0344,
+"z_table1": 0.0344,
+"z_prev": null,
+"z_final": 0.0344,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 43,
+"snr": 30,
+"src": "HST STIS G430L (100 s)",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 448,
+"name": "2MASS J21145258+0607423",
+"z_cat": 0.4608,
+"z_table1": 0.4608,
+"z_prev": null,
+"z_final": 0.4608,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 449,
+"name": "QSO B2128-123",
+"z_cat": 0.4996,
+"z_table1": 0.4996,
+"z_prev": 0.50099,
+"z_final": 0.500895,
+"rule": "1 narrow lines: [O II] 3727 core (ESO UVES (ADP.2020-06-09T18:16:37.))",
+"note": "",
+"fit": {
+"dv": 259,
+"snr": 13,
+"src": "ESO UVES (ADP.2020-06-09T18:16:37.)",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 450,
+"name": "Mrk 1513",
+"z_cat": 0.062,
+"z_table1": 0.062,
+"z_prev": 0.063102,
+"z_final": 0.063136,
+"rule": "2 host gas: H I (published)",
+"note": "",
+"fit": {
+"dv": 313,
+"snr": 29,
+"src": "LAMOST DR9 obsid 372512068",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 451,
+"name": "LEDA 89176",
+"z_cat": 0.059,
+"z_table1": 0.059,
+"z_prev": 0.059076,
+"z_final": 0.059236,
+"rule": "3 not a measurement -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF)",
+"note": "",
+"fit": {
+"dv": 67,
+"snr": 23,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 452,
+"name": "ICRF J213745.1-143255",
+"z_cat": 0.2004,
+"z_table1": 0.2004,
+"z_prev": null,
+"z_final": 0.2004,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 453,
+"name": "OX169",
+"z_cat": 0.2106,
+"z_table1": 0.2106,
+"z_prev": null,
+"z_final": 0.2106,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 454,
+"name": "J2203+3145",
+"z_cat": 0.2952,
+"z_table1": 0.2952,
+"z_prev": null,
+"z_final": 0.29449,
+"rule": "1 narrow lines: [O III] 5007 core (LAMOST DR9 obsid 767506180)",
+"note": "",
+"fit": {
+"dv": -164,
+"snr": 14,
+"src": "LAMOST DR9 obsid 767506180",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 455,
+"name": "PKS2216-03",
+"z_cat": 0.901,
+"z_table1": 0.901,
+"z_prev": null,
+"z_final": 0.901,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 457,
+"name": "2MASS J22360767+1343554",
+"z_cat": 0.3264161497257916,
+"z_table1": 0.3264161497257916,
+"z_prev": null,
+"z_final": 0.326416,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -23,
+"snr": 32,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 458,
+"name": "UGC 12163",
+"z_cat": 0.0245,
+"z_table1": 0.024022,
+"z_prev": 0.024672,
+"z_final": 0.0245,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": null
+},
+{
+"row": 459,
+"name": "PKS2243-123",
+"z_cat": 0.6255,
+"z_table1": 0.6255,
+"z_prev": null,
+"z_final": 0.6255,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 460,
+"name": "2MASS J22484115-5109532",
+"z_cat": 0.1,
+"z_table1": 0.1,
+"z_prev": 0.102433,
+"z_final": 0.102433,
+"rule": "3 not a measurement -> 2022ApJS..261....2K (BASS DR2)",
+"note": "",
+"fit": null
+},
+{
+"row": 461,
+"name": "3C 454.3",
+"z_cat": 0.8586,
+"z_table1": 0.8586,
+"z_prev": null,
+"z_final": 0.8586,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 462,
+"name": "MR 2251-178",
+"z_cat": 0.0638,
+"z_table1": 0.0638,
+"z_prev": null,
+"z_final": 0.0638,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -27,
+"snr": 51,
+"src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 463,
+"name": "4C 11.72",
+"z_cat": 0.3256,
+"z_table1": 0.3256,
+"z_prev": 0.32492,
+"z_final": 0.32492,
+"rule": "1 narrow lines: [O II] 3727 core (LAMOST DR9 obsid 380416057)",
+"note": "",
+"fit": {
+"dv": -154,
+"snr": 10,
+"src": "LAMOST DR9 obsid 380416057",
+"line": "[O II] 3727"
+}
+},
+{
+"row": 464,
+"name": "NGC-7469",
+"z_cat": 0.016268,
+"z_table1": 0.016268,
+"z_prev": null,
+"z_final": 0.016268,
+"rule": "4 catalog (host gas agrees)",
+"note": "",
+"fit": null
+},
+{
+"row": 465,
+"name": "PKS2300-68",
+"z_cat": 0.5158,
+"z_table1": 0.5158,
+"z_prev": null,
+"z_final": 0.5158,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 466,
+"name": "LEDA 994116",
+"z_cat": 0.192841161378267,
+"z_table1": 0.192841161378267,
+"z_prev": null,
+"z_final": 0.192841,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 18,
+"snr": 14,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 467,
+"name": "PG2308+098",
+"z_cat": 0.4341,
+"z_table1": 0.4341,
+"z_prev": null,
+"z_final": 0.4341,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 468,
+"name": "SWIFT J2325.6+2157",
+"z_cat": 0.12,
+"z_table1": 0.12,
+"z_prev": 0.120285,
+"z_final": 0.120289,
+"rule": "3 not a measurement -> [O III] 5007 core (LAMOST DR9 obsid 60207196)",
+"note": "",
+"fit": {
+"dv": 77,
+"snr": 17,
+"src": "LAMOST DR9 obsid 60207196",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 470,
+"name": "[VV2006] J234145.5-004640",
+"z_cat": 0.524485126025293,
+"z_table1": 0.524485126025293,
+"z_prev": null,
+"z_final": 0.524485,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -2,
+"snr": 36,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 471,
+"name": "PKS2344+09",
+"z_cat": 0.6719,
+"z_table1": 0.6719,
+"z_prev": 0.674043,
+"z_final": 0.673167,
+"rule": "1 narrow lines: [O III] 5007 core (LAMOST DR9 obsid 355008023)",
+"note": "",
+"fit": {
+"dv": 227,
+"snr": 20,
+"src": "LAMOST DR9 obsid 355008023",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 472,
+"name": "LEDA 1771917",
+"z_cat": 0.04,
+"z_table1": 0.037669,
+"z_prev": null,
+"z_final": 0.04,
+"rule": "4 catalog",
+"note": "",
+"fit": null
+},
+{
+"row": 473,
+"name": "ICRF J235156.1-010913",
+"z_cat": 0.1739381299235957,
+"z_table1": 0.1739381299235957,
+"z_prev": null,
+"z_final": 0.173938,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 32,
+"snr": 38,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+},
+{
+"row": 474,
+"name": "LBQS 2350-0045B",
+"z_cat": 0.7645967254752307,
+"z_table1": 0.7645967254752307,
+"z_prev": null,
+"z_final": 0.764597,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 6,
+"snr": 19,
+"src": "SDSS",
+"line": "[O III] 5007"
+}
+}
+]

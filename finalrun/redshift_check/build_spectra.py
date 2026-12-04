@@ -75,6 +75,8 @@ for r in rows:
     # a redshift revised during the check (override not yet in Table 1)
     if r.get("z_rev") is not None:
         cands.append({"label": "revised z", "dv": round(C * (r["z_rev"] - z) / (1 + z)), "kind": "rev"})
+    if r.get("z_prevrev") is not None:
+        cands.append({"label": "earlier revision", "dv": round(C * (r["z_prevrev"] - z) / (1 + z)), "kind": "prev"})
     if r.get("dv_ned") is not None: cands.append({"label": "NED preferred", "dv": r["dv_ned"], "kind": "ned"})
     if r["row"] in man.index and pd.notna(man.loc[r["row"], "z_sdss"]):
         cands.append({"label": "SDSS pipeline", "dv": round(C * (float(man.loc[r["row"], "z_sdss"]) - z) / (1 + z)), "kind": "sdss"})
