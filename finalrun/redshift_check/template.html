@@ -86,7 +86,7 @@ tr.detail td{background:var(--paper);white-space:normal;padding:10px 14px 14px}
 .speclegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--ink-2);margin:2px 0 8px}
 .speclegend span{display:inline-flex;align-items:center;gap:6px}
 .speclegend i{display:inline-block;width:22px;height:0;border-top:2px solid var(--ink)}
-.speclegend i.ned{border-top:2px dashed var(--accent)} .speclegend i.rev{border-top:2px dashed var(--warn)} .speclegend i.sdss{border-top:2px dotted var(--ok)} .speclegend i.pub{border-top:1px solid var(--ink-3)} .speclegend i.prev{border-top:2px dotted #7c3aed}
+.speclegend i.ned{border-top:2px dashed var(--accent)} .speclegend i.rev{border-top:2px dashed var(--warn)} .speclegend i.sdss{border-top:2px dotted var(--ok)} .speclegend i.pub{border-top:1px solid var(--ink-3)} .speclegend i.prev{border-top:2px dotted #7c3aed} .speclegend i.rej{border-top:2px dashed #dc2626}
 .specgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:12px}
 .specgrid figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:6px 6px 2px}
 .specgrid figcaption{font-size:.76rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
@@ -221,6 +221,7 @@ function specBlock(r){
   if(sp.panels.some(p=>p.model)) lg+='<span><i style="border-top:2px solid #b0369c"></i>multi-line fit (magenta; dotted = components: Al III, Si III], C III] core and broad, or the Mg II doublet); the tick marks the fitted C III] / Mg II peak. Calibrated on 98 objects with [O III]: the C III] peak sits '+'about \u2212110 km/s (FOS) or +100 km/s (STIS) from systemic, scatter \u00b1250 km/s; Mg II +40 \u00b1150 km/s</span>';
   if(has.rev){ const dr=dvOf("rev"); lg+='<span><i class="rev"></i>FINAL z by the rules: '+Number(r.z_rev).toFixed(5)+' ('+(dr>0?'+':'')+Math.round(dr)+' km/s)</span>'; }
   if(has.prev){ const dp=dvOf("prev"); lg+='<span><i class="prev"></i>earlier revision (superseded): '+Number(r.z_prevrev).toFixed(5)+' ('+(dp>0?'+':'')+Math.round(dp)+' km/s)</span>'; }
+  if(has.rej){ const dj=dvOf("rej"); lg+='<span><i class="rej"></i>rejected rule-1 candidate: '+Number(r.z_rejected).toFixed(5)+' ('+(dj>0?'+':'')+Math.round(dj)+' km/s); final = Table 1 (black)</span>'; }
   if(r.rule) lg+='<span>rule: '+esc(r.rule)+'</span>';
   lg+='</div>';
   const optical=sp.panels.some(p=>p.src==="SDSS"||p.lam||p.v);
@@ -247,12 +248,12 @@ function drawSpectra(row){
     for(let t=-hw;t<=hw;t+=step){ const x=X(t); g.beginPath(); g.moveTo(x,H-B); g.lineTo(x,H-B+3); g.stroke(); g.textAlign="center"; g.fillText((t/1000)+"k",x,H-6); }
     g.textAlign="right"; g.fillText(hi.toFixed(1),L-3,T+8); g.fillText(lo.toFixed(1),L-3,H-B);
     // candidates
-    const style={ours:[cssv("--ink"),[],1.6],ned:[cssv("--accent"),[5,3],1.4],sdss:[cssv("--ok"),[2,2],2.2],pub:[cssv("--ink-3"),[],0.8],rev:[cssv("--warn"),[7,3,2,3],2.0],prev:["#7c3aed",[2,3],2.0]};
-    const order={pub:0,ned:1,sdss:2,prev:3,ours:4,rev:5};
+    const style={ours:[cssv("--ink"),[],1.6],ned:[cssv("--accent"),[5,3],1.4],sdss:[cssv("--ok"),[2,2],2.2],pub:[cssv("--ink-3"),[],0.8],rev:[cssv("--warn"),[7,3,2,3],2.0],prev:["#7c3aed",[2,3],2.0],rej:["#dc2626",[4,4],1.6]};
+    const order={pub:0,ned:1,sdss:2,rej:3,prev:4,ours:5,rev:6};
     sp.cands.slice().sort((a,b)=>order[a.kind]-order[b.kind]).forEach(c=>{
       const st=style[c.kind]; g.strokeStyle=st[0]; g.fillStyle=st[0]; g.setLineDash(st[1]); g.lineWidth=st[2];
       if(Math.abs(c.dv)<=hw){ const x=X(c.dv); g.beginPath(); g.moveTo(x,T); g.lineTo(x,H-B); g.stroke(); }
-      else if(c.kind!=="pub"){ const x=c.dv>0?W-R-1:L+1, d=c.dv>0?-5:5; g.setLineDash([]); g.beginPath(); g.moveTo(x,T+4); g.lineTo(x+d,T); g.lineTo(x+d,T+8); g.closePath(); g.fill(); g.textAlign=c.dv>0?"right":"left"; g.fillText(({ned:"N ",sdss:"P ",rev:"final ",prev:"earlier "}[c.kind]||"")+(c.dv>0?"+":"")+Math.round(c.dv),x+d*2,T+16); }
+      else if(c.kind!=="pub"){ const x=c.dv>0?W-R-1:L+1, d=c.dv>0?-5:5; g.setLineDash([]); g.beginPath(); g.moveTo(x,T+4); g.lineTo(x+d,T); g.lineTo(x+d,T+8); g.closePath(); g.fill(); g.textAlign=c.dv>0?"right":"left"; g.fillText(({ned:"N ",sdss:"P ",rev:"final ",prev:"earlier ",rej:"rejected "}[c.kind]||"")+(c.dv>0?"+":"")+Math.round(c.dv),x+d*2,T+16); }
     });
     g.setLineDash([]);
     // spectrum

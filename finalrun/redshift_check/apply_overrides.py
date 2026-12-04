@@ -32,6 +32,10 @@ for r in rows:
         f = FINAL.get(r["row"])
         if f is not None:
             r["rule"] = f["rule"] + ((" -- " + f["note"]) if f.get("note") else "")
+            import re as _re
+            m_ = _re.search(r"candidate (0\.\d+)", f.get("note") or "")
+            r.pop("z_rejected", None)
+            if m_: r["z_rejected"] = float(m_.group(1))
             if abs(C * (f["z_final"] - zt) / (1 + zt)) > 20: r["z_rev"] = f["z_final"]; n += 1   # >20: ignore catalog rounding
             zp = PREV.get(str(r["row"]))
             if zp is not None and abs(C * (zp - zt) / (1 + zt)) > 5 and abs(C * (zp - f["z_final"]) / (1 + f["z_final"])) > 5:
