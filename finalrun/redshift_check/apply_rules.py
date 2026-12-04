@@ -32,7 +32,7 @@ def catz(x):
 ZHENG={"RXS-J00057-5007","Mrk 1148","Mrk 1044","LB 1727","QSO J0623-6436","Mrk 1298","Mrk 1392","Mrk 290","Mrk 1513","LEDA 89176","2MASS J22484115-5109532","SWIFT J2325.6+2157","LEDA 2100384","2MASS J00505073+3536429","PDS 456"}
 ZHENG_PUB={"RXS-J00057-5007":(0.033446,"1988AJ.....95..284D"),"QSO J0623-6436":(0.128889,"1998A&A...333...48P"),"2MASS J22484115-5109532":(0.102433,"2022ApJS..261....2K (BASS DR2)")}
 FIR={"NGC 3227":0.003956,"NGC 4593":0.008444}
-REJECT={"2MASS J14464593+4035057":"SDSS [O III] has two peaks; the fit takes the blue one","PHL1093":"weak DESI lines; fit locks onto noise","NGC 3516":"the two STIS spectra disagree; G430L core not systemic","3C 454.3":"only Torrealba [O III]"}
+REJECT={"2MASS J14464593+4035057":"SDSS [O III] has two peaks; the fit takes the blue one","NGC 3516":"the two STIS spectra disagree; G430L core not systemic","3C 454.3":"only Torrealba [O III]"}
 out=[]
 for r,x in sorted(d.items()):
     n=x['name']; zc=catz(x)
@@ -69,5 +69,8 @@ for r,x in sorted(d.items()):
     else: zf,rule=zc,"4 catalog"
     out.append(dict(row=r,name=n,z_cat=zc,z_table1=x['z'],z_prev=x.get('z_rev'),z_final=round(zf,6),rule=rule,note=note,
                     fit=(dict(dv=round(best[1]['dv']),snr=round(best[1]['snr']),src=best[2],line=best[3]) if best else None)))
+for o in out:
+    zc_ = d[o['row']].get('zcode_table') or d[o['row']].get('zcode') or ''
+    o['catsrc'] = 'W' if zc_ in ('', 'W') else zc_
 json.dump(out,open("rules_final.json","w"),indent=0)
 import collections; print(collections.Counter(o['rule'].split(':')[0].split(' ->')[0].split(' (')[0] for o in out))
