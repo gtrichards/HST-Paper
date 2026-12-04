@@ -16,9 +16,10 @@ PREV = json.load(open(S + "/z_prev_revision.json")) if os.path.exists(S + "/z_pr
 def why(f):
     """Plain-language origin of the final redshift (GTR 2026-12-04)."""
     rule, ft, zc = f["rule"], f.get("fit"), f["z_cat"]
-    cat = "the catalog value %.6f" % zc
+    cat = "the catalog value %.6f%s" % (zc, " (Wu & Shen 2022)" if f.get("catsrc") == "W" else "")
     if rule.startswith("1"):
-        return ("Rule 1 (narrow lines): the core of %s fitted in the %s spectrum, %+d km/s from %s "
+        return ("Rule 1 (narrow lines): the core of %s in the %s spectrum, as fitted by us (narrow Gaussian core "
+                "+ broad Gaussian wing + linear continuum; not a catalog or pipeline value), %+d km/s from %s "
                 "(more than two 69 km/s pixels), S/N %d." % (ft["line"], ft["src"], ft["dv"], cat, ft["snr"]))
     if rule.startswith("2"):
         what = "the host galaxy's published H I 21-cm redshift" if "H I" in rule else "the host galaxy's far-infrared lines (Herschel PACS)"
@@ -26,13 +27,13 @@ def why(f):
     if rule.startswith("3"):
         src = rule.split("-> ", 1)[1]
         return ("Rule 3: %s was copied by Zheng et al. (2019) and is not a measurement; replaced by %s."
-                % (cat, ("the narrow-line " + src) if "core" in src else ("the published measurement " + src)))
+                % (cat, ("the narrow-line " + src + ", as fitted by us") if "core" in src else ("the published measurement " + src)))
     if "rejected" in rule:
         return ("Rule 4: %s is kept. Rule 1 proposed %s (red dashed line), rejected on inspection: %s"
                 % (cat, f["note"].split(":")[0].replace("candidate ", ""), f["note"].split(": ", 1)[1]))
     if "host gas agrees" in rule:
         return "Rule 4: %s is kept; the host galaxy's H I agrees with it within two pixels (host gas outranks the narrow lines)." % cat
-    return ("Rule 4: %s is kept; %s" % (cat, ("the narrow-line core (%+d km/s, %s) is within two pixels of it." % (ft["dv"], ft["src"]))
+    return ("Rule 4: %s is kept; %s" % (cat, ("our narrow-line core fit (%+d km/s, %s) is within two pixels of it." % (ft["dv"], ft["src"]))
             if ft else "there is no qualifying narrow-line fit (S/N >= 10) to test it."))
 n = 0
 for r in rows:
