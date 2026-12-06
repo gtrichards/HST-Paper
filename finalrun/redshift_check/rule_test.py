@@ -13,18 +13,12 @@ sp=json.load(open("zcheck/zcheck_spectra.json")); d={x['row']:x for x in json.lo
 m=pd.read_csv("/Users/gtr/Work/git/HST-Paper/Data/master_catalog_v22.csv").set_index("common_name")
 ov={r[0]:float(r[1]) for r in list(csv.reader(open("/Users/gtr/Work/git/HST-Paper/ica/redshift_overrides.csv")))[1:]}
 def model(v,c0,c1,a1,v1,s1,a2,v2,s2): return c0+c1*v/1e3+a1*np.exp(-0.5*((v-v1)/s1)**2)+a2*np.exp(-0.5*((v-v2)/s2)**2)
+import sys as _sys; _sys.path.insert(0, "zcheck")
+import narrow_fit as _nf
 def fit(p,z):
-    f=np.array([np.nan if x is None else x for x in p['f']]); lam=np.array(p['lam']) if 'lam' in p else 10**(p['l0']+np.arange(len(f))*p['step'])
-    v=C*(lam/(p['lam0']*(1+z))-1); s=np.isfinite(f)&(np.abs(v)<3000); v,f=v[s],f[s]
-    if len(v)<15: return None
-    w=np.abs(v)<2000
-    if w.sum()<5: return None
-    i=np.argmax(np.where(w,f,-np.inf)); pk=f[i]-np.median(f)
-    try: pp,cv=curve_fit(model,v,f,p0=[np.median(f),0,max(pk,1e-3)*.7,v[i],150,max(pk,1e-3)*.3,v[i]-150,600],
-                         bounds=([-np.inf,-np.inf,0,-2000,30,0,-3000,200],[np.inf,np.inf,np.inf,2000,450,np.inf,3000,3000]),maxfev=20000)
-    except Exception: return None
-    r=f-model(v,*pp); n=1.4826*np.median(np.abs(r-np.median(r)))
-    return dict(dv=pp[3],err=float(np.sqrt(cv[3,3])),sig=pp[4],snr=pp[2]/n if n>0 else 0)
+    """Our narrow-line fit (zcheck/narrow_fit.py: [O III] doublet + continuum)."""
+    q=_nf.fit(p,z)
+    return None if q is None else dict(dv=q['dv'],err=q['err'],sig=q['sig'],snr=q['snr'])
 out=[]
 for r,x in d.items():
     n=x['name']; zc=float(m.loc[n,'best_z']) if n in m.index else x['z']; zad=ov.get(n,x['z'])

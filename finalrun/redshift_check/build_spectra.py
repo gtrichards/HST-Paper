@@ -12,7 +12,7 @@ from astropy.io import fits
 S = sys.argv[1]; C = 299792.458
 FR = "/Users/gtr/Work/projects/hstica/finalrun"
 LINES = [  # name, vacuum rest A, half-window km/s, source
-    ("[O III] 5007", 5008.24, 3000, "sdss"),
+    ("[O III] 5007", 5008.24, 6000, "sdss"),
     ("Hβ", 4862.68, 6000, "sdss"),
     ("Hα", 6564.61, 6000, "sdss"),
     ("[O II] 3727", 3728.48, 3000, "sdss"),

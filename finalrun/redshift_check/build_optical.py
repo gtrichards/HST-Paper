@@ -19,7 +19,7 @@ rows = {r["row"]: r for r in json.load(open(S + "/zcheck/zcheck_data.json"))}
 REF = {"1992ApJS...80..109B": "Boroson & Green 1992", "2009MNRAS.399..683J": "6dFGS (Jones et al. 2009)", "2008ApJS..178..280B": "2008ApJS..178..280B",
        "2009A+A...495.1033B": "2009A&A...495.1033B", "1992ApJS...79..255K": "1992ApJS...79..255K",
        "1995ApJS...98..129K": "1995ApJS...98..129K", "2015ApJS..217...13M": "2015ApJS..217...13M"}
-LINES = [("[O III] 5007", 5008.24, 3000), ("Hβ", 4862.68, 6000), ("Hα", 6564.61, 6000),
+LINES = [("[O III] 5007", 5008.24, 6000), ("Hβ", 4862.68, 6000), ("Hα", 6564.61, 6000),
          ("[O II] 3727", 3728.48, 3000), ("Mg II", 2799.12, 6000)]
 TEMPLATE = [2799.12, 3728.48, 4862.68, 4960.30, 5008.24, 6564.61, 6585.27]
 # Bright night-sky lines (vacuum): a window on one of these proves nothing about
