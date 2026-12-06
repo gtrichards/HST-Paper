@@ -205,7 +205,7 @@
 "rule": "1c Balmer peak within the red half of [O III]: Balmer +144 km/s; [O III] peak -6, red half-maximum +478 (peaks {'[O III] 5007': -6, 'H\u03b2': 104, 'H\u03b1': 185})",
 "note": "",
 "fit": null,
-"catsrc": "L"
+"catsrc": "N"
 },
 {
 "row": 16,
@@ -290,7 +290,7 @@
 "src": "LAMOST DR9 obsid 491602063",
 "line": "[O III] 5007"
 },
-"catsrc": "L"
+"catsrc": "N"
 },
 {
 "row": 21,
@@ -752,7 +752,7 @@
 "src": "6dFGS (Jones et al. 2009) (NED text; 6dF",
 "line": "[O III] 5007"
 },
-"catsrc": "B"
+"catsrc": "N"
 },
 {
 "row": 54,
