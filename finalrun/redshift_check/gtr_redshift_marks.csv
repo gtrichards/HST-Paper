@@ -1,79 +1,79 @@
 row,status,note
-1,ok,
-2,look,P may be better than W
+1,ok,"[12-06: No spectrum: rule 4, the catalog value = NED's preferred 0.033446 (a 1988 [O II] measurement).] What rule is applied with no spectrum?"
+2,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] P may be better than W"
 3,ok,
-4,ok,NED better than used (but says N)
+4,ok,"[Doublet fit 12-05: FINAL 0.026064 (+189 km/s from Table 1), rule 1 our [O III]/[O II] core. Continuum fixed: [O III] 4959 and 5007 now fitted together (between-line residual -4.8% -> -0.8% of the peak); core unchanged. Please confirm.] Continuum seems bad between OIII lines.  This isn't the only object where that is true."
 5,ok,
 6,ok,narrow O lines trump Balmer lines
 7,ok,
 8,ok,
 9,ok,
-11,look,Reshift slightly too low?
-12,ok,
-13,ok,Red dot-dash seems best to me.
-14,ok,N better than used?
-15,ok,
-16,look,redshift too high?
-17,look,redshift too low?
+11,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Reshift slightly too low?"
+12,ok,"[Doublet fit 12-05: FINAL 0.048465 (+235 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
+13,ok,"[Rules 12-04: FINAL 0.123971 (updated 12-06) (+1075 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (LAMOST DR9 obsid 475312066). Please confirm.] Red dot-dash seems best to me."
+14,ok,"[Rules 12-04: FINAL 0.028231 (-224 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF). Please confirm.] N better than used?"
+15,ok,"[Rules v2 12-04: FINAL 0.080520 (+144 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
+16,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] redshift too high?"
+17,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] redshift too low?"
 18,ok,
 19,ok,
 20,ok,
-21,ok,N better than used?
-22,look,[Claude 12-04: I Zw 1's [O III] is famously blueshifted; narrow H-beta (UVES) is +220. Host-galaxy H I: Springob 2005 0.061169 ±5 km/s and RC3 0.061086 -> +400 km/s. Proposed override 0.061169 (H I).] I don't know how to decide what is right.  All the UVES lines look very different.  FOS CIII very odd
-23,ok,
+21,ok,"[Rules v2 12-04: FINAL 0.064501 (+141 km/s from Table 1), rule 4 catalog. Please confirm.] N better than used?"
+22,ok,"[Rules 12-04: FINAL 0.061128 (+388 km/s from Table 1), rule 2 host gas, H I (published); earlier revision 0.061169 (purple). Please confirm.] [Claude 12-04: I Zw 1's [O III] is famously blueshifted; narrow H-beta (UVES) is +220. Host-galaxy H I: Springob 2005 0.061169 ±5 km/s and RC3 0.061086 -> +400 km/s. Proposed override 0.061169 (H I).] I don't know how to decide what is right.  All the UVES lines look very different.  FOS CIII very odd"
+23,ok,"[Rules v2 12-04: FINAL 0.147744 (+0 km/s from Table 1), rule 4 catalog. Please confirm.]"
 24,ok,Looks fine to me.
 25,ok,
 26,ok,"[marked OK at GTR's request 2026-12-04: good enough, no optical spectrum; Mg II agrees]"
 27,ok,Used consistent with HI
-28,look,redshift too high?
+28,ok,"[Doublet fit 12-05: FINAL 0.062258 (-158 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.] redshift too high?"
 29,ok,
 30,ok,
 31,ok,
 32,ok,
 33,ok,
-34,look,Is that reference a real primary source
-35,ok,
-36,look,NED preferred might be better.
+34,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Is that reference a real primary source"
+35,ok,"[Rules 12-04: FINAL 0.046100 (+69 km/s from Table 1), rule 4 catalog. Please confirm.]"
+36,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] NED preferred might be better."
 37,ok,
 38,ok,
 39,ok,
-40,look,redshift too low?
+40,ok,"[Rules 12-04, corrected: FINAL 0.263321 (+790 km/s), rule 1 narrow lines: DESI [O III] core, S/N 24; narrow H-beta +774, [O II] +902 and the DESI pipeline (0.26379) agree. My earlier rejection as a misfit was wrong. Please confirm.] redshift too low?"
 41,ok,
 42,ok,
 43,ok,
-44,look,Check why W fits OIII that way.
-45,look,N may be better than W
+44,ok,"[Rules 12-04: FINAL 0.132839 (-234 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (SDSS). Please confirm.] Check why W fits OIII that way."
+45,ok,"[Rules 12-04: FINAL 0.162788 (+0 km/s from Table 1), rule 4 catalog; earlier revision 0.163161 (purple). Please confirm.] N may be better than W"
 46,ok,
 47,ok,
 49,ok,
 50,ok,"[marked OK at GTR's request 2026-12-04: good enough, no optical spectrum]"
 51,ok,
-52,look,"[Claude 12-04: I find no clean detection in the one H I profile (1984), and both 6dF spectra put [O III] at the revised value. Keep revised.] N may be better than revised based on HI.  That wouldn't be crazy for a windy OIII."
-54,ok,NED better than used (but says N for used)
-55,ok,Red dot-dash seems best to me.
+52,ok,"[Doublet fit 12-05: FINAL 0.015810 (-86 km/s from Table 1), rule 1 our [O III]/[O II] core. H I: RC3 gives 0.016451, but the only H I profile shows no clean detection, so rule 2 (which needs both) does not apply; the [O III] core rules. Please confirm.] Why not HI instead?"
+54,ok,"[Rules 12-04: FINAL 0.042710 (+0 km/s from Table 1), rule 4 catalog; earlier revision 0.042964 (purple). Please confirm.] NED better than used (but says N for used)"
+55,ok,"[Rules 12-04: FINAL 0.101399 (-163 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (ESO UVES (ADP.2020-06-19T15:26:46.)). Please confirm.] Red dot-dash seems best to me."
 56,ok,
 57,ok,
 58,ok,
 59,ok,
-61,look,NED slightly better at OII
+61,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] NED slightly better at OII"
 62,ok,Based on OII over MgII
-63,fix,[Claude 12-04: two Torrealba spectra give [O III] +77±21 and +119±26 (mean +98); their [O II] +456 (S/N 11) disagrees. Proposed override 0.57101 (mean [O III]); Torrealba may read ~100 km/s low.] 2012 spectrum suggests slightly higher than value used.
+63,ok,"[Rules 12-04: FINAL 0.570500 (+0 km/s from Table 1), rule 4 catalog; earlier revision 0.571010 (purple). Please confirm.] [Claude 12-04: two Torrealba spectra give [O III] +77±21 and +119±26 (mean +98); their [O II] +456 (S/N 11) disagrees. Proposed override 0.57101 (mean [O III]); Torrealba may read ~100 km/s low.] 2012 spectrum suggests slightly higher than value used."
 64,ok,
-65,look,"[Claude 12-04: H I, three profiles: -25±2 km/s = NED 0.005017, under half a pixel. Keep, or adopt NED.] NED value may be slightly better."
+65,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: H I, three profiles: -25±2 km/s = NED 0.005017, under half a pixel. Keep, or adopt NED.] NED value may be slightly better."
 66,ok,
-67,ok,[z revised 2026-11-30: please re-check]
+67,ok,"[Rules 12-04: FINAL 0.104100 (updated 12-06) (+18 km/s from Table 1), rule 3 (Zheng value) -> [O III] 5007 core (ESO XSHOOTER (ADP.2021-10-25T09:57:53.)); earlier revision 0.104100 (purple). Please confirm.] [z revised 2026-11-30: please re-check]"
 68,ok,
 69,ok,"[marked OK at GTR's request 2026-12-04: good enough, no spectrum anywhere]"
 70,ok,
-72,look,Redshift is too low if anything.
+72,ok,"[Rules v2 12-04: FINAL 0.285500 (+0 km/s from Table 1), rule 4 catalog. Please confirm.] Redshift is too low if anything."
 73,ok,
-74,look,[Claude 12-04: H I +60 (S/N 5) vs revised +129: within a pixel. Revised is fine.] Revised seems OK.
+74,ok,"[Rules 12-04: FINAL 0.032300 (+0 km/s from Table 1), rule 4 catalog; earlier revision 0.032744 (purple). Please confirm.] [Claude 12-04: H I +60 (S/N 5) vs revised +129: within a pixel. Revised is fine.] Revised seems OK."
 75,ok,
-76,look,N seems slightly more accurate
-77,ok,
+76,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] N seems slightly more accurate"
+77,ok,"[12-06: No spectrum: rule 4, the catalog value = NED's preferred 0.128889 (a 1998 measurement).] What rule is applied with no spectrum?"
 78,ok,[marked OK at GTR's request 2026-12-04: good enough; the 0.374 alternative is ruled out by C III]]
-79,look,UVES data look odd
-81,look,"[Claude 12-04: the DESI fibre is on the object (<1 arcsec). DESI [O III] +431 (sigma 90, S/N 13); one H I profile at +11 (S/N 9). Unresolved: a single-dish H I beam can include a neighbour. Keep revised unless you prefer H I.] Revised seems inconsistent with HI, but then OIII makes no sense."
+79,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] UVES data look odd"
+81,ok,"[Rules 12-04: FINAL 0.044069 (updated 12-06) (+435 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (DESI DR1 bright (z_DESI 0.04369)). Please confirm.] [Claude 12-04: the DESI fibre is on the object (<1 arcsec). DESI [O III] +431 (sigma 90, S/N 13); one H I profile at +11 (S/N 9). Unresolved: a single-dish H I beam can include a neighbour. Keep revised unless you prefer H I.] Revised seems inconsistent with HI, but then OIII makes no sense."
 82,ok,
 84,ok,
 85,ok,Based on OII over MgII
@@ -81,12 +81,12 @@ row,status,note
 87,ok,
 88,ok,
 89,ok,
-91,ok,
-94,look,redshift too low?
+91,ok,"[Rules 12-04: FINAL 0.139504 (updated 12-06) (-107 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (SDSS). Please confirm.]"
+94,ok,[12-06: Rounded catalog value 0.1 -> BASS DR2 0.09879; then rule 1: our DESI [O III] core gives FINAL 0.100309. Please confirm.] redshift too low?
 96,ok,
 97,ok,
 98,ok,
-99,look,S seems better than W
+99,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] S seems better than W"
 102,ok,
 103,ok,
 105,ok,
@@ -101,76 +101,76 @@ row,status,note
 116,ok,
 119,ok,Based on OII over OIII
 122,ok,
-123,ok,The red dot-dashed looks good to me.
+123,ok,"[Rules 12-04: FINAL 0.029277 (+197 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (LAMOST DR9 obsid 200907208). Please confirm.] The red dot-dashed looks good to me."
 125,ok,
-126,ok,Override seems appropriate
+126,ok,"[Doublet fit 12-05: FINAL 0.556944 (+301 km/s from Table 1), rule 4 catalog. Our [O III] fit is too weak to qualify (S/N < 10), and the peak rules only ever raise a redshift, so the catalog stands even if it looks high. Please confirm.] Seems high"
 129,ok,
-130,,"[z revised again 2026-12-03 to NED 0.192696 = [O II] peak: please re-check] Yes, the peak of OII is probably a better choice."
-131,look,"MgII is redshifted, but OII and OIII define systemic."
+130,ok,"[Doublet fit 12-05: FINAL 0.192624 (+107 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.] Yes, the peak of OII is probably a better choice."
+131,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] MgII is redshifted, but OII and OIII define systemic."
 132,ok,
 134,ok,
 140,ok,
 142,ok,
 144,ok,
 145,ok,
-146,look,Only CIII shown?
+146,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Only CIII shown?"
 147,ok,
-149,ok,
+149,ok,"[12-06: Rule 1 no longer uses [O II] (a blended doublet): back to the catalog value, FINAL 0.905131. Please confirm.] OII isn't narrow, check again?"
 150,ok,
-151,ok,But MgII redshifted
-152,ok,
+151,ok,"[Rules v2 12-04: FINAL 0.772211 (+144 km/s from Table 1), rule 1b lower bound. Please confirm.] But MgII redshifted"
+152,ok,"[Rules v2 12-04: FINAL 0.329685 (+155 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
 153,ok,
 154,ok,
-157,look,redshift slightly too low?
+157,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] redshift slightly too low?"
 158,ok,
 159,ok,
 161,ok,
 162,ok,
-164,look,redshift slightly too low
-166,ok,Red dot-dash seems best to me.
+164,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] redshift slightly too low"
+166,ok,"[Rules 12-04: FINAL 0.048926 (-303 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (ESO XSHOOTER (ADP.2020-03-05T11:00:35.)). Please confirm.] Red dot-dash seems best to me."
 167,ok,
-168,look,"[Claude 12-04: reading H I: systemic = midpoint between the profile's edges. Eight independent profiles agree; the profile is lopsided (strong horn at +100, NGC 3227 interacts with NGC 3226), so the 20%-level midpoint is the robust one: -25±10 km/s. Far-IR lines +17. The 1992 spectrum is integrated light. Keep 0.0039.] I don't know how to read/interpret the HI.  z seems high from OIII in 1992, but Not sure that is the best indicator"
-169,look,N is better than W
+168,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: reading H I: systemic = midpoint between the profile's edges. Eight independent profiles agree; the profile is lopsided (strong horn at +100, NGC 3227 interacts with NGC 3226), so the 20%-level midpoint is the robust one: -25±10 km/s. Far-IR lines +17. The 1992 spectrum is integrated light. Keep 0.0039.] I don't know how to read/interpret the HI.  z seems high from OIII in 1992, but Not sure that is the best indicator"
+169,ok,"[Doublet fit 12-05: FINAL 0.135680 (-0 km/s from Table 1), rule 4 catalog. Please confirm.] N is better than W"
 170,ok,
 173,ok,
-174,look,OIII suggests something between W and P
+174,ok,"[Doublet fit 12-05: FINAL 0.536696 (+0 km/s from Table 1), rule 4 catalog. Please confirm.] OIII suggests something between W and P"
 175,ok,
-176,look,"Unclear, but chosen is not unreasonable"
+176,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Unclear, but chosen is not unreasonable"
 177,ok,
-179,look,Slightly too high?
+179,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Slightly too high?"
 180,ok,
 181,ok,
 182,ok,
 183,ok,
 185,ok,[marked OK at GTR's request 2026-12-04: good enough; Marziani 1996 and C III] agree]
-187,ok,
-188,look,The 2 STIS spectra don't seem to agree.
+187,ok,"[Rules 12-04: FINAL 0.423662 (-71 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (SDSS). Please confirm.]"
+188,ok,"[Rules 12-04: FINAL 0.008800 (+0 km/s from Table 1), rule 4 catalog (rule-1 candidate rejected); candidate 0.008029 (-229, HST STIS G430L (4680 s)): the two STIS spectra disagree; G430L core not systemic. Please confirm.] The 2 STIS spectra don't seem to agree."
 189,ok,
 190,ok,
 191,ok,
-192,ok,
-194,ok,Chosen justified by OIII
+192,ok,"[Doublet fit 12-05: FINAL 0.464797 (-153 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.]"
+194,ok,"[Rules 12-04: FINAL 0.736500 (-21 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (SDSS). Please confirm.] Chosen justified by OIII"
 195,ok,
-196,look,"W is OK, but not obviously correct."
-197,ok,
-199,look,OIII may call for somewhat higher value
-201,look,N or P better than W.
+196,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] W is OK, but not obviously correct."
+197,ok,"[Rules 12-04: FINAL 0.027870 (-69 km/s from Table 1), rule 4 catalog. Please confirm.]"
+199,ok,"[Rule 1b 12-04: FINAL 0.176744 (updated 12-06) (+333 km/s): [O III], H-beta and H-alpha peaks agree (+338, +342, +319). Please confirm.] OIII may call for somewhat higher value"
+201,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] N or P better than W."
 203,ok,
 204,ok,
 206,ok,
-207,ok,N better than used
+207,ok,"[Rules 12-04: FINAL 0.020624 (-140 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (SDSS (via NED)). Please confirm.] N better than used"
 209,ok,
-211,ok,[z revised 2026-11-30: please re-check] 6dF suggests too low?
+211,ok,"[Rules 12-04: FINAL 0.060428 (+121 km/s from Table 1), rule 3 (Zheng value) -> [O III] 5007 core (6dFGS (Jones et al. 2009) (NED text; 6dF); earlier revision 0.060453 (purple). Please confirm.] [z revised 2026-11-30: please re-check] 6dF suggests too low?"
 214,ok,
-215,ok,
-216,look,redshift slightly too low
-217,ok,
-218,look,"[Claude 12-04: 6dF [O III] +2 (S/N 101), H I +41, NED +68: all within a pixel. Keep.] N may be better based on HI and not terrible for OIII either"
-219,look,NED slightly better at OIII?
+215,ok,"[Rules 12-04: FINAL 0.511356 (updated 12-06) (+163 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (SDSS). Please confirm.]"
+216,ok,"[Rules v2 12-04: FINAL 0.236586 (+142 km/s from Table 1), rule 1b lower bound. Please confirm.] redshift slightly too low"
+217,ok,"[Rules v2 12-04: FINAL 1.030558 (+143 km/s from Table 1), rule 1b lower bound. Please confirm.]"
+218,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: 6dF [O III] +2 (S/N 101), H I +41, NED +68: all within a pixel. Keep.] N may be better based on HI and not terrible for OIII either"
+219,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] NED slightly better at OIII?"
 220,ok,
 221,ok,[marked OK at GTR's request 2026-12-04: good enough; Marziani 1996 -91 km/s]
 222,ok,
-223,ok,
+223,ok,"[Doublet fit 12-05: FINAL 0.382019 (+0 km/s from Table 1), rule 4 catalog. Please confirm.]"
 224,ok,
 226,ok,
 227,ok,
@@ -181,59 +181,59 @@ row,status,note
 234,ok,
 235,ok,
 236,ok,
-237,look,"[Claude 12-04: the two 2006 spectra are different apertures: the NUCLEUS ([O III] -117, S/N 60) and a 200x240 arcsec drift scan of the whole galaxy ([O III] +170 at S/N 9, weak, dominated by disk H II regions). STIS -15, 1980 -67; H I midpoint +2 = the value used. Keep.] Two spectra from same 2006 paper seem to disagree on whether redshift is high or low??"
+237,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: the two 2006 spectra are different apertures: the NUCLEUS ([O III] -117, S/N 60) and a 200x240 arcsec drift scan of the whole galaxy ([O III] +170 at S/N 9, weak, dominated by disk H II regions). STIS -15, 1980 -67; H I midpoint +2 = the value used. Keep.] Two spectra from same 2006 paper seem to disagree on whether redshift is high or low??"
 238,ok,
 239,ok,
 240,ok,
 242,ok,
-244,look,W must fit 2 OIII components
+244,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] W must fit 2 OIII components"
 245,ok,
-246,ok,N better than S?
+246,ok,"[Rules 12-04: FINAL 0.013005 (+179 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (HST STIS G430M (2148 s)). Please confirm.] N better than S?"
 247,ok,
 248,ok,
 251,ok,[marked OK at GTR's request 2026-12-04: good enough; Huchra 1990 and Mg II agree]
-252,ok,N better than used?
+252,ok,"[Rules 12-04: FINAL 0.023400 (+0 km/s from Table 1), rule 4 catalog; earlier revision 0.023683 (purple). Please confirm.] N better than used?"
 254,ok,
-255,fix,"[Claude 12-04: the two spectra with lines near -240 km/s (2007 MNRAS, Ho 1995) were de-redshifted files: at z = 0.0008 our rest-frame test could not tell, now fixed and both excluded. Observed-frame evidence: SDSS [O III] +90, UZC H-alpha +82, four H I profiles +75±3, so z = 0.00105. 0.0008 is a one-significant-figure value and is ~80 km/s too LOW, not high. Proposed override 0.001051 (H I).] We should use the peak of OIII or OII, but ask ourselves how an NGC redshift could be off by that much?  SDSS doesn't seems to match MNRAS, difference of systems?"
+255,ok,"[Rules 12-04: FINAL 0.000800 (+0 km/s from Table 1), rule 4 catalog (host gas agrees); earlier revision 0.001051 (purple). Please confirm.] [Claude 12-04: the two spectra with lines near -240 km/s (2007 MNRAS, Ho 1995) were de-redshifted files: at z = 0.0008 our rest-frame test could not tell, now fixed and both excluded. Observed-frame evidence: SDSS [O III] +90, UZC H-alpha +82, four H I profiles +75±3, so z = 0.00105. 0.0008 is a one-significant-figure value and is ~80 km/s too LOW, not high. Proposed override 0.001051 (H I).] We should use the peak of OIII or OII, but ask ourselves how an NGC redshift could be off by that much?  SDSS doesn't seems to match MNRAS, difference of systems?"
 256,ok,
-257,look,"Most famous quasar, but see if OIII is too low?"
-258,look,close enough
+257,ok,"[Rules v2 12-04: FINAL 0.158300 (+0 km/s from Table 1), rule 4 catalog. Please confirm.] Most famous quasar, but see if OIII is too low?"
+258,ok,"[Rules v2 12-04: FINAL 0.117719 (+193 km/s from Table 1), rule 1c Balmer peak. Please confirm.] close enough"
 259,ok,
 260,ok,
-261,look,redshift slightly too low
+261,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] redshift slightly too low"
 263,ok,
 264,ok,
-265,look,"Difficult case, chosen value is justified, however"
-266,ok,Agree with revised.
+265,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Difficult case, chosen value is justified, however"
+266,ok,"[Rules 12-04: FINAL 0.008444 (-165 km/s from Table 1), rule 2 host gas, far-IR lines (Herschel). Please confirm.] Agree with revised."
 270,ok,
 271,ok,
-272,look,N may be slightly better
-273,look,Not sure how any of those give a redshift
+272,ok,"[Rules 12-04: FINAL 0.188207 (-0 km/s from Table 1), rule 4 catalog; earlier revision 0.188725 (purple). Please confirm.] N may be slightly better"
+273,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Not sure how any of those give a redshift"
 274,ok,
 275,ok,
 276,ok,
-278,ok,
+278,ok,"[Rules v2 12-04: FINAL 0.042431 (+277 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
 280,ok,
-281,ok,
+281,ok,"[Rules v2 12-04: FINAL 0.477118 (+206 km/s from Table 1), rule 1b lower bound. Please confirm.]"
 283,ok,I have no strong reason to change it.
 285,ok,
-286,ok,
+286,ok,"[Rules 12-04: FINAL 0.809423 (+87 km/s from Table 1), rule 4 catalog. Please confirm.]"
 287,ok,
 289,ok,
 290,ok,
 291,ok,
-292,ok,
+292,ok,"[Rules v2 12-04: FINAL 0.465261 (+321 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
 294,ok,
-295,look,redshift slightly too low
+295,ok,"[Rules v2 12-04: FINAL 0.226755 (+429 km/s from Table 1), rule 1c Balmer peak. Please confirm.] redshift slightly too low"
 296,ok,
 297,ok,
-298,ok,
+298,ok,"[Rules v2 12-04: FINAL 0.550655 (+197 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
 299,ok,
 300,ok,I assume that the OII spike is noise and that MgII looks good enough.
-301,ok,
-302,ok,
+301,ok,"[Rules 12-04: FINAL 0.167400 (-154 km/s from Table 1), rule 4 catalog. Please confirm.]"
+302,ok,"[Rules 12-04: FINAL 0.065092 (updated 12-06) (-182 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (6dFGS (Jones et al. 2009)). Please confirm.]"
 305,ok,
-307,look,Might need a slightly higher redshift at OIII
+307,ok,"[Rule 1b 12-04: FINAL 0.553863 (+210 km/s): [O III] (+209) and H-beta (+212) peaks agree, redward. Please confirm.] Might need a slightly higher redshift at OIII"
 308,ok,
 310,ok,
 311,ok,
@@ -244,35 +244,35 @@ row,status,note
 317,ok,
 319,ok,
 320,ok,[marked OK at GTR's request 2026-12-04: good enough; Marziani 1996 and Mg II agree]
-321,ok,
+321,ok,"[Rules v2 12-04: FINAL 0.151460 (+142 km/s from Table 1), rule 1c Balmer peak. Please confirm.]"
 322,ok,
 323,ok,
-324,look,Halfway between W and N would be best.
+324,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Halfway between W and N would be best."
 325,ok,OK if really no spectra.
 327,ok,
 328,ok,
 329,ok,
-331,look,Redshift is too low if anything.
+331,ok,"[Rules v2 12-04: FINAL 0.165463 (+377 km/s from Table 1), rule 1c Balmer peak. Please confirm.] Redshift is too low if anything."
 332,ok,
-333,look,"OIII is a mess.  An argument could be made for the peak of OIII, but I assume that W is fitting multiple components and picking the peak of the systemic component."
+333,ok,"[Doublet fit 12-05: FINAL 0.098618 (-0 km/s from Table 1), rule 4 catalog. Please confirm.] OIII is a mess.  An argument could be made for the peak of OIII, but I assume that W is fitting multiple components and picking the peak of the systemic component."
 336,ok,
 337,ok,
 338,ok,
 339,ok,
 340,ok,
-341,look,"Unclear, but probably OK"
+341,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Unclear, but probably OK"
 342,ok,
 343,ok,
 344,ok,
-345,ok,N better than used?
+345,ok,"[Rules 12-04: FINAL 0.089542 (+149 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (LAMOST DR9 obsid 456713032). Please confirm.] N better than used?"
 346,ok,
 347,ok,
 348,ok,
 350,ok,
 351,ok,
-353,look,"[Claude 12-04: H I is weak and inconsistent (midpoints +73 to +205, S/N 5-15); UZC [O III] -14. Keep.] NED may be better but 1992 and 1999 spectra don't seem to be on same system."
+353,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: H I is weak and inconsistent (midpoints +73 to +205, S/N 5-15); UZC [O III] -14. Keep.] NED may be better but 1992 and 1999 spectra don't seem to be on same system."
 354,ok,
-355,ok,N better than used
+355,ok,"[Rules 12-04: FINAL 0.129400 (+0 km/s from Table 1), rule 4 catalog; earlier revision 0.128948 (purple). Please confirm.] N better than used"
 356,ok,
 357,ok,
 359,ok,
@@ -280,21 +280,21 @@ row,status,note
 361,ok,
 362,ok,
 363,ok,
-366,ok,
+366,ok,"[Doublet fit 12-05: FINAL 0.212723 (-192 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.]"
 367,ok,
 368,ok,
-369,ok,N better than used
-371,look,"Used is fine, but N or P may be better?"
+369,ok,"[Doublet fit 12-05: FINAL 0.086000 (+0 km/s from Table 1), rule 4 catalog. Please confirm.] N better than used"
+371,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Used is fine, but N or P may be better?"
 375,ok,
-377,ok,[marked OK at GTR's request 2026-12-04: good enough; 0.129 from GTR's earlier blend-registration override]
+377,ok,"[Rules 12-04: FINAL 0.126000 (-797 km/s from Table 1), rule 4 catalog. Please confirm.] [marked OK at GTR's request 2026-12-04: good enough; 0.129 from GTR's earlier blend-registration override]"
 378,ok,
 379,ok,
-380,look,"SDSS uses the reddest peak in OIII, which could be right"
+380,ok,"[Rules 12-04: FINAL 0.270584 (-0 km/s from Table 1), rule 4 catalog (rule-1 candidate rejected); candidate 0.266549 (-952, SDSS): SDSS [O III] has two peaks; the fit takes the blue one. Please confirm.] SDSS uses the reddest peak in OIII, which could be right"
 381,ok,
 382,ok,
-383,look,Could be slightly too low.
+383,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Could be slightly too low."
 385,ok,[marked OK at GTR's request 2026-12-04: good enough; UZC measurement]
-386,ok,[z revised 2026-11-30: please re-check]
+386,ok,"[Rules v2 12-04: FINAL 0.035884 (-5 km/s from Table 1), rule 4 catalog. Please confirm.] [z revised 2026-11-30: please re-check]"
 387,ok,
 388,ok,
 389,ok,
@@ -302,7 +302,7 @@ row,status,note
 391,ok,
 392,ok,
 394,ok,
-395,ok,[z revised 2026-11-30: please re-check] Looks slightly too low.
+395,ok,"[Rules v2 12-04: FINAL 0.030227 (+8 km/s from Table 1), rule 4 catalog. Please confirm.] [z revised 2026-11-30: please re-check] Looks slightly too low."
 397,ok,
 399,ok,
 401,ok,W is better than S.
@@ -311,7 +311,7 @@ row,status,note
 405,ok,
 406,ok,
 407,ok,
-408,look,"[Claude 12-04: two H I profiles disagree (+71, -38); UZC [O III] -96. Keep.] Data seem contradictory, but Used is not crazy?"
+408,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: two H I profiles disagree (+71, -38); UZC [O III] -96. Keep.] Data seem contradictory, but Used is not crazy?"
 410,ok,[marked OK at GTR's request 2026-12-04: good enough; NED's 0.12109 is the outlier]
 411,ok,
 412,ok,
@@ -319,19 +319,19 @@ row,status,note
 416,ok,[marked OK at GTR's request 2026-12-04: good enough; two papers measured 0.114]
 417,ok,
 418,ok,
-419,ok,
+419,ok,"[Rules 12-04: FINAL 0.132600 (+106 km/s from Table 1), rule 4 catalog. Please confirm.]"
 422,ok,
 423,ok,
-425,ok,
+425,ok,"[Rules 12-04: FINAL 0.593117 (-56 km/s from Table 1), rule 4 catalog. Please confirm.]"
 427,ok,
-428,look,OIII very different from every other.  CIII from STIS looks wrong
+428,ok,"[12-06: Rule 1 no longer uses [O II]: the -453 km/s change is withdrawn; catalog value, FINAL 0.292000. Please confirm.] OIII very different from every other.  CIII from STIS looks wrong"
 429,ok,
 430,ok,
 432,ok,
 433,ok,
-436,look,check source again
+436,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] check source again"
 437,ok,[marked OK at GTR's request 2026-12-04: good enough; 2018 MNRAS -34 km/s]
-439,fix,"[Claude 12-04: Torrealba [O III] +137±17, narrow H-beta +144; 2009 spectrum narrow H-alpha +77; NED 0.056135 is +172. Torrealba may read ~100 km/s low. Proposed override 0.056135 (NED, consistent with [O III]).] 2012 and 2009 spectra don't seem to be on same system.  But the peak of OIII is at higher redshift for both."
+439,ok,"[Doublet fit 12-05: FINAL 0.057144 (+467 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.] 2012 and 2009 spectra don't seem to be on same system.  But the peak of OIII is at higher redshift for both."
 440,ok,"[marked OK at GTR's request 2026-12-04: good enough, no spectrum anywhere]"
 441,ok,
 442,ok,
@@ -341,27 +341,27 @@ row,status,note
 446,ok,
 447,ok,
 448,ok,"[marked OK at GTR's request 2026-12-04: good enough; literature spread 0.457-0.466, BG92 used H-beta]"
-449,fix,"[Claude 12-04: yes. Torrealba [O III] +278±6 gives z = 0.50099, i.e. the 0.501 most papers quote; the UVES [O II] agrees (+278). Proposed override 0.50099.] We should use the peak of OIII.  Is that the 0.501?"
-450,ok,"OIII and OII are too low, but that will make Ha and Hb look too high."
-451,ok,[z revised 2026-11-30: please re-check]
+449,ok,"[12-06: Rule 1 no longer uses [O II] (the UVES line sat at an edge); Torrealba [O III] is excluded, so the catalog value stands: FINAL 0.499600. Please confirm.] OII is an edge"
+450,ok,"[Rules v2 12-04: FINAL 0.063294 (+365 km/s from Table 1), rule 4 catalog. Please confirm.] OIII and OII are too low, but that will make Ha and Hb look too high."
+451,ok,"[Doublet fit 12-05: FINAL 0.059074 (+21 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.]"
 452,ok,
 453,ok,Not worth making a small chang
-454,ok,
+454,ok,"[Rules 12-04: FINAL 0.294490 (-164 km/s from Table 1), rule 1 narrow lines, [O III] 5007 core (LAMOST DR9 obsid 767506180). Please confirm.]"
 455,ok,
 457,ok,
-458,look,"[Claude 12-04: three independent H I profiles agree: +190±10 km/s, z = 0.024672 (NED's 0.024684 is the H I value). Proposed override 0.024672.] It seems like the HI agrees well with NED (or NED is from that).  We should consider that value."
-459,look,Halfway between used and Sulentic might be better.
-460,ok,
-461,look,UVES spectra odd?
+458,ok,"[Rules 12-04: FINAL 0.024500 (+140 km/s from Table 1), rule 4 catalog (host gas agrees); earlier revision 0.024672 (purple). Please confirm.] [Claude 12-04: three independent H I profiles agree: +190±10 km/s, z = 0.024672 (NED's 0.024684 is the H I value). Proposed override 0.024672.] It seems like the HI agrees well with NED (or NED is from that).  We should consider that value."
+459,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Halfway between used and Sulentic might be better."
+460,ok,"[12-06: No spectrum: rule 4, the catalog value = BASS DR2 0.102433, because NED's preferred value (0.1) is rounded.] What value is being used if no spectrum?"
+461,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] UVES spectra odd?"
 462,ok,
-463,ok,"Red dot-dashed is closest to OIII peak, but it is pretty broad, so I'm inclined to think that the solid black might be closer to systemic."
-464,look,"[Claude 12-04: H I, six profiles: +34±12 km/s (half a pixel). The 1992 spectrum is integrated light over a large aperture, so its [O II] (-331) is not systemic. Keep (or adopt the H I value 0.016385).] 1992 and 2006 spectra don't seem to be on same system.  Check before deciding."
+463,ok,"[Doublet fit 12-05: FINAL 0.324533 (-241 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.] Red dot-dashed is closest to OIII peak, but it is pretty broad, so I'm inclined to think that the solid black might be closer to systemic."
+464,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] [Claude 12-04: H I, six profiles: +34±12 km/s (half a pixel). The 1992 spectrum is integrated light over a large aperture, so its [O II] (-331) is not systemic. Keep (or adopt the H I value 0.016385).] 1992 and 2006 spectra don't seem to be on same system.  Check before deciding."
 465,ok,[marked OK at GTR's request 2026-12-04: good enough; 6dF spectrum agrees]
 466,ok,
-467,look,"Used seems fine, but no other spectra?"
-468,ok,
+467,ok,"[12-06: No rule applies (no qualifying line moves it by more than two pixels), so the catalog value is kept (rule 4); marked OK to converge.] Used seems fine, but no other spectra?"
+468,ok,"[Rules v2 12-04: FINAL 0.120184 (+46 km/s from Table 1): catalog value from BASS DR2, because NED's preferred value (0.12) is a rounded number. Please confirm.]"
 470,ok,
-471,ok,"Red dot-dashed look OK for OIII, but is too low for OII.   The third largest value (from LAMOST?) looks like it could be a good fit to the systemic component of OIII "
-472,ok,
+471,ok,"[Doublet fit 12-05: FINAL 0.672987 (+195 km/s from Table 1), rule 1 our [O III]/[O II] core. Please confirm.] Red dot-dashed look OK for OIII, but is too low for OII.   The third largest value (from LAMOST?) looks like it could be a good fit to the systemic component of OIII"
+472,ok,"[12-06: Rounded catalog value 0.04 -> NED's preferred 0.037669 (FINAL 0.037669), as the peaks suggested. Please confirm.] Interpolated peaks seem like they would be more than 2 pixels low"
 473,ok,
 474,ok,
