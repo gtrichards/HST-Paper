@@ -6,7 +6,7 @@ Precedence:
      fine-structure lines (NGC 3227, NGC 4593).
      Adopted if more than 138 km/s (two pixels) from the catalog; otherwise the
      catalog stands -- host gas outranks the narrow lines either way.
-  1  narrow lines -- highest-S/N [O III] 5007 core fit (else [O II] 3727):
+  1  narrow lines -- highest-S/N [O III] 5007 core fit ([O II] is not used: a blended doublet):
      S/N >= 10, 50 < sigma_core < 400 km/s, error < 80 km/s, searched within
      +/-2000 km/s of the catalog z; Torrealba et al. (2012) spectra excluded
      (uncertain zero point).  Adopted if > 138 km/s from the catalog.
@@ -42,14 +42,20 @@ def catz(x):
     # The catalog's redshift sources (Section 2.1): SDSS DR16Q (Wu & Shen), Sulentic+07, the RM compilations,
     # Kaspi+00, NED.  Values the legacy compilation copied from Zheng et al. (2019) are not primary
     # measurements, so for those objects the catalog takes NED's preferred redshift (GTR 2026-12-04).
-    if x['name'] in ZHENG and x.get('ned') and x['ned'].get('z'):
-        zn = float(x['ned']['z'])
-        # NED's preferred value given to <= 3 decimals is a rounded number: use BASS DR2 (Koss et al. 2022)
-        # where the object is in it (GTR 2026-12-04)
-        if len(("%.6f" % zn).rstrip("0").split(".")[1]) <= 3:
-            zb = bass_z(x)
-            if zb is not None: return zb
-        return zn
+    z0 = catz_raw(x); ned = (x.get('ned') or {}).get('z')
+    # Rounded values (GTR 2026-12-04/06): a catalog value given to <= 2 decimals is replaced by NED's
+    # preferred value; where the value then comes from NED and is itself given to <= 3 decimals,
+    # BASS DR2 (Koss et al. 2022) is used if the object is in it.
+    from_ned = x['name'] in ZHENG
+    if ndec(z0) <= 2 and ned is not None and ndec(float(ned)) > ndec(z0): z0, from_ned = float(ned), True
+    elif ndec(z0) <= 2 and ned is not None: from_ned = True
+    if from_ned and ndec(z0) <= 3:
+        zb = bass_z(x)
+        if zb is not None: return zb
+    return z0
+def ndec(z): s_ = ("%.6f" % z).rstrip("0"); return len(s_.split(".")[1]) if "." in s_ else 0
+def catz_raw(x):
+    if x['name'] in ZHENG and x.get('ned') and x['ned'].get('z'): return float(x['ned']['z'])
     if x['name'] in set(mm.common_name): return float(mm.set_index('common_name').loc[x['name'],'best_z'])
     s=x['des'][1:]; i=max(s.find("+"),s.find("-")); ra,dec=s[:i],s[i:]
     c=SkyCoord("%s:%s:%s %s:%s:%s"%(ra[0:2],ra[2:4],ra[4:],dec[0:3],dec[3:5],dec[5:]),unit=(u.hourangle,u.deg))
@@ -133,7 +139,8 @@ for r,x in sorted(d.items()):
     if host is None and n in FIR: host=(FIR[n],"far-IR lines (Herschel)")
     best=None
     for p in sp[str(r)]['panels']:
-        if p['line'] not in ('[O III] 5007','[O II] 3727') or not ('lam' in p or p['src']=='SDSS') or 'Torrealba' in p['src']: continue
+        # rule 1 uses [O III] 5007 only: [O II] 3727 is a blended doublet, never narrow (GTR 2026-12-06)
+        if p['line'] != '[O III] 5007' or not ('lam' in p or p['src']=='SDSS') or 'Torrealba' in p['src']: continue
         q=fit(p,zc)
         if q and q['snr']>=10 and 50<q['sig']<400 and q['err']<80:
             key=(p['line']=='[O III] 5007',q['snr'])
