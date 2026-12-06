@@ -107,3 +107,11 @@ Rebuild, from the work directory WD:
   run_page_test.py WD/zcheck <rows> (builds redshift_check.html and tests it)
 Lines on the page: black = Table 1; amber = final (rules); purple dotted = earlier
 revision; red dashed = rejected rule-1 candidate; magenta = our fits.
+
+## NED preferred redshift (GTR 2026-12-06)
+Where the catalog falls back on NED, it uses the redshift NED lists as
+"Preferred" for the object (the basic-data redshift; astroquery
+Ned.query_object 'Redshift'), queried 2026 November 19-21.  NED chooses it from
+the published values and may change it, so the values used are recorded in
+catalog_from_NED_preferred.csv and in rules_final.json (z_cat, catsrc = 'N').
+Paper wording: "the redshift NED lists as preferred (queried November 2026)".
