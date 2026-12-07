@@ -167,6 +167,13 @@ def build(index, keep_work=False, quiet=False):
         if not quiet:
             print("   redshift from work_queue.csv (index %d is not in "
                   "pass_decisions.csv): z = %.6f" % (index, z))
+    # GTR's confirmed list is the single source of every redshift (final_redshift.py, 2026-12-06)
+    from final_redshift import z_final
+    _row = queue[index].get("row_num", "")
+    _z0 = z
+    z, _how = z_final(int(float(_row)) if str(_row).strip() not in ("", "nan") else None, _z0)
+    if not quiet:
+        print("   redshift %.6f [%s]%s" % (z, _how, "" if abs(z - _z0) < 1e-7 else "  (was %.6f)" % _z0))
 
     host_inst = ov.get("inst") or ""
     host_path = None

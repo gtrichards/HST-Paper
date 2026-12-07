@@ -16,6 +16,9 @@
      (pipeline_output/final/final_diff.csv): c = 299792.458 km/s in blueshift()
      (e3c6791) and the 27 products re-staged under the current exposure rule
      (pipeline_output/final/restage_27.txt);
+  4d. whatever the confirmed redshifts moved relative to the final replay
+     (pipeline_output/final/zfix_diff.csv): every product rebuilt and every fit
+     replayed at z_final from redshift_check/rules_final.json (final_redshift.py);
   5. the objects whose redshift override came from a C III]/Mg II anchor measured
      on a co-add that carried the placement shift (--flag-z), to be re-derived.
 
@@ -62,6 +65,8 @@ def main():
                     help="ledger of the fitter changes (chi^2, component-grid interpolation, power-law continuum, interpolated lambda_half)")
     ap.add_argument("--final", default=os.path.join(FINAL, "final_diff.csv"),
                     help="ledger of the final pass (c fix e3c6791 + the 27 re-staged products)")
+    ap.add_argument("--zfix", default=os.path.join(FINAL, "zfix_diff.csv"),
+                    help="ledger of the rebuild + replay at GTR's confirmed redshifts (rules_final.json, 2026-12-06)")
     # the 7 redshift overrides derived from C III]/Mg II anchors on co-adds that carried the placement
     # shift (hstica-d8, 2026-11-17): UGC 12163, Z 291-51, ESO 113-45 (Fairall 9), Mrk 1502, LEDA 88835,
     # LEDA 52314, QSO B1626+5529.  The 13 from SDSS [O III] or published values are unaffected.
@@ -72,6 +77,9 @@ def main():
                     help="review everything: list every adopted object, not only those a rule put on the queue (GTR, 2026-11-19)")
     ap.add_argument("--restaged", default=os.path.join(FINAL, "restage_27.txt"),
                     help="indices re-staged under the current exposure rule; flagged, and ranked directly after --first")
+    ap.add_argument("--drop", default="135",
+                    help="indices to be removed from the sample, flagged so they are not adopted "
+                         "(135 = 1628.5+3808, catalogue row 421: z = 1.4725, its FOS spectrum does not cover C IV)")
     ap.add_argument("--out", default=os.path.join(FINAL, "review_queue.csv"))
     ap.add_argument("--first", default="70", help="comma-separated indices to pin to the top of the queue (default: 70, the archetype)")
     a = ap.parse_args()
@@ -81,7 +89,7 @@ def main():
     if a.all:
         # objects adopted after the sqrt(N) ledger was graded are in the later ledgers only: take their adopted
         # (BEST_) numbers from the first ledger that has them; they have no sqrt(N) stage of their own
-        for path in (a.hb, a.place, a.ica, a.final):
+        for path in (a.hb, a.place, a.ica, a.final, a.zfix):
             if not os.path.exists(path): continue
             h0 = pd.read_csv(path).drop_duplicates("spectrum").set_index("order")
             for i in h0.index.difference(s.index):
@@ -118,7 +126,7 @@ def main():
 
     # 3./4. successive rebuilds: each ledger's 'after' compared with the previous stage's 'after'
     stages = [("sqrtN", s)]
-    for tag, path in (("Handbook/guard", a.hb), ("placement", a.place), ("fitter", a.ica), ("final", a.final)):
+    for tag, path in (("Handbook/guard", a.hb), ("placement", a.place), ("fitter", a.ica), ("final", a.final), ("redshift", a.zfix)):
         if not os.path.exists(path): continue
         h = pd.read_csv(path).drop_duplicates("spectrum").set_index("order")
         prev = stages[-1][1]
@@ -143,6 +151,9 @@ def main():
     for i in restaged:
         if i in s.index:
             row(i)["reasons"].add("re-staged: refit by hand")
+    for i in [int(x) for x in a.drop.split(",") if x.strip()]:
+        if i in s.index:
+            row(i)["reasons"].add("DROP FROM SAMPLE: do not adopt")
     if a.all:
         for i in s.index:
             row(i)
@@ -169,8 +180,8 @@ def main():
     d.to_csv(a.out, index=False)
 
     cnt = lambda key: sum(key in r for r in d.reasons)
-    print("REVIEW QUEUE: %d objects (sqrtN rule %d, stale FOS %d, Handbook/guard %d, placement %d, fitter %d, final %d, re-staged %d, z-override %d; %d adopted objects auto-keep; latest replay = %s)"
-          % (len(d), cnt("sqrtN"), cnt("stale"), cnt("Handbook"), cnt("placement"), cnt("fitter"), cnt("final:"), cnt("re-staged"), cnt("z override"), len(s) - len(d), latest_tag))
+    print("REVIEW QUEUE: %d objects (sqrtN rule %d, stale FOS %d, Handbook/guard %d, placement %d, fitter %d, final %d, redshift %d, re-staged %d, z-override %d; %d adopted objects auto-keep; latest replay = %s)"
+          % (len(d), cnt("sqrtN"), cnt("stale"), cnt("Handbook"), cnt("placement"), cnt("fitter"), cnt("final:"), cnt("redshift:"), cnt("re-staged"), cnt("z override"), len(s) - len(d), latest_tag))
     print("  rank idx  v22  %-24s mm  blue_adopted -> latest   EW_adopted -> latest   D_adopted -> latest   dD     reasons" % "name_pub")
     for _, r in d.iterrows():
         print("  %4d %3d %4d  %-24s %2d  %+8.1f -> %+8.1f   %6.1f -> %6.1f   %6.3f -> %6.3f  %+.3f  %s"

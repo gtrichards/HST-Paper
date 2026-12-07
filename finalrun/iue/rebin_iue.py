@@ -39,6 +39,8 @@ from astropy.io import fits
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, "/Users/gtr/Work/git/HST-Paper")
 from rebinning import coadd as CO
+sys.path.insert(0, os.path.dirname(HERE))
+from final_redshift import z_final
 
 TABLE = "/Users/gtr/Work/git/HST-Paper/Data/CIV_measurements_v23.csv"
 SPECTRA = os.path.join(HERE, "spectra")
@@ -71,6 +73,10 @@ def main():
     rows = []
     for _, r in m1.iterrows():
         name = str(r["common_name"]); z = float(r["z"])
+        # GTR's confirmed list is the single source of every redshift (final_redshift.py, 2026-12-06)
+        _z0 = z; z, _how = z_final(r["row_num"], _z0)
+        if abs(z - _z0) > 1e-7 or _how.startswith("UNREVIEWED"):
+            print("  %s: redshift %.6f [%s] (table %.6f)" % (name, z, _how, _z0))
         if only and name not in only:
             continue
         # Only the CHOSEN RUN's exposures, staged into a scratch directory --

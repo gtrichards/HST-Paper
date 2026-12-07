@@ -4,8 +4,9 @@ For a pure code change in the co-adder -- here the inverse-variance error adopte
 on 2026-11-17 -- the right rebuild is one where the SET OF EXPOSURES cannot
 change.  fit_chosen_visit.py re-selects the visit from MAST each time, so it is
 not that: it would fold any drift in the selection into the comparison.  This
-reads each existing product, takes its name, instrument and redshift FROM THE
-PRODUCT, and re-runs rebinning.coadd.rebin on the stage directory that built it,
+reads each existing product, takes its name and instrument FROM THE PRODUCT and
+its redshift from GTR's confirmed list by catalogue row (final_redshift.py; until
+2026-12-06 the product's own Redshift column was re-used), and re-runs rebinning.coadd.rebin on the stage directory that built it,
 with the same arguments production used (no SDSS splice: SPLICE_SDSS is False).
 
 Products with no stage directory (the LEDA 50824 splice, index 90) are listed
@@ -26,6 +27,8 @@ from astropy.table import Table
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, "/Users/gtr/Work/git/HST-Paper")
 from rebinning import coadd as CO
+sys.path.insert(0, HERE)
+from final_redshift import z_final
 
 REBIN = os.path.join(HERE, "pipeline_output", "chosen_visit", "rebin")
 STAGE = os.path.join(HERE, "pipeline_output", "chosen_visit", "stage")
@@ -41,9 +44,17 @@ def index_for(stem):
     return None
 
 
+def row_for(index):
+    """catalogue row (row_num) of a work_queue order, or None."""
+    q = pd.read_csv(QUEUE)
+    r = q.loc[q["order"] == index, "row_num"]
+    return int(r.iloc[0]) if len(r) and pd.notna(r.iloc[0]) else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default=None, help="one product stem, e.g. 'Mrk 1502_FOS'")
+    ap.add_argument("--dry-run", action="store_true", help="print each product's redshift (old -> final) and rebuild nothing")
     a = ap.parse_args()
     prods = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(REBIN, "*.fits")))
     if a.name:
@@ -58,8 +69,13 @@ def main():
             print("SKIP   %-44s %s" % (stem, skipped[-1][2]), flush=True)
             continue
         t = Table.read(os.path.join(REBIN, stem + ".fits"))
-        z = float(np.nanmedian(np.asarray(t["Redshift"], float)))
-        print("REBIN  %-44s index %3d  z=%.6f  %s" % (stem, i, z, os.path.basename(d)), flush=True)
+        z_old = float(np.nanmedian(np.asarray(t["Redshift"], float)))
+        z, how = z_final(row_for(i), z_old)          # GTR's confirmed list, by catalogue row; see final_redshift.py
+        dv = 299792.458 * (z - z_old) / (1.0 + z_old)
+        print("REBIN  %-44s index %3d  z=%.6f  %s%s  [%s]" % (stem, i, z, os.path.basename(d),
+              "  (was %.6f, %+.0f km/s)" % (z_old, dv) if abs(dv) > 0.5 else "", how), flush=True)
+        if a.dry_run:
+            done.append(stem); continue
         try:
             CO.rebin(base, z, inst, None, data_path=d, output_dir=REBIN, flat=True)
             done.append(stem)
