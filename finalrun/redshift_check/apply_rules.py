@@ -56,7 +56,13 @@ def catz(x):
 def ndec(z): s_ = ("%.6f" % z).rstrip("0"); return len(s_.split(".")[1]) if "." in s_ else 0
 def catz_raw(x):
     if x['name'] in ZHENG and x.get('ned') and x['ned'].get('z'): return float(x['ned']['z'])
-    if x['name'] in set(mm.common_name): return float(mm.set_index('common_name').loc[x['name'],'best_z'])
+    if x['name'] in set(mm.common_name):
+        row_ = mm.set_index('common_name').loc[x['name']]
+        # source order: Wu & Shen first.  best_z follows it everywhere except
+        # 1628.5+3808, where the legacy entry for 1628.6+3806 (z 0.3945; its
+        # coordinates sit 0.7" from 1628.5+3808) was matched to the wrong quasar
+        if pd.notna(row_['z_wushen']): return float(row_['z_wushen'])
+        return float(row_['best_z'])
     s=x['des'][1:]; i=max(s.find("+"),s.find("-")); ra,dec=s[:i],s[i:]
     c=SkyCoord("%s:%s:%s %s:%s:%s"%(ra[0:2],ra[2:4],ra[4:],dec[0:3],dec[3:5],dec[5:]),unit=(u.hourangle,u.deg))
     j,sep,_=c.match_to_catalog_sky(mc); return float(mm.best_z.iloc[int(j)])

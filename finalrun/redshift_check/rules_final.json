@@ -991,7 +991,7 @@
 "name": "IRAS04416+1215",
 "z_cat": 0.0892256129861164,
 "z_table1": 0.0892256129861164,
-"z_prev": null,
+"z_prev": 0.090306,
 "z_final": 0.090306,
 "rule": "1c Balmer peak within the red half of [O III]: Balmer +297 km/s; [O III] peak -8, red half-maximum +406 (peaks {'[O III] 5007': -8, 'H\u03b2': 274, 'H\u03b1': 320})",
 "note": "",
@@ -4907,14 +4907,14 @@
 {
 "row": 421,
 "name": "1628.5+3808",
-"z_cat": 0.3945,
+"z_cat": 1.4725443536296874,
 "z_table1": 0.3945,
 "z_prev": null,
-"z_final": 0.3945,
+"z_final": 1.472544,
 "rule": "4 catalog",
 "note": "",
 "fit": null,
-"catsrc": "S"
+"catsrc": "W"
 },
 {
 "row": 422,
