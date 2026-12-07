@@ -21,6 +21,18 @@ for o in R:
     else: src="catalog"; note=RT["4"]+"catalog value %.6f (the pipeline queue held a different, superseded value)."%o['z_cat']
     note+=" Applied under GTR's rules (2026-12-04; finalrun/redshift_check/apply_rules.py)."
     new.append([key,"%.6f"%o['z_final'],src[:80],note,"2026-12-04T00:00:00Z"])
+# Rule-4 objects whose co-added product carries an older redshift (a withdrawn
+# override baked in; reported by the fitting session 2026-12-06): the pipeline
+# would use the product's value, so the catalog value is written explicitly.
+PRODUCT_Z = {"ESO 113-45": 0.045859, "LEDA 52314": 0.129, "PG1322+659": 0.168, "QSO B1626+5529": 0.1322,
+             "Z 291-51": 0.028107, "Mrk 1392": 0.0359, "Mrk 290": 0.0302}
+have = {r_[0] for r_ in new}
+for o in R:
+    key = str(q.loc[o['row'], 'name_mast_key'])
+    if key in PRODUCT_Z and key not in have and abs(C*(o['z_final']-PRODUCT_Z[key])/(1+PRODUCT_Z[key])) > 1:
+        new.append([key, "%.6f" % o['z_final'], "catalog (rule 4)",
+                    "Rule 4 (catalog): catalog value %.6f; the co-added product carries an older value %.6f (a withdrawn override), so it is written here explicitly." % (o['z_final'], PRODUCT_Z[key]),
+                    "2026-12-06T00:00:00Z"])
 new.append(oldrows["LEDA 82580"])
 with open(P,"w",newline="") as fh: w=csv.writer(fh); w.writerow(hdr); w.writerows(new)
 print("overrides:",len(new))

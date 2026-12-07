@@ -570,7 +570,7 @@
 "name": "PHL1093",
 "z_cat": 0.26168,
 "z_table1": 0.26,
-"z_prev": 0.263299,
+"z_prev": 0.263297,
 "z_final": 0.263297,
 "rule": "1 narrow lines: [O III] 5007 core (DESI DR1 bright (z_DESI 0.26379))",
 "note": "",
@@ -987,6 +987,18 @@
 "catsrc": "S"
 },
 {
+"row": 71,
+"name": "IRAS04416+1215",
+"z_cat": 0.0892256129861164,
+"z_table1": 0.0892256129861164,
+"z_prev": null,
+"z_final": 0.090306,
+"rule": "1c Balmer peak within the red half of [O III]: Balmer +297 km/s; [O III] peak -8, red half-maximum +406 (peaks {'[O III] 5007': -8, 'H\u03b2': 274, 'H\u03b1': 320})",
+"note": "",
+"fit": null,
+"catsrc": "W"
+},
+{
 "row": 72,
 "name": "IR0450-2958",
 "z_cat": 0.2855,
@@ -1235,7 +1247,7 @@
 "name": "PG 0804+761",
 "z_cat": 0.09879216,
 "z_table1": 0.1,
-"z_prev": null,
+"z_prev": 0.100309,
 "z_final": 0.100309,
 "rule": "1 narrow lines: [O III] 5007 core (DESI DR1 backup (z_DESI 0.10109))",
 "note": "",
@@ -1742,11 +1754,28 @@
 "catsrc": "W"
 },
 {
+"row": 148,
+"name": "Ton 469",
+"z_cat": 0.5300183756985366,
+"z_table1": 0.5300183756985366,
+"z_prev": null,
+"z_final": 0.530018,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 122,
+"snr": 34,
+"src": "SDSS",
+"line": "[O III] 5007"
+},
+"catsrc": "W"
+},
+{
 "row": 149,
 "name": "4C 00.34",
 "z_cat": 0.905131257489342,
 "z_table1": 0.905131257489342,
-"z_prev": 0.903944,
+"z_prev": null,
 "z_final": 0.905131,
 "rule": "4 catalog",
 "note": "",
@@ -3264,6 +3293,23 @@
 "catsrc": "S"
 },
 {
+"row": 284,
+"name": "2MASX J13053451+1819328",
+"z_cat": 0.1178946587914367,
+"z_table1": 0.1178946587914367,
+"z_prev": null,
+"z_final": 0.117895,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": -54,
+"snr": 79,
+"src": "SDSS",
+"line": "[O III] 5007"
+},
+"catsrc": "W"
+},
+{
 "row": 285,
 "name": "3C281",
 "z_cat": 0.6017533501626714,
@@ -3839,6 +3885,23 @@
 "rule": "4 catalog",
 "note": "",
 "fit": null,
+"catsrc": "W"
+},
+{
+"row": 334,
+"name": "OQ208",
+"z_cat": 0.0764120605669926,
+"z_table1": 0.0764120605669926,
+"z_prev": null,
+"z_final": 0.076412,
+"rule": "4 catalog",
+"note": "",
+"fit": {
+"dv": 92,
+"snr": 22,
+"src": "SDSS",
+"line": "[O III] 5007"
+},
 "catsrc": "W"
 },
 {
@@ -4842,6 +4905,18 @@
 "catsrc": "S"
 },
 {
+"row": 421,
+"name": "1628.5+3808",
+"z_cat": 0.3945,
+"z_table1": 0.3945,
+"z_prev": null,
+"z_final": 0.3945,
+"rule": "4 catalog",
+"note": "",
+"fit": null,
+"catsrc": "S"
+},
+{
 "row": 422,
 "name": "1628.6+3806",
 "z_cat": 0.3943505986216355,
@@ -4909,7 +4984,7 @@
 "name": "PG1700+518",
 "z_cat": 0.292,
 "z_table1": 0.292,
-"z_prev": 0.290046,
+"z_prev": null,
 "z_final": 0.292,
 "rule": "4 catalog",
 "note": "",
@@ -5158,7 +5233,7 @@
 "name": "QSO B2128-123",
 "z_cat": 0.4996,
 "z_table1": 0.4996,
-"z_prev": 0.500895,
+"z_prev": null,
 "z_final": 0.4996,
 "rule": "4 catalog",
 "note": "",
@@ -5470,7 +5545,7 @@
 "name": "LEDA 1771917",
 "z_cat": 0.037669,
 "z_table1": 0.037669,
-"z_prev": 0.04,
+"z_prev": null,
 "z_final": 0.037669,
 "rule": "4 catalog",
 "note": "",
