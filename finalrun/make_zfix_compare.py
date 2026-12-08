@@ -99,15 +99,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="zfix")
     ap.add_argument("--only-moved", action="store_true")
+    ap.add_argument("--queue", default=QUEUE,
+                    help="the list to follow: review_queue.csv (build_review_queue.py) or "
+                         "review_list_<label>.csv (build_review_list.py)")
     a = ap.parse_args()
     out = "pipeline_output/final/%s_compare" % a.label
     os.makedirs(out, exist_ok=True)
-    q = pd.read_csv(QUEUE)
+    q = pd.read_csv(a.queue)
     rows, skipped = [], []
     names = name_overrides()
     for _, r in q.sort_values("rank").iterrows():
         why = "" if pd.isna(r.reasons) else str(r.reasons)
-        moved = int(r["index"]) == 70 or "redshift:" in why or "re-staged" in why
+        # a review list carries its own grouping; the November queue is grouped by its reasons
+        moved = (int(r["group"]) < 3) if "group" in q.columns else \
+            (int(r["index"]) == 70 or "redshift:" in why or "re-staged" in why)
         if a.only_moved and not moved:
             continue
         old_png, old = record(r.folder, ("BEST_*", "REJECT_ALL_*"))
