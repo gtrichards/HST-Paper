@@ -50,9 +50,35 @@ _COS_EXPOSURE_CAP = {"Mrk 817": 100, "NGC 5548": 100}
 #: columns.  Purely additive: nothing here changes what the readers return.
 PROVENANCE = []
 
+#: Start time (MJD, header EXPSTART) of the exposure behind each row the most
+#: recent flat read returned, in row order.  coadd.rebin uses it to tell which
+#: rows belong to the same visit (see coadd.VISIT_GAP_DAYS).  Purely additive,
+#: like PROVENANCE: nothing here changes what the readers return.
+ROW_MJD = []
+
 
 def _prov_reset():
     del PROVENANCE[:]
+    del ROW_MJD[:]
+
+
+def _expstart(fn=None, hdr=None):
+    """EXPSTART of a file (extension 1, then primary) or of a header; NaN if absent."""
+    hdrs = [hdr] if hdr is not None else []
+    if fn is not None:
+        for ext in (1, 0):
+            try:
+                hdrs.append(fits.getheader(fn, ext))
+            except Exception:
+                pass
+    for h in hdrs:
+        try:
+            v = h.get('EXPSTART')
+            if v is not None:
+                return float(v)
+        except Exception:
+            pass
+    return float('nan')
 
 
 def _prov(fn, kept, reason=""):
@@ -853,6 +879,7 @@ def read_cos_flat(name, path, z):
         rows = _rows_of(data)
         for t, (wavelength, flux, fluxerr, DQ) in enumerate(rows):
             i += 1
+            ROW_MJD.append(_expstart(fn))
             spec_id = base if len(rows) == 1 else '%s.%d' % (base, t)
             flux_wmask = flux.copy()
             err_wmask  = fluxerr.copy()
@@ -972,6 +999,7 @@ def read_stis_flat(name, path, z):
         rows = _rows_of(data, stitch=stitch_of[fn])
         for t, (wavelength, flux, fluxerr, DQ) in enumerate(rows):
             i += 1
+            ROW_MJD.append(_expstart(fn))
             spec_id = base if len(rows) == 1 else '%s.%d' % (base, t)
             flux_wmask = flux.copy()
             err_wmask  = fluxerr.copy()
@@ -1104,6 +1132,7 @@ def read_fos_flat(name, path, z):
 
     for i, (sn, wave, obs_flux, obs_fluxerr, obs_DQ, _hdr) in enumerate(entries):
         ind = -1
+        ROW_MJD.append(_expstart(hdr=_hdr))
 
         if len(wave.shape) > 1:
             nzero = (wave[ind] > 0.)

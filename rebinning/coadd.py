@@ -122,6 +122,85 @@ def _descale(cont, *factors):
     return out
 
 
+#: THE SHARED-CONTINUUM RULE (2026-12-07).
+#:
+#: Every exposure row is divided by its own continuum before the rows are
+#: combined.  That continuum is a running median over the row's pixels OUTSIDE
+#: the emission-line windows (spec_morph.cont_filtered), taken in a window of
+#: half-width `_hw` (100 A observed for HST).  A row with less line-free
+#: coverage than that half-width cannot constrain its own continuum: the
+#: "continuum" degenerates to one number set by a handful of pixels at the edge
+#: of the row.
+#:
+#: Found on index 062 (Mrk 1253, z = 0.0489).  Its four COS G160M segment-A rows
+#: cover 1520-1726 A rest, almost wholly inside the C IV window (1460-1685 A),
+#: and have 19, 47, 76 and 105 line-free pixels, of which 1, 20, 35 and 64 are
+#: unflagged.  The four rows have the same flux (4.2-5.1e-15) and were divided
+#: by 1.02e-14, 5.5e-15, 3.6e-15 and 3.4e-15.  In the product everything from
+#: C IV redward stood at 0.4 of its true level relative to the blue continuum.
+#: finalrun/audit_product_vs_raw.py is the check that found it.
+#:
+#: The rule: a row with less than `_hw` Angstrom of line-free coverage is
+#: divided instead by the continuum of its VISIT -- the rows observed within
+#: VISIT_GAP_DAYS of one another, which HST calibrates on one flux scale.  The
+#: visit's rows are combined in calibrated flux units with the same weighted
+#: median the co-add uses, and cont_filtered is applied to that combination.
+#: Rows of other visits are not used, so a change in the source between visits
+#: (I Zw 1: 35 per cent between February and September 1994) is still removed
+#: by each visit's own continuum, as before.  Every other row is untouched.
+#:
+#: HST only.  IUE keeps the previous behaviour.
+VISIT_GAP_DAYS = 1.0
+SHARED_CONTINUUM = os.environ.get("HSTICA_SHARED_CONTINUUM", "1") != "0"   # "0" reproduces the previous products
+
+
+def _visit_ids(mjd, n):
+    """Visit number of each of n rows: a new visit starts wherever consecutive
+    start times, in time order, are more than VISIT_GAP_DAYS apart.  If the
+    times are missing or do not match the rows, every row is its own visit, so
+    no row borrows a continuum (the previous behaviour)."""
+    mjd = np.asarray(mjd, float)
+    if len(mjd) != n or not np.isfinite(mjd).all():
+        return np.arange(n)
+    order = np.argsort(mjd, kind="stable")
+    out = np.zeros(n, dtype=int)
+    v = 0
+    for a, b in zip(order[:-1], order[1:]):
+        if mjd[b] - mjd[a] > VISIT_GAP_DAYS:
+            v += 1
+        out[b] = v
+    return out
+
+
+def _visit_continuum(rows, lattice, loglam0, c1, z, Identifier, halfwidth):
+    """Continuum of one visit on the co-add lattice.
+
+    `rows` are the visit's rebinned (wave, flux, err, mask) rows in calibrated
+    flux units.  They are placed on the lattice and combined pixel by pixel with
+    the co-add's own inverse-variance weighted median (masked line-free pixels
+    get no weight, as in the co-add); cont_filtered is then applied to the
+    combination.
+    """
+    n = len(lattice)
+    F = np.full((len(rows), n), np.nan)
+    E = np.zeros((len(rows), n))
+    M = np.ones((len(rows), n))
+    for j, (w, f, e, m) in enumerate(rows):
+        a0 = int(round((np.log10(w[0]) - loglam0) / c1))
+        k = min(len(w), n - a0)
+        F[j, a0:a0 + k], E[j, a0:a0 + k], M[j, a0:a0 + k] = f[:k], e[:k], m[:k]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        W = 1.0 / E ** 2
+    W[~np.isfinite(W)] = 0.0
+    em = np.asarray(spec_morph.emission_lines2(lattice / (1 + z)), bool)
+    W[(M > 0) & (~em)[None, :]] = 0.0
+    comb = np.full(n, np.nan)
+    for i in range(n):
+        if (W[:, i] > 0).any():
+            comb[i], _ = _weighted_median_pair(F[:, i], E[:, i], W[:, i])
+    return spec_morph.cont_filtered(lattice, comb, z, Identifier, halfwidth=halfwidth)
+
+
 def _weighted_median_pair(fluxes, errs, weights):
     """Weighted median of the contributing exposures at one pixel.
 
@@ -371,18 +450,44 @@ def rebin(Identifier, z, data_origin, fn_sdss, data_path=None,
     f1450_list = np.array([])
     f1450_wts  = np.array([])
     f1450_s2n  = np.array([])
+    # IUE coverage sits inside the UV line forest, so the default 100 A
+    # median window often contains no line-free pixel.  See the note in
+    # spec_morph.cont_filtered.  Override per run with HSTICA_CONT_HALFWIDTH.
+    _hw = float(os.environ.get("HSTICA_CONT_HALFWIDTH",
+                               250.0 if data_origin == "IUE" else 100.0))
+    # Rebin every row first, so the shared-continuum rule (see VISIT_GAP_DAYS
+    # above) can look at all of a visit's rows before any is normalised.
+    _rebinned = [LowerResHSTRebin_TVM.HSTLowResRebin(waves[i,:],fluxes[i,:],flux_errs[i,:],masks[i,:],Identifier,z)
+                 for i in range(waves.shape[0])]
+    _short = np.zeros(waves.shape[0], dtype=bool)
+    _visit_cont = {}
+    if SHARED_CONTINUUM and flat and data_origin in ("FOS", "STIS", "COS"):
+        for i, (_w, _f, _e, _m) in enumerate(_rebinned):
+            _free_px = ~np.asarray(spec_morph.emission_lines2(_w/(1+z)), bool) & np.isfinite(_f)
+            _free_A = float(_free_px.sum() * np.median(np.diff(_w))) if len(_w) > 1 else 0.0
+            _short[i] = _free_A < _hw
+        _visit = _visit_ids(read_spec_data.ROW_MJD, waves.shape[0])
+        for _v in sorted(set(_visit[_short])):
+            _members = [j for j in range(waves.shape[0]) if _visit[j] == _v]
+            if len(_members) > 1:
+                _visit_cont[_v] = _visit_continuum([_rebinned[j] for j in _members], hst_wave_new,
+                                                   loglam_minHST_rebin, sdss_c1, z, Identifier, _hw)
+            else:
+                _short[_members[0]] = False       # alone in its visit: nothing to borrow from
+        if _short.any():
+            print("   %s: %d of %d rows have < %.0f A of line-free coverage; "
+                  "their continuum is taken from their visit (%d visit(s))"
+                  % (Identifier, int(_short.sum()), len(_short), _hw, len(_visit_cont)), flush=True)
     for i in range(waves.shape[0]):
         #get re-binned arrays for individual exposure
-        new_binned_waves, new_binned_fluxes, new_binned_errs, new_binned_masks = \
-        LowerResHSTRebin_TVM.HSTLowResRebin(waves[i,:],fluxes[i,:],flux_errs[i,:],masks[i,:],Identifier,z)
+        new_binned_waves, new_binned_fluxes, new_binned_errs, new_binned_masks = _rebinned[i]
         #and morph each individual exposure
-        # IUE coverage sits inside the UV line forest, so the default 100 A
-        # median window often contains no line-free pixel.  See the note in
-        # spec_morph.cont_filtered.  Override per run with HSTICA_CONT_HALFWIDTH.
-        _hw = float(os.environ.get("HSTICA_CONT_HALFWIDTH",
-                                   250.0 if data_origin == "IUE" else 100.0))
-        continuum = spec_morph.cont_filtered(new_binned_waves, new_binned_fluxes, z,
-                                             Identifier, halfwidth=_hw)
+        if _short[i]:
+            continuum = np.interp(new_binned_waves, hst_wave_new, _visit_cont[_visit[i]],
+                                  left=np.nan, right=np.nan)
+        else:
+            continuum = spec_morph.cont_filtered(new_binned_waves, new_binned_fluxes, z,
+                                                 Identifier, halfwidth=_hw)
 
         #if 1450Å in this exposure, add to list
         if min(new_binned_waves)/(1+z)<1450 and max(new_binned_waves)/(1+z)>1450:

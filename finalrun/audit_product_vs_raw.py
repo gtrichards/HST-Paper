@@ -53,7 +53,15 @@ ROW SUPPORT.  For every exposure row that carries C IV (>= 20 good pixels at
 emission-line windows, and whether it has any blueward of 1500 A and any
 redward of 1600 A.  Written to product_vs_raw_rows.csv.
 
+LEVEL CHANGE.  level_change is the red-side over blue-side median ratio across
+a row boundary at 1400-1720 A rest, each median over up to --side bins; the
+largest departure from 1 is kept, with level_at its wavelength.  This is the
+number to judge by: it is the factor by which the product's level shifts
+across the boundary relative to the raw data, and a single absorption line
+cannot move it.
+
 FLAGS (thresholds are arguments):
+  LEVEL       level_change outside 1/--level .. --level
   CIV_ROWS_ONE_SIDED  every row carrying C IV has continuum pixels on one side
                       of the line only, or none: its scale is extrapolated
   SOME_ONE_SIDED      some but not all such rows are one-sided
@@ -195,6 +203,22 @@ def audit(stem, idx, a):
                      and 1350 < rm_[i] < 1750 for i in range(len(jumps))], bool)
     ej = np.where(edge, jumps, 1.0)
     je = int(np.argmax(ej)) if len(ej) else 0
+    # LEVEL CHANGE across a row boundary: the median ratio over the (up to)
+    # --side usable bins on each side of every place the set of contributing
+    # rows changes, at 1400-1720 A rest.  A median over several bins ignores a
+    # single absorption line or spike, which the adjacent-bin jump does not.
+    bn = u["bin"].values
+    lev, lev_at = 1.0, np.nan
+    for i in range(len(r) - 1):
+        if rw[i] == rw[i + 1] or not (1400 < rm_[i] < 1720):
+            continue
+        i0, i1 = max(0, i - a.side + 1), min(len(r) - 1, i + a.side)
+        L, R = r[i0:i + 1], r[i + 1:i1 + 1]
+        if len(L) < 2 or len(R) < 2 or bn[i] - bn[i0] > 2 * a.side or bn[i1] - bn[i + 1] > 2 * a.side:
+            continue
+        v = float(np.median(R) / np.median(L))
+        if abs(np.log(v)) > abs(np.log(lev)):
+            lev, lev_at = v, float(0.5 * (rm_[i] + rm_[i + 1]))
     one_sided = [x for x in sup if not (x["cont_blue"] and x["cont_red"])]
     s = dict(stem=stem, index=idx, inst=inst, z=z, n_rows=len(W), n_bins=int(use.sum()),
              civ_rows=len(sup), civ_rows_one_sided=len(one_sided),
@@ -203,6 +227,7 @@ def audit(stem, idx, a):
              civ_vs_blue=civ / blue, civ_vs_red=civ / red,
              step_max=float(jumps[j]) if len(jumps) else np.nan,
              step_at=float(0.5 * (u.rest_mid.values[j] + u.rest_mid.values[j + 1])) if len(jumps) else np.nan,
+             level_change=lev, level_at=lev_at,
              edge_step=float(ej[je]) if len(ej) else np.nan,
              edge_at=float(0.5 * (rm_[je] + rm_[je + 1])) if len(ej) and ej[je] > 1 else np.nan,
              r_lo=float(np.percentile(r, 5)), r_hi=float(np.percentile(r, 95)),
@@ -210,6 +235,8 @@ def audit(stem, idx, a):
     fl = []
     if np.isfinite(s["edge_step"]) and s["edge_step"] > a.step:
         fl.append("EDGE_STEP")
+    if not (1 / a.level < lev < a.level):
+        fl.append("LEVEL")
     if sup and len(one_sided) == len(sup):
         fl.append("CIV_ROWS_ONE_SIDED")       # every row carrying C IV has continuum on one side only, or none
     elif one_sided:
@@ -229,6 +256,8 @@ def main():
     ap.add_argument("--bin", type=float, default=3000.0, help="bin width, km/s")
     ap.add_argument("--snr", type=float, default=8.0, help="minimum S/N of the raw bin mean")
     ap.add_argument("--edgesnr", type=float, default=15.0, help="minimum raw S/N of both bins at an edge step")
+    ap.add_argument("--side", type=int, default=4, help="bins on each side for level_change")
+    ap.add_argument("--level", type=float, default=1.15, help="LEVEL tolerance (factor)")
     ap.add_argument("--step", type=float, default=1.25, help="EDGE_STEP tolerance (factor)")
     ap.add_argument("--errtol", type=float, default=3.0, help="ERR_SMALL tolerance")
     a = ap.parse_args()
@@ -262,8 +291,8 @@ def main():
         pd.DataFrame(audit.rows_support).to_csv(os.path.join(FINAL, "product_vs_raw_rows.csv"), index=False)
     print("\n%d products audited, %d skipped" % (len(d), len(skipped)))
     if len(d):
-        for f in ("EDGE_STEP", "CIV_ROWS_ONE_SIDED", "SOME_ONE_SIDED", "ERR_SMALL"):
-            print("  %-18s %d" % (f, int(d.flags.astype(str).str.contains(f).sum())))
+        for f in ("LEVEL", "EDGE_STEP", "CIV_ROWS_ONE_SIDED", "SOME_ONE_SIDED", "ERR_SMALL"):
+            print("  %-18s %d" % (f, int(d["flags"].astype(str).str.contains(f).sum())))
     for s_ in skipped:
         print("  skipped %-44s %s" % s_)
 
