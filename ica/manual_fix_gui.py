@@ -244,6 +244,19 @@ def _robust_flux_ylims(flux, wave, errs=None):
         ylow = 0.0
     if not np.isfinite(yhigh) or yhigh <= ylow:
         yhigh = ylow + 1.0
+    # DO NOT PEG THE PANEL AT ZERO.  The floor above is max(0, 1st percentile),
+    # so in a noisy spectrum every pixel that scatters below zero was drawn cut
+    # off along the bottom edge and read as "flux = 0" -- and could not be seen
+    # to be masked or not (GTR on NGC 1566, 2026-12-08: "The top panel of the
+    # interactive fitter is pegged at 0 ... If I could see the low pixels, I
+    # might be able to fit it better").  Where the spectrum does go negative,
+    # take the floor down to its 0.2th percentile -- junk pixels are already
+    # removed above -- but by no more than a quarter of the panel height, so a
+    # few wild values cannot squash the spectrum.
+    if np.any(np.isfinite(flux)):
+        deep = float(np.nanpercentile(flux, 0.2))
+        if deep < 0.0:
+            ylow = max(deep, -0.25 * (yhigh - ylow))
     return ylow, yhigh
 
 
@@ -1064,6 +1077,8 @@ class ManualFixWindow(QtWidgets.QMainWindow):
         self.proc.plot_HST(wave, flux, mask, self.ax_full)
         self.ax_full.set_xlim(max(min(wave), 1250), min(max(wave), max(wave_ica)))
         self.ax_full.set_ylim(ylow, yhigh + 5)
+        if ylow < 0:
+            self.ax_full.axhline(0.0, color="0.45", lw=0.7, ls=":", zorder=1)
         self.ax_full.set_ylabel("Flux (arb.)")
         self.ax_full.set_title("%s  —  ICA fit" % res["name"])
 
@@ -1171,8 +1186,17 @@ class ManualFixWindow(QtWidgets.QMainWindow):
             top = max(float(np.nanmax(flux[w_civ])) if np.any(w_civ) else ylow,
                       float(np.nanmax(flux_ica[i_civ])) if np.any(i_civ) else ylow)
             bot = min(float(np.nanmin(flux[w_civ])) if np.any(w_civ) else ylow, 0.0)
+            # Masked pixels are drawn too, and one lying below the unmasked
+            # range was cut off at the bottom edge and read as "flux = 0".
+            # Extend down to the lowest pixel of any kind in the window, by at
+            # most a quarter of the panel, and draw the zero level.  Same rule
+            # as finalrun/iterate_fit.py (2026-12-08).
+            _all = (wave >= 1500) & (wave <= 1600) & np.isfinite(flux)
+            if np.any(_all):
+                bot = max(min(bot, float(np.nanmin(flux[_all]))), bot - 0.25 * (top - bot))
             pad = 0.06 * max(top - bot, 1e-6)
             self.ax_civ.set_ylim(bot - pad, top + pad)
+            self.ax_civ.axhline(0.0, color="0.45", lw=0.7, ls=":", zorder=1)
         else:
             self.ax_civ.set_ylim(ylow, yhigh + 5)
         self.ax_civ.set_ylabel("Flux (arb.)")

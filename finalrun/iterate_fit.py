@@ -604,11 +604,26 @@ def main():
     if win_a.any() and win_i.any():
         top = max(np.nanmax(fa[win_a]), np.nanmax(fi[win_i]))
         bot = min(np.nanmin(fa[win_a]), np.nanmin(fi[win_i]), 0.0)
+        # SHOW THE MASKED PIXELS TOO.  The limits above come from the unmasked
+        # pixels only, so a masked pixel lying below them was drawn cut off at
+        # the bottom edge of the panel and read as "flux = 0" (GTR on NGC 1566,
+        # 2026-12-08: "If they aren't zero, then the scale should be adjusted so
+        # that it doesn't appear that way").  Extend the lower limit to the
+        # lowest pixel of any kind in the window -- but by no more than a
+        # quarter of the panel, so one wild masked value cannot flatten the
+        # line -- mark anything still off the bottom with a triangle, and draw
+        # the zero level.
+        win_all = (wa >= 1500) & (wa <= 1600) & np.isfinite(fa)
+        bot = max(min(bot, np.nanmin(fa[win_all])), bot - 0.25 * (top - bot))
         pad = 0.06 * (top - bot)
         for ax in fig.axes:
             lo, hi = ax.get_xlim()
             if abs(lo - 1500) < 1 and abs(hi - 1600) < 1 and "Flux" in (ax.get_ylabel() or ""):
                 ax.set_ylim(bot - pad, top + pad)
+                ax.axhline(0.0, color="0.45", lw=0.7, ls=":", zorder=1)
+                _off = win_all & (fa < bot - pad)
+                if _off.any():
+                    ax.plot(wa[_off], np.full(int(_off.sum()), bot - 0.6 * pad), "v", ms=4, color="0.3", zorder=6)
                 for a, b in sub["ranges"]:
                     ax.axvspan(a, b, color="red", alpha=0.25, lw=0, zorder=0)
                 if sub["n_px"]:
