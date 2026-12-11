@@ -89,7 +89,9 @@ def main():
             try:
                 x = fit(o, c)
                 cells.append("%7.1f /%7.1f" % (x["civ_blue"], x["civ_ew"]))
-                if lab == "saved" and c is None:
+                # the line check below is made on the fit as saved: its forced
+                # component set if it has one, the automatic choice otherwise
+                if lab == "saved" and c == (st.get("forced_components") or None):
                     res = x
             except Exception as ex:
                 cells.append("failed")
