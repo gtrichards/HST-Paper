@@ -10,7 +10,14 @@ One step of the review, the same every time:
   3. refit, without writing anything, under each component set (automatic,
      low, mod, high) with the saved masks, with the adopted masks and with none;
   4. compare the saved fit's reconstruction with the unmasked data in Si IV,
-     C IV, He II and the 1445-1465 A continuum window.
+     C IV, He II and the 1445-1465 A continuum window;
+  5. for the saved masks, say how well EACH component set fits the line: the
+     mean residual (data minus reconstruction, in units of its own error) in
+     the blue wing, 1500 A to line centre, and in the red wing, line centre to
+     1600 A.  A set that leaves residuals of opposite sign in the two wings has
+     put the line in the wrong place, and its blueshift is not another vote
+     (GTR on index 217, 2026-12-12: "clearly wrong, not just another vote to
+     consider").
 Nothing is adopted; use adopt_iteration.py for that.
 """
 import argparse
@@ -80,6 +87,7 @@ def main():
         with contextlib.redirect_stdout(io.StringIO()):
             return p.fit_for_gui(name, o.get("mask_ranges"), o.get("mask_pixels"), c, o.get("unmask_ranges"), o.get("unmask_pixels"))
 
+    wings = []
     print("\n  blueshift (km/s) / EW (A) under each component set:")
     print("  %-22s %-16s %-16s %-16s %-16s" % ("masks", "automatic", "low", "mod", "high"))
     res = None
@@ -89,6 +97,18 @@ def main():
             try:
                 x = fit(o, c)
                 cells.append("%7.1f /%7.1f" % (x["civ_blue"], x["civ_ew"]))
+                if lab == "saved" and c is not None:
+                    w_, f_, e_, m_ = x["wave_arb"], x["flux_arb"], x["errs_arb"], x["mask_arb"]
+                    md = np.interp(w_, x["wave_ica"], x["flux_ica"])
+                    ok = np.isfinite(f_) & (e_ > 0) & (m_ == 0)
+                    row = [c]
+                    for a0, b0 in ((1500.0, 1549.48), (1549.48, 1600.0), (1250.0, 1700.0)):
+                        k_ = ok & (w_ > a0) & (w_ < b0)
+                        if k_.sum() < 8:
+                            row += [np.nan, np.nan]; continue
+                        rr_ = f_[k_] - md[k_]; s_ = scatter(f_[k_])
+                        row += [rr_.mean() / (s_ / np.sqrt(k_.sum())), np.std(rr_) / s_]
+                    wings.append(row)
                 # the line check below is made on the fit as saved: its forced
                 # component set if it has one, the automatic choice otherwise
                 if lab == "saved" and c == (st.get("forced_components") or None):
@@ -96,6 +116,12 @@ def main():
             except Exception as ex:
                 cells.append("failed")
         print("  %-22s %-16s %-16s %-16s %-16s" % (lab, *cells))
+    if wings:
+        print("\n  how each component set fits the line, saved masks (mean residual in sigma; + = data above the reconstruction):")
+        print("  %-6s %10s %10s   %s" % ("set", "blue wing", "red wing", "residual scatter / pixel noise, 1250-1700 A"))
+        for c, b1, _, r1, _, _, a2 in wings:
+            flag = "   <- opposite signs: line misplaced" if np.isfinite(b1) and np.isfinite(r1) and b1 * r1 < 0 and min(abs(b1), abs(r1)) > 2.5 else ""
+            print("  %-6s %+10.1f %+10.1f   %.2f%s" % (c, b1, r1, a2, flag))
     if res is None:
         return
     w, f, e, m = res["wave_arb"], res["flux_arb"], res["errs_arb"], res["mask_arb"]
