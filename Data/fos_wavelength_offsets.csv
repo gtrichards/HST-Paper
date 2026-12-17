@@ -1,0 +1,10 @@
+# Wavelength zero-point errors of FOS G160L exposures, measured from geocoronal Ly-alpha in the exposure itself.
+# offset_A = fitted centre of the airglow line minus 1215.67 A; the reader subtracts it from the exposure's wavelengths.
+# Measured by finalrun/sweeps/fos_geocoronal.py (Gaussian plus linear continuum over 1215.67 +/- 28 A in the last group
+# of the c1f file; kept when peak S/N >= 5 and the fitted sigma is 4-9 A, the width of an aperture-filling line in G160L).
+# Listed: the G160L exposures of objects with no other FOS grating. See rebinning/read_spec_data.py, _fos_wave_offset.
+root,index,name,grating,date_obs,offset_A,err_A,peak_snr
+y1550502t,301,[HB89] 1628+380,G160L,1992-11-01,1.98,0.23,18.2
+y38e2302t,308,[HB89] 1049+616,G160L,1996-06-01,3.39,0.48,9.6
+y3gs0602t,163,Mrk 668,G160L,1997-01-01,7.00,0.25,15.9
+y1550402m,135,QSO B1628+380,G160L,1992-10-27,1.76,0.16,25.4

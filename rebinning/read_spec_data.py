@@ -1028,6 +1028,40 @@ def read_stis_flat(name, path, z):
     return waves, fluxes, flux_errs, masks
 
 
+#: Wavelength zero-point corrections for individual FOS exposures, from the
+#: geocoronal Ly-alpha line in the exposure itself.  The FOS G160L wavelength
+#: scale is not reliable to better than about a diode (6.9 A, ~1000 km/s at
+#: C IV): in every G160L exposure where the airglow line is cleanly measured it
+#: sits 1.7-7.0 A redward of 1215.67 A (finalrun/sweeps/fos_geocoronal.py,
+#: pipeline_output/final/fos_geocoronal_lya.csv).  Where G160L is the only
+#: grating carrying C IV the exposure is shifted by that measured offset; where
+#: a higher-resolution grating covers C IV the G160L exposure is left out of
+#: the co-add instead (drop_gratings L15 in spectrum_overrides.csv).  The table
+#: is Data/fos_wavelength_offsets.csv: rootname, offset_A = measured centre of
+#: geocoronal Ly-alpha minus 1215.67.  The correction subtracts offset_A from
+#: every wavelength of that exposure.  It removes the instrument's zero-point
+#: error only: a target off-centre in the aperture shifts its own wavelengths
+#: without moving the airglow line.  GTR 2026-12-16: "we should shift the G160L
+#: to the airglow line at the very least".  Set HSTICA_FOS_WAVE_OFFSETS=0 to
+#: reproduce the products of before 2026-12-16.
+_FOS_WAVE_OFFSETS_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                      "Data", "fos_wavelength_offsets.csv")
+_FOS_WAVE_OFFSETS = None
+
+
+def _fos_wave_offset(root):
+    """Measured wavelength zero-point error (A) of FOS exposure `root`; 0.0 if it has none."""
+    global _FOS_WAVE_OFFSETS
+    if os.environ.get("HSTICA_FOS_WAVE_OFFSETS", "1") == "0":
+        return 0.0
+    if _FOS_WAVE_OFFSETS is None:
+        _FOS_WAVE_OFFSETS = {}
+        if os.path.exists(_FOS_WAVE_OFFSETS_FILE):
+            t = pd.read_csv(_FOS_WAVE_OFFSETS_FILE, comment="#")
+            _FOS_WAVE_OFFSETS = {str(r).strip().lower(): float(o) for r, o in zip(t["root"], t["offset_A"])}
+    return _FOS_WAVE_OFFSETS.get(str(root).strip().lower(), 0.0)
+
+
 def read_fos_flat(name, path, z):
     """
     Read FOS c0f/c1f/c2f/cqf files from a flat directory (no NecessaryParams.csv).
@@ -1097,6 +1131,13 @@ def read_fos_flat(name, path, z):
     entries = []
     for sn in spec_names:
         wave        = fits.open(os.path.join(path, '%s_c0f.fits' % sn))[0].data
+        _woff = _fos_wave_offset(sn)
+        if _woff:
+            # zero-point correction from the exposure's own geocoronal Ly-alpha
+            # (see _FOS_WAVE_OFFSETS_FILE); unfilled pixels (wavelength 0) stay 0
+            wave = np.asarray(wave, float)
+            wave = np.where(wave > 0, wave - _woff, wave)
+            print("   %s: wavelengths shifted by %+.2f A (geocoronal Ly-alpha zero point)" % (sn, -_woff), flush=True)
         obs_flux    = fits.open(os.path.join(path, '%s_c1f.fits' % sn))[0].data
         obs_fluxerr = fits.open(os.path.join(path, '%s_c2f.fits' % sn))[0].data
         _hdr        = fits.getheader(os.path.join(path, '%s_c1f.fits' % sn), 0)
