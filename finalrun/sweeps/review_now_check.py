@@ -3,12 +3,12 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0,"."); sys.path.insert(0,"/Users/gtr/Work/git/HST-Paper")
 from build_review_queue import dciv
 from astropy.table import Table
-idx=int(sys.argv[1])
+idx=int(sys.argv[1]); LABEL=sys.argv[2] if len(sys.argv)>2 else "maskfix"   # which replay is NOW: maskfix (default) or g160l
 d=glob.glob("pipeline_output/chosen_visit/fits/%03d_*"%idx)[0]
 for f in sorted(glob.glob(d+"/records/*.json")):
     r=json.load(open(f)); o=r.get("override") or {}
-    if "BEST" in f or "maskfix" in f: print(os.path.basename(f)[:-5], r.get("when_utc","")[:16], "%.1f / %.2f"%(r["result"]["civ_blue"],r["result"]["civ_ew"]), "ranges",[[round(a,1),round(b,1)] for a,b in o.get("mask_ranges") or []],"px",len(o.get("mask_pixels") or []),"unmask",len(o.get("unmask_pixels") or []),o.get("comps_use"), "veto",r["civ_subcontinuum"].get("n_px"),r["civ_subcontinuum"].get("worst_frac"), {k:(v.get("measured"),round(v.get("logL") or float("nan"),2)) for k,v in r["monochromatic"].items() if k in("1450","1700")}, "D %.2f"%dciv(r["result"]["civ_blue"],r["result"]["civ_ew"]), r.get("redshift_check_kms"), r.get("windows"))
-fn=sorted(glob.glob(d+"/records/iter*_maskfix.json"))[-1]; r=json.load(open(fn)); name=r["name"]; o=r["override"] or {}
+    if "BEST" in f or LABEL in f: print(os.path.basename(f)[:-5], r.get("when_utc","")[:16], "%.1f / %.2f"%(r["result"]["civ_blue"],r["result"]["civ_ew"]), "ranges",[[round(a,1),round(b,1)] for a,b in o.get("mask_ranges") or []],"px",len(o.get("mask_pixels") or []),"unmask",len(o.get("unmask_pixels") or []),o.get("comps_use"), "veto",r["civ_subcontinuum"].get("n_px"),r["civ_subcontinuum"].get("worst_frac"), {k:(v.get("measured"),round(v.get("logL") or float("nan"),2)) for k,v in r["monochromatic"].items() if k in("1450","1700")}, "D %.2f"%dciv(r["result"]["civ_blue"],r["result"]["civ_ew"]), r.get("redshift_check_kms"), r.get("windows"))
+fn=sorted(glob.glob(d+"/records/iter*_%s.json"%LABEL))[-1]; r=json.load(open(fn)); name=r["name"]; o=r["override"] or {}
 t=Table.read("pipeline_output/chosen_visit/rebin/%s.fits"%name); w=np.asarray(t["Rest-frame Wavelength"],float); f=np.asarray(t["Coadded Flux (Arbitrary Units)"],float); e=np.asarray(t["Coadded Flux Errors"],float); g=np.isfinite(f)&(e>0)
 def sc(x):
     dd=np.diff(x); return 1.4826*np.median(np.abs(dd-np.median(dd)))/np.sqrt(2)
