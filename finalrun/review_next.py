@@ -32,6 +32,10 @@ def main():
     done = {}
     for r in csv.DictReader(open(os.path.join(FINAL, "adoption_log.csv"))):
         done[int(r["index"])] = (r["when"][:10], r["new_record"])
+        # an adoption that was withdrawn (its log note says UNDOING) puts the
+        # object back in the list: index 352, adopted by mistake on 2026-12-16
+        if "UNDOING" in str(r.get("note", "")):
+            done.pop(int(r["index"]), None)
     o["decided"] = [i in done for i in o["index"]]
     if a.tidy:
         figs = os.path.join(FINAL, "%s_compare" % label)
