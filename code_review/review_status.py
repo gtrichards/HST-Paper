@@ -9,6 +9,8 @@ one of:
     reviewed, comments  changed since, but only in comments/docstrings
                         (check_comments_only.py) -- no re-review needed
     RE-REVIEW           the code has changed since the commit the reviewer read
+and then warns if Trevor's external CIV_Distance code no longer matches its
+reviewed copy (check_external.py).
 
 Run from the repository root:
     python code_review/review_status.py            # packet A only
@@ -66,6 +68,14 @@ def main():
         else:
             s = "not reviewed"
         print("%-2s %-45s %s" % (m["packet"], f, s))
+
+    # Trevor's CIVfunctions.py runs from an external clone, not from the
+    # review copy in code_review/external/: check that the two still agree.
+    r = subprocess.run([sys.executable, os.path.join(HERE, "check_external.py")],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print("\nWARNING: the CIV_Distance code or data that runs differs from "
+              "the reviewed copy:\n" + r.stdout + r.stderr)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,9 @@ dashed in Figure 4).  The distance itself -- projecting each object onto the
 curve and measuring arc length along it -- is computed by
 CIVfunctions.CIV_distance in Trevor's published repository
 (~/Work/git/CIV_Distance; the paper cites it as CIVDistance).  That code is
-called here, not copied, and is outside this review; in outline it (1) scales
+called here, not copied.  A commented review copy is
+code_review/external/CIVfunctions.py (packet A); check_external.py confirms
+that it matches the clone imported here.  In outline it (1) scales
 both axes with the saved MinMaxScaler, (2) projects each point orthogonally
 onto the curve, (3) walks along the curve from its first point, summing
 segment lengths in scaled units, and returns, for each point, the mean of the

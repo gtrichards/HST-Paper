@@ -79,3 +79,5 @@ finalrun/object_paths.py,order_for,yes
 finalrun/object_paths.py,folder_for,yes
 finalrun/object_paths.py,pub_name,no
 finalrun/rebin_path.py,describe,yes
+code_review/external/CIVfunctions.py,project,yes
+code_review/external/CIVfunctions.py,CIV_distance,yes

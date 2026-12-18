@@ -18,6 +18,14 @@ they implement:
 | E | Tables, figures, the MAST query | — | wait: rebuilt after the fit review |
 | X | Exploratory and diagnostic scripts | — | not reviewed: no paper number comes from them |
 
+Packet A includes Trevor McCaffrey's `CIVfunctions.py` (the C IV distance;
+github.com/RichardsGroup/CIV_Distance, cited as CIVDistance).  The paper's
+scripts import it from a clone of that repository, unmodified; the file to
+read is the commented review copy `code_review/external/CIVfunctions.py`.
+First run `python code_review/check_external.py`: it confirms that the review
+copy has the same code as the clone, and that the curve and scaler files are
+the ones the review describes (commit cb2b69f).
+
 Within packet A, `traced_functions.csv` says which functions actually run when
 an adopted fit is remade (traced on three objects with `trace_fit.py`; the COS
 and FOS replays reproduced the adopted blueshift and EW exactly).  Functions

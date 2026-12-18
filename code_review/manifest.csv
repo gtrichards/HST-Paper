@@ -14,7 +14,8 @@ A,paper_figures_v23/extract_f1450.py,2.8,ready,F1450 from the adopted records
 A,paper_figures_v23/hst_sample.py,2.8,ready,add_logL1450: the luminosity formula
 A,paper_figures_v23/galactic_extinction.py,2.8,ready,Galactic extinction correction to L1450
 A,paper_figures_v23/fetch_ebv.py,2.8,ready,E(B-V) values
-A,paper_figures_v23/civ_distance_ext.py,2.7,ready,C IV distance and its extension; calls Trevor's published CIV_Distance code (external)
+A,paper_figures_v23/civ_distance_ext.py,2.7,ready,C IV distance and its extension; calls Trevor's CIV_distance (next row)
+A,code_review/external/CIVfunctions.py,2.7,ready,Trevor's CIV_distance: review copy of RichardsGroup/CIV_Distance@cb2b69f; run code_review/check_external.py first
 B,finalrun/redshift_check/apply_rules.py,2.5,after GTR reads 2.5,the redshift rules
 B,finalrun/redshift_check/narrow_fit.py,2.5,after GTR reads 2.5,[O III] doublet and [O II] fit
 B,finalrun/redshift_check/measure_hi.py,2.5,after GTR reads 2.5,H I profile detection
