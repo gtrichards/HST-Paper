@@ -11,7 +11,28 @@
 #   - cont_filtered() here does NOT have AP's bounds-checking fixes present in rebinning/spec_morph.py
 #   See Migration_Log.md -> Known Issues for details.
 """
-Keep morphing code in it's own file.
+Continuum "morphing" for the ICA fit (paper Section 2.6, first paragraph).
+
+Before the fit, every spectrum is multiplied by a smooth function, the ratio of
+a reference quasar continuum to the spectrum's own continuum, so that all
+spectra are fitted with the same continuum shape as the components of
+Rankine et al. (2020).  On the path that produces the adopted fits only three
+functions here are used:
+
+    morph2()          -- computes that ratio (the "morph coefficient");
+    cont_filtered()   -- the spectrum's own continuum: a running median over
+                         +/-100 A of the pixels outside the emission-line
+                         windows, interpolated linearly across the windows;
+    emission_lines2() -- the emission-line windows (rest frame, Angstrom).
+
+morph2() is called from run_ica.main_ICA with the OBSERVED-frame wavelength
+(rest-frame grid times 1+z) and with masked pixels set to NaN, so masked pixels
+take no part in the continuum.  Both continua are then passed through
+rebinning.small_pix_filter.SDSS_pixel_filter, a 300-pixel running median.
+
+morph(), pad_spec(), continuum_fit(), continuum_fit2() and emission_lines()
+are older versions kept from Trevor's code; they are not called when the
+adopted fits are made (traced 2026-12-18 on three objects).
 """
 
 from pathlib import Path
@@ -20,9 +41,21 @@ import numpy as np
 from rebinning import small_pix_filter as Small_Pix_Filter_TVM
 from rebinning import bal_regions as BAL_regions
 
+# The reference quasar continuum the spectra are morphed TO: a two-column array
+# (rest-frame wavelength in Angstrom, continuum flux in arbitrary units) on the
+# SDSS logarithmic grid, log10 spacing 1e-4 = 69.03 km/s per pixel -- the same
+# spacing as our co-added spectra.  morph2() relies on that equality (see there).
 _QSOMOD_FILE = Path(__file__).resolve().parent.parent / "Data" / "components" / "qsomod_z250_ng_continuumSDSSrebin.npy"
 
 def morph(wave, flux, z, median, unique_markers=None, return_markers=False):
+    """Older morph: continuum by straight lines between fixed marker wavelengths.
+
+    Not called when the adopted fits are made (traced 2026-12-18 on three
+    objects); not part of the measurement.  manual_fix.setup_object calls it
+    only for spectra named in ica/morphing_edges.MorphingEdges, a dict keyed on
+    the old Sulentic spectrum names; none of the 433 current products has a
+    key there (checked 2026-12-18).
+    """
     #vb01 = np.load("/Volumes/MyPassportforMac/HST/AllData/vandenberk01_continuum.npy")
     #vb01 = np.load("/Volumes/Macintosh HD 1/Users/Trevor1/Desktop/HST/AllData/vandenberk01_continuum.npy")
     #vb01 = np.load("/Users/Trevor1/Dropbox/HST/ICA/vandenberk01_continuum.npy")
@@ -88,6 +121,8 @@ def morph(wave, flux, z, median, unique_markers=None, return_markers=False):
     return flux * morph_coeff, morph_coeff #np.nanmedian(morph_coeff)
 
 
+# (The string below is Trevor's 2022 note on morph2.  The padding it mentions,
+# pad_spec(), is no longer used: those lines in morph2 are commented out.)
 """
 Changed morphing a bit on 4 August 2022;
 now pads edges before fitting continuum;
@@ -95,11 +130,50 @@ means don't need to manually set markers for
 individual exposures.
 """
 def morph2(wave, flux, errs, z, Identifier):
+    """Morph coefficient: reference continuum / this spectrum's continuum.
+
+    THE morph used for every adopted fit.  Called from run_ica.main_ICA, at
+    most twice: if the first call (masked pixels NaN) raises or gives a
+    non-finite coefficient, main_ICA calls it again with masked pixels left
+    in (its flux_NAL array).
+
+    Parameters
+    ----------
+    wave : array (N,)
+        OBSERVED-frame wavelength in Angstrom (main_ICA passes the rest-frame
+        grid times 1+z), on the 69.03 km/s logarithmic grid.
+    flux : array (N,)
+        Flux normalised to its median, with masked pixels set to NaN by the
+        caller so that they are excluded from the continuum.
+    errs : array (N,)
+        Not used (kept for the signature of the padded version).
+    z : float
+        Systemic redshift.
+    Identifier : str
+        Key into rebinning.bal_regions.Troughs, whose BAL troughs are left out
+        of the continuum.  main_ICA passes "", which matches no key, so no
+        trough is excluded here; troughs are masked instead (mask -> NaN flux).
+
+    Returns
+    -------
+    flux * morph_coeff, morph_coeff : arrays (N,)
+        main_ICA uses only morph_coeff, multiplying flux AND errors by it, so
+        the S/N of each pixel is unchanged by the morph.
+    """
     #Load reference spectrum
     qso = np.load(str(_QSOMOD_FILE))
     qso_wave = qso[:,0] * (1+z) #haven't de-redshifted wave yet
     qso_flux = qso[:,1] #* 10**(-17)
 
+    # Shift the reference to the observed frame and take the len(wave) reference
+    # pixels starting at the one nearest the spectrum's first wavelength.  This
+    # pairs pixels by INDEX, which is right only because both grids have the
+    # same log spacing (69.03 km/s); the residual offset is under half a pixel,
+    # and the reference is median-filtered over 300 pixels below anyway.
+    # REVIEW NOTE: if the reference ended before the spectrum did, cont_morph
+    # would be shorter than wave and the division below would fail; the
+    # reference reaches far redder than the 3000 A limit of the fit, so this
+    # does not arise for our spectra, but nothing here checks it.
     expStart = np.argmin(np.abs(qso_wave-min(wave)))
     wave_morph = qso_wave[expStart:expStart+len(wave)]
     cont_morph = qso_flux[expStart:expStart+len(wave)]
@@ -121,13 +195,25 @@ def morph2(wave, flux, errs, z, Identifier):
     #cut to only original spectrum; only care about shape
     #nopadStart = np.argmin(np.abs(min(wave)-wave_wpad))
     #cont_spec = cont_spec_padded[nopadStart:nopadStart+len(wave)]
+    # The spectrum's own continuum (running median outside emission lines,
+    # interpolated across them), then both continua median-filtered over 300
+    # pixels (fewer if the spectrum is shorter): this is the "smoothed over 300
+    # pixels" of Section 2.6.  SDSS_pixel_filter is a running MEDIAN, not a
+    # kernel smoothing.
     cont_spec = cont_filtered(wave, flux, z, Identifier)
     #cont_spec = continuum_fit2(wave, flux, z)
     cont_spec = Small_Pix_Filter_TVM.SDSS_pixel_filter(wave, cont_spec, np.nanmin([len(wave)-1, 300]))
     cont_morph = Small_Pix_Filter_TVM.SDSS_pixel_filter(wave, cont_morph, np.nanmin([len(wave)-1, 300]))
     #cont_spec = Small_Pix_Filter_TVM.SDSS_pixel_filter(wave, cont_spec, 300)
+    # The ratio that reshapes the spectrum's continuum into the reference's.
+    # Its overall normalisation is arbitrary (both continua are in arbitrary
+    # units) and the ICA weights absorb it.  The reconstruction the fit
+    # returns is in these morphed units; Section 2.8 carries a [CHECK] on
+    # whether the 1450 A luminosity, read from that reconstruction, should
+    # have the morph divided out.
     morph_coeff = cont_morph / cont_spec  #/ np.nanmedian(cont_morph) #* (np.nanmedian(cont_spec) / np.nanmedian(cont_morph))
 
+    # (Disabled diagnostic plot, kept as a string so it never runs.)
     """
     fig = plt.figure(figsize=(8,6))
     #plt.plot(wave/(1+z), flux/np.nanmedian(flux), "-b", alpha=0.5)
@@ -144,6 +230,8 @@ def morph2(wave, flux, errs, z, Identifier):
     return flux * morph_coeff, morph_coeff #np.nanmedian(morph_coeff)
 
 def pad_spec(wave, flux, errs, z):
+    """Not called when the adopted fits are made (traced 2026-12-18 on three
+    objects); not part of the measurement."""
     #return original spec with padded edges
 
     filterval = len(wave)//3  #number of pixels to pad onto each side - large fraction for smaller exposures
@@ -199,6 +287,8 @@ def pad_spec(wave, flux, errs, z):
     return wave_wpad, flux_wpad
 
 def continuum_fit(wave, flux, z, value, markers_arr):
+    """Not called when the adopted fits are made (traced 2026-12-18 on three
+    objects); not part of the measurement."""
     #fit continuum to a spectrum; assumes SDSS wavelength resolution
 
     #will interpolate across emission lines using these markers
@@ -290,6 +380,8 @@ def continuum_fit(wave, flux, z, value, markers_arr):
     return cont_spec
 
 def continuum_fit2(wave, flux, z):
+    """Not called when the adopted fits are made (traced 2026-12-18 on three
+    objects); not part of the measurement."""
     #Taken from default SDSS continuum fitting windows - should be better than individual markers in v1
     window_all = np.array(
             [[980,1000], [1150., 1170.], [1275., 1290.], [1350., 1360.], [1435., 1465.], [1695, 1705], [1730., 1810.],
@@ -363,6 +455,9 @@ def continuum_fit2(wave, flux, z):
     return continuum
 
 def emission_lines(wavelength):
+    """Not called when the adopted fits are made (traced 2026-12-18 on three
+    objects); not part of the measurement.  (The windows in use are those of
+    emission_lines2.)"""
     LyA     = ( (wavelength>1180) & (wavelength<1270) )
     SiIV    = ( (wavelength>1370) & (wavelength<1430) )
     CIV     = ( (wavelength>1460) & (wavelength<1600) )
@@ -374,6 +469,17 @@ def emission_lines(wavelength):
     return ( LyA | CIV | CIII | MgII | HB_OIII | HA )
 
 def emission_lines2(wavelength):
+    """Boolean array, True where `wavelength` (REST frame, Angstrom) falls in an
+    emission-line window: the "emission-line windows" of Section 2.6, whose
+    pixels are left out of the continuum in cont_filtered().  Boundaries are
+    open (strict < and >).  Windows, in Angstrom: O VI 1010-1050, Ly-alpha (with
+    N V) 1180-1285, O I 1295-1320, C II 1325-1350, Si IV 1360-1440, C IV (with
+    He II and O III]) 1460-1685, C III] (with Al III, Si III]) 1820-1960, the
+    Fe II/Balmer-continuum "small blue bump" 2220-2640, Mg II 2695-2900, and
+    optical lines beyond the 3000 A limit of the fit.  The C IV window ends at
+    1685 A, so the 1700-1705 A continuum window used for the C IV measurement
+    (Section 2.7) lies outside it; 1445-1465 A falls in the gap between the
+    Si IV and C IV windows."""
     OVI     = ( (wavelength>1010) & (wavelength<1050) )
     LyA     = ( (wavelength>1180) & (wavelength<1285) )
     OI      = ( (wavelength>1295) & (wavelength<1320) )
@@ -397,6 +503,30 @@ def emission_lines2(wavelength):
            NeV | NeVI | OII | HeI | HD | HG | HB_OIII | HA )
 
 def cont_filtered(wave, flux, z, Identifier):
+    """The spectrum's own continuum, before the 300-pixel median filter.
+
+    For every pixel outside the emission-line windows (emission_lines2) and
+    outside any BAL trough listed for `Identifier`, the continuum is the
+    median of the non-NaN, non-emission-line fluxes within +/-100 A of it.
+    Runs of pixels inside the windows are then filled by a straight line
+    between the continuum values just outside the run; a run touching either
+    end of the spectrum takes the nearest value outside it.
+
+    Parameters as in morph2: `wave` OBSERVED frame (Angstrom), `flux` with
+    masked pixels already NaN (np.nanmedian then ignores them).
+    Returns an array (N,) in the units of `flux`.
+
+    REVIEW NOTE: the +/-100 A half-width is applied to the OBSERVED-frame
+    wavelength, so in the rest frame the window is +/-100/(1+z) A (e.g.
+    +/-70 A at z = 0.43).  Section 2.6 says "+/-100 A" without a frame.
+    """
+    # Pixels inside a listed BAL trough (rest frame) are treated like
+    # emission-line pixels: given no value of their own and interpolated over.
+    # On the adopted-fit path Identifier is "", which is not a key of
+    # BAL_regions.Troughs, so `bal` stays all zero.
+    # REVIEW NOTE: even when a trough is listed, its pixels are excluded only
+    # as CENTRES; they still enter the +/-100 A median of neighbouring pixels,
+    # because the median below selects (~em) & waverange, not ~bal.
     #Ignore BAL troughs
     bal = np.zeros(len(wave))
     if Identifier in BAL_regions.Troughs:
@@ -413,6 +543,14 @@ def cont_filtered(wave, flux, z, Identifier):
             waverange = np.abs(wave-wave[k])<100 #use pixels within 100Å
             med_flux[k] = np.nanmedian(flux[(~em)&(waverange)])
 
+    # A pixel can also come out NaN (with a RuntimeWarning) when every pixel
+    # within +/-100 A is masked or in a window; it is then treated exactly
+    # like an emission-line pixel and interpolated over below.
+    #
+    # Find each run of consecutive NaN pixels: jp = first index of the run,
+    # jf = last.  The inner while advances j through the run and calls
+    # next(myiter) once per step, so the for loop resumes after the run (it
+    # skips the first non-NaN pixel after it, which needs no action).
     #locate indices where nan (i.e. emission line) appears
     jp_list = []
     jf_list = []
@@ -431,6 +569,11 @@ def cont_filtered(wave, flux, z, Identifier):
     #print(jp_list)
     #print(jf_list)
     #print(len(wave))
+    # Fill each run: a straight line in observed wavelength through the two
+    # continuum values bracketing it (np.polyfit of degree 1 through two points
+    # is exact linear interpolation); a run at either end is set constant to
+    # the nearest value.  If the whole spectrum were NaN, jf+1 would be out of
+    # range and this would raise; morph2's caller then falls back.
     #interpolate across emission-line regions
     for i in range(len(jp_list)):
         if jp_list[i]==0:

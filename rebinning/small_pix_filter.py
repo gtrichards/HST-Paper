@@ -17,6 +17,12 @@ import matplotlib.pyplot as plt
 
 #100 is necessary to fit the G130M images better...
 def pixel_filter(wavelength, flux, fluxerr, Identifier, Instrument, Cont_Type, PLOT=False):
+    """Instrument-dependent running median (used by the reduction, rebinning/).
+
+    Not called when the adopted fits are made (traced 2026-12-18 on three
+    objects); not part of the measurement.  The fit uses SDSS_pixel_filter
+    below.
+    """
     if Instrument == "COS":
        filterval = 5
        filterval2 = 6
@@ -116,7 +122,38 @@ def pixel_filter(wavelength, flux, fluxerr, Identifier, Instrument, Cont_Type, P
 
 
 def SDSS_pixel_filter(wavelength, data, npix=20):
+    """Running median of `data` over a window of about `npix` pixels.
 
+    Used in the fit by ica/spec_morph.morph2 with npix = 300 (or one less than
+    the spectrum length, if shorter), on both the spectrum's continuum and the
+    reference continuum: the "smoothed over 300 pixels" of Section 2.6.
+
+    Parameters
+    ----------
+    wavelength : array (N,)
+        Wavelengths of the pixels.  Only used to build mirrored wavelengths
+        that are never used in the result (new_left_wave, new_right_wave).
+    data : array (N,)
+        Values to filter; NaNs are ignored by the median.
+    npix : int
+        Window length in pixels.
+
+    Returns
+    -------
+    continuum : array (N,)
+        For pixel i, the nanmedian of the padded array over original indices
+        i - npix//2 ... i + npix//2 - 1, i.e. npix pixels for even npix
+        (the window has one more pixel on the blue side than on the red).
+
+    Edge handling: npix//2 pixels are added beyond each end by point
+    reflection through the end value: a pixel k places in from the end,
+    with value v, is mirrored to 2*v_end - v.  This keeps a sloped continuum
+    sloped at the edges instead of flattening it, as a plain median would.
+    The mirror is built from the non-NaN values only (data[indices]), but the
+    padding is attached to the full array, NaNs included.
+    """
+    # npix//2 pixels each side; filterval2 = filterval + 1 makes `end` one
+    # element longer than `start` (both include the edge pixel itself).
     filterval  = npix//2
     filterval2 = npix//2+1
 
@@ -127,6 +164,8 @@ def SDSS_pixel_filter(wavelength, data, npix=20):
     start      = data[indices][:filterval+1]
     start_wave = wavelength[indices][:filterval+1]
 
+    # right_median and left_median are computed but not used (the reflection
+    # below is through the edge pixel, not the median; see Trevor's note).
     right_median = np.nanmedian(end)
     left_median  = np.nanmedian(start)
 
@@ -139,6 +178,11 @@ def SDSS_pixel_filter(wavelength, data, npix=20):
     flux_devs_left  = np.zeros(filterval)
     flux_devs_right = np.zeros(filterval)
 
+    # Build the padding.  For k = 0..filterval-1, the pixel k+1 places in from
+    # the blue edge (value start[k+1]) is reflected through the edge value
+    # start[0]: new = start[0] - (start[k+1] - start[0]) = 2*start[0] - start[k+1],
+    # stored k+1 places to the LEFT of the edge (index -k-1 of the padding).
+    # The red edge is the same with end[-1] and end[-k-2].
     #Now flipping the mirrored spectra over the left and right medians:
     for k in range(filterval):
         wave_devs_left[-k-1]  = start_wave[k+1] - min(start_wave) #mirror across 0th pixel
@@ -151,6 +195,9 @@ def SDSS_pixel_filter(wavelength, data, npix=20):
         flux_devs_right[k]    = end[-k-2] - end[-1] #right_median
         new_right_flux[k]     = -2*flux_devs_right[k]+end[-k-2]
 
+    # Original pixel i sits at index l = i + filterval of the padded array; the
+    # slice [l-filterval : l+filterval] is original pixels i-filterval ...
+    # i+filterval-1 (2*filterval values, end exclusive).
     extended_data_array = np.concatenate((new_left_flux, data, new_right_flux), axis=0)
     continuum = np.array([np.nanmedian(extended_data_array[l-filterval:l+filterval]) for l in np.arange(filterval, len(data)+filterval, 1)])
 

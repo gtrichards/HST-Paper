@@ -15,6 +15,16 @@ used to fit that composite to use as priors for the spectrum
 that is actually being fit.  Note that this code assumes
 the wavelength resolution of SDSS (shouldn't be a problem
 for the ICA module since the re-binning is a part of that code)
+
+ROLE IN THE MEASUREMENT: none that reaches a published number.  main() is
+called only from run_ica.get_ICA when use_priors=True.  In the adopted-fit
+chain that happens only inside run_ica.maskIterate (run twice per fit: by
+main_ICA directly and by its debug call to f2500_ICA), whose fit result is
+discarded (maskIterate is inactive; see its docstring); the fit that is
+measured is made with use_priors=False, i.e. weights starting at zero
+(paper Section 2.6).  So these composite priors run but do not affect any
+adopted measurement.  The templates and prior-weight tables are read from
+Data/c3_priors/.
 """
 
 #necessary imports - should only need these
@@ -39,17 +49,24 @@ def residual(params, composite, data, eps_data):
     compute residuals between data and model,
     weighted by the variance array;
     used by minimize() function in ICA_fit()
+
+    (Here: used by fit_comp.)  eps_data is the INVERSE variance; the model
+    is one composite scaled by a single amplitude A.
     '''
     model = sum(params["A"].value*composite)
     # chi, not chi^2: leastsq squares and sums the residual (see run_ica.residual)
     return (data-model) * np.sqrt(eps_data)
 
 def fit_comp(composite, wave, spectrum, ivar, flags):
-    # FIXME: explain this
     #this is called ICA_fit, but we get the component weights from minimize()
     '''
     Instansiate Parameters and add empty weight values;
     then compute the ICA weights using minimize()
+
+    Fits ONE composite to the spectrum with a single free scale A (started at
+    0), by lmfit's Levenberg-Marquardt ("leastsq").  Pixels with flags > 0
+    get zero inverse variance.  `wave` is not used.  Returns lmfit's
+    MinimizerResult (get_fit reads .redchi and A).
     '''
     params = Parameters()
     params.add('A', value=0)
@@ -57,6 +74,13 @@ def fit_comp(composite, wave, spectrum, ivar, flags):
     return minimize(residual, params, args=(composite, spectrum, ivar), method="leastsq", nan_policy='omit')
 
 def get_fit(wave, flux, errs, mask, wave_comp, flux_comp):
+    """Scale one composite to the spectrum; return (reduced chi^2, scale).
+
+    wave: rest Angstrom (data grid); flux, errs, mask as passed to get_ICA;
+    wave_comp, flux_comp: the composite's rest-frame grid and flux.  Data from
+    1260 A to the composite's red end are interpolated onto the composite grid
+    (grid_align), as in the component fit.
+    """
     #Apply mask and get fits
     wavecoverage_mask  = (wave>=1260)&(wave<=max(wave_comp))
     # the spectrum interpolated onto the composite's grid (same step as the
@@ -71,6 +95,14 @@ def get_fit(wave, flux, errs, mask, wave_comp, flux_comp):
 
 
 def main(waveSpec, fluxSpec, errsSpec, maskSpec, z, path_priors=None):
+    """Starting weights for the three component sets from the best composite.
+
+    Each composite in Data/c3_priors/MattS_CIV_tplte/*.fits is scaled to the
+    spectrum (get_fit); the one with the lowest reduced chi^2 is taken, and
+    its component weights for the low-, mod- and high-EW sets are looked up in
+    prior_weights_fromcomposites/*.csv.  Returns (low, mod, high) weight
+    arrays (10, 10 and 7 values).  z is not used.
+    """
     #main() should return the three sets of prior weights for the best-fit composite
     if path_priors is None:
         path_priors = str(_C3_PRIORS_DIR) + "/"
@@ -93,6 +125,8 @@ def main(waveSpec, fluxSpec, errsSpec, maskSpec, z, path_priors=None):
         c0 = comp[0].header["COEFF0"]
         c1 = comp[0].header["COEFF1"]
         npix = comp[0].header["NGOOD"]
+        # the composite's wavelength grid from its FITS header: log10(lambda)
+        # starts at COEFF0 and steps by COEFF1 for NGOOD pixels
         wave_composite = 10.**np.linspace(c0, c0+c1*(npix-1), npix)
         flux_composite = comp[0].data[0,:]
         #flux_composite_morph, _ = spec_morph.morph2(wave_composite*(1+z), flux_composite, flux_composite.copy(), z, "")
@@ -104,6 +138,7 @@ def main(waveSpec, fluxSpec, errsSpec, maskSpec, z, path_priors=None):
     #print(redchi_list)
     fn_comp_list = np.array(fn_comp_list)
     redchi_list  = np.array(redchi_list)
+    # (the split on a backslash strips a Windows directory, if any)
     fn_comp_best = fn_comp_list[np.argmin(redchi_list)].split('\\')[-1]
     #print(fn_comp_best) ----AP
 

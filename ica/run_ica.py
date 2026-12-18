@@ -21,6 +21,47 @@ take up loads of space, making it kind of a mess to work with.
 Beyond that, it'd be good to share a script like this with
 people like Keri and Gordon so they can quickly run ICA
 without waiting on me.  Hopefully this works!
+
+------------------------------------------------------------------------------
+ROLE IN THE MEASUREMENT (paper Sections 2.6 ICA Reconstruction and 2.7 C IV
+Measurements; the method is that of Rankine et al. 2020, "Rankine+20" below).
+
+Every adopted fit goes through ica/manual_fix.py,
+ICAManualFixProcessor.fit_with_overrides(), which calls, in this file:
+
+  main_ICA()                       the whole reconstruction, step by step:
+    f2500_ICA()                    a second, un-morphed run whose only output is
+                                   a printed debug value (see its docstring)
+    maskNAL() -> pixel_filter()    automatic narrow-absorption mask
+    spec_morph.morph2()            reshape to the common continuum (ica/spec_morph.py)
+    maskIterate()                  iterative broad-absorption masking -- a no-op
+                                   as the code stands (see its docstring)
+    get_ICA()                      fit the three component sets, keep one
+      load_ICA()                   read the components (Data/components/)
+      grid_align.to_component_grid()   put the spectrum on the component grid
+      ICA_fit() -> residual()      weighted least squares for the weights
+    get_f2500()                    fallback for f2500 only (not used in the paper)
+
+and then, back in manual_fix.py, get_CIV_parameters() calls
+  civ_measure() -> civ_continuum(), blueshift()     EW and blueshift of C IV.
+
+Conventions used throughout:
+  * wave is REST-FRAME wavelength in Angstrom.  The co-added spectra are on
+    the SDSS observed-frame grid, log10(lambda) spaced by 1e-4, divided by
+    (1+z); one pixel is c * ln(10) * 1e-4 = 69.03 km/s.  The ICA components
+    are on a rest-frame grid with the same spacing but a different phase.
+  * flux arrives normalised to a median of 1 (manual_fix.setup_object
+    divides by the median).  The errors arrive NOT normalised -- a known,
+    deliberately retained defect documented at length in manual_fix.py
+    ("KNOWN DEFECT -- DELIBERATELY LEFT IN PLACE"); it matters only for
+    maskNAL's threshold (paper Section 2.6, the "3 m sigma").
+  * mask: 0 = use the pixel; > 0 = do not fit it.  Values: 1 = flagged on
+    input (pipeline bad pixels, hand masks, BAL windows), 2 = set here by
+    maskNAL, 3 = set by maskIterate (never, as the code stands).
+  * "Fit units": the normalised (and, after morph2, morphed) flux.  The
+    reconstruction is returned in these units.  Physical units are restored
+    only for the luminosity, in finalrun/iterate_fit.py (monochromatic()).
+------------------------------------------------------------------------------
 """
 
 #necessary imports - should only need these
@@ -41,10 +82,18 @@ import inspect
 _COMPONENTS_DIR = Path(__file__).resolve().parent.parent / "Data" / "components"
 
 def arg2min(arr):
+    """Index of the second-smallest element of arr (helper for rebin).
+
+    Not called when the adopted fits are made (traced 2026-12-18 on three objects); not part of the measurement."""
     #return index of second closest point
     return np.argsort(arr)[1]
 
 def rebin(wave, flux, errs, mask, orig_width_kms):
+    """Rebin a spectrum that is not on the 69 km/s grid onto a 1e-4 dex grid.
+
+    Only reached from main_ICA/f2500_ICA when the input pixel size does not
+    round to 69 km/s; the co-adds are already on that grid, so it never runs.
+    Not called when the adopted fits are made (traced 2026-12-18 on three objects); not part of the measurement."""
     #create re-binned wavelength array - this is the easy part!
     #resolution is constant in log-space for SDSS, so easier to stick with that
     error_multiple = np.sqrt(orig_width_kms/69.)
@@ -108,6 +157,12 @@ def blueshift(wave_half_flux):
     '''
     compute blueshift given wavelength where half the EW
     of CIV has been accumulated; units Angstroms
+
+    Input: lambda_half, REST-FRAME Angstrom (from civ_measure).
+    Output: km/s, POSITIVE for a blueshift (lambda_half shorter than the rest
+    wavelength).  1549.48 A is the rest wavelength Rankine+20 use for the C IV
+    doublet; c = 299792.458 km/s exactly.  This is the equation in paper
+    Section 2.7.
     '''
     return ((1549.48 - wave_half_flux) / 1549.48) * 299792.458   # was 3e5 (0.07% low) until 2026-11-19
 
@@ -116,8 +171,17 @@ def civ_continuum(wave_r, flux_r, cont_region=((1445.0, 1465.0), (1700.0, 1705.0
     """The C IV continuum of Rankine+20 sec 6.1: a power law f ~ lambda^-alpha
     through the median F_lambda in 1445-1465 and 1700-1705 A.  Until 2026-11-17
     this was a straight line through the pixels of the two windows.  Falls back
-    to that line only if a median is not positive (then the power law is undefined)."""
+    to that line only if a median is not positive (then the power law is undefined).
+
+    Inputs: wave_r, rest-frame Angstrom (the component grid of the
+    reconstruction); flux_r, the reconstruction in fit units.  Output: the
+    continuum evaluated at every wave_r, same units as flux_r; all NaN if
+    either window contains no pixel.  Each window's median flux is placed at
+    the median WAVELENGTH of that window's pixels (paper Section 2.7).  The
+    windows 1445-1465 and 1700-1705 A are Rankine+20's (their sec 6.1).
+    Called by civ_measure (and, via finalrun/iterate_fit.py, by the checks)."""
     wave_r = np.asarray(wave_r, float); flux_r = np.asarray(flux_r, float)
+    # pixels inside each window, ends included
     c1 = (wave_r >= cont_region[0][0]) & (wave_r <= cont_region[0][1])
     c2 = (wave_r >= cont_region[1][0]) & (wave_r <= cont_region[1][1])
     if c1.sum() == 0 or c2.sum() == 0:
@@ -126,7 +190,11 @@ def civ_continuum(wave_r, flux_r, cont_region=((1445.0, 1465.0), (1700.0, 1705.0
     l1, l2 = np.nanmedian(wave_r[c1]), np.nanmedian(wave_r[c2])
     if np.isfinite(f1) and np.isfinite(f2) and f1 > 0 and f2 > 0:
         slope = np.log(f2 / f1) / np.log(l2 / l1)          # = -alpha
+        # f = f1 (lambda/l1)^slope passes through (l1, f1) and (l2, f2)
         return f1 * (wave_r / l1) ** slope
+    # Fallback: straight line least-squares fitted to the window pixels.
+    # REVIEW NOTE: the paper (Section 2.7) describes only the power law; this
+    # branch is taken only if a window median is zero, negative or NaN.
     m, b = np.polyfit(np.concatenate((wave_r[c1], wave_r[c2])),
                       np.concatenate((flux_r[c1], flux_r[c2])), 1)
     return wave_r * m + b
@@ -145,15 +213,33 @@ def civ_measure(wave_r, flux_r, EW_region=(1500.0, 1600.0),
     the one whose BLUE EDGE cumulative value was nearest to EW/2, read at the
     pixel centre, which biased the blueshift low by 0-69 km/s (mean ~ -30)
     depending on where the line sits on the grid.
-    Returns (CIV_blue, CIV_EW, ind_half_flux, ew_list, continuum)."""
+    Returns (CIV_blue, CIV_EW, ind_half_flux, ew_list, continuum).
+
+    Inputs: wave_r, rest-frame Angstrom, and flux_r, the ICA reconstruction
+    (fit units) on the component grid -- C IV is measured on the model, not the
+    data, so masked absorption is interpolated over (paper Section 2.7).
+    Outputs: CIV_blue in km/s (positive = blueshift); CIV_EW in rest-frame
+    Angstrom; ind_half_flux, the index WITHIN the 1500-1600 A pixels of the
+    pixel containing lambda_half; ew_list, the cumulative EW at each pixel edge
+    (for plots); continuum, from civ_continuum, on all of wave_r.
+    If there is no usable continuum the sentinel blueshift 9574.1 km/s and
+    EW 0 are returned; callers treat that as a failed measurement.
+    Called by manual_fix.get_CIV_parameters (the adopted measurement) and by
+    the plotting code in manual_fix.py and get_CIV below."""
     wave_r = np.asarray(wave_r, float); flux_r = np.asarray(flux_r, float)
     continuum = civ_continuum(wave_r, flux_r, cont_region)
     EW = (wave_r >= EW_region[0]) & (wave_r <= EW_region[1])
     w, f, c = wave_r[EW], flux_r[EW], continuum[EW]
     n = len(w)
+    # no pixels in 1500-1600 A, or a continuum that is NaN or zero there
     if n == 0 or not np.all(np.isfinite(c)) or np.any(c == 0):
         return 9574.1, 0.0, 0, [0.0], continuum
+    # dl: width of each pixel in Angstrom, taken as the distance to the next
+    # pixel (the last pixel reuses the previous spacing).  On the 1e-4 dex grid
+    # neighbouring widths differ by 0.02 per cent.
     dl = np.empty(n); dl[:-1] = w[1:] - w[:-1]; dl[-1] = w[-1] - w[-2] if n > 1 else 0.0
+    # each pixel's EW contribution (f - c)/c * dl, in Angstrom; pixels below
+    # the continuum contribute zero, not a negative amount (paper Section 2.7)
     contrib = np.maximum((f - c) / c * dl, 0.0)
     cum = np.cumsum(contrib)                     # through pixel j, i.e. at its red edge
     CIV_EW = float(cum[-1]) if n else 0.0
@@ -174,6 +260,11 @@ def civ_measure(wave_r, flux_r, EW_region=(1500.0, 1600.0),
     return CIV_blue, CIV_EW, j, ew_list, continuum
 
 def get_CIV(wave, flux, wave_r, flux_r, name, ax, EW_region=[1500,1600], cont_region=[[1445,1465],[1700,1705]]):
+    """Plot the C IV region with the measurement drawn on it (Trevor's panel).
+
+    Measures through civ_measure, so it gives the same numbers as the adopted
+    measurement; only main_ICA's plot_process branch calls it.
+    Not called when the adopted fits are made (traced 2026-12-18 on three objects); not part of the measurement."""
     #print("Getting CIV")
     #Going to save plots, but not show with magic above
     #"""
@@ -212,6 +303,23 @@ def get_CIV(wave, flux, wave_r, flux_r, name, ax, EW_region=[1500,1600], cont_re
     return CIV_blue, CIV_EW
 
 def pixel_filter(wavelength,data,npix=20):
+    """Running median of `data`, used by maskNAL as the local pseudo-continuum.
+
+    Inputs: wavelength and data, equal-length arrays on the data grid (only
+    their non-NaN pixels are used to build the end extensions); npix, the
+    nominal window.  Output: one median per input pixel, same units as data.
+
+    Each end is extended by npix//2 pixels reflected through the end pixel
+    (point reflection: 2*edge - neighbour), so the median near the ends sees a
+    continuation of the local slope rather than a shrinking window.
+
+    The window actually used for pixel i is data[i - npix//2 : i + npix//2],
+    i.e. npix//2 pixels blueward and npix//2 - 1 redward of i, plus i itself:
+    for npix = 61 that is 60 pixels, i-30 .. i+29 (checked numerically).
+    REVIEW NOTE: the paper (Section 2.6) and Rankine+20 describe a 61-pixel
+    running median; the window here is 60 pixels, centred half a pixel to the
+    blue of i, and the median of an even count is the mean of the middle two.
+    """
 
     filterval=npix//2
     filterval2=npix//2+1
@@ -247,16 +355,43 @@ def pixel_filter(wavelength,data,npix=20):
         flux_devs_right[k]    = end[-k-2] - end[-1] #right_median
         new_right_flux[k]     = -2*flux_devs_right[k]+end[-k-2]
 
+    # extended index l corresponds to data index l - filterval; the slice
+    # [l-filterval : l+filterval] is therefore data[i-filterval : i+filterval]
     extended_data_array=np.concatenate((new_left_flux,data,new_right_flux),axis=0)
     continuum = np.array([np.nanmedian(extended_data_array[l-filterval:l+filterval]) for l in np.arange(filterval,len(data)+filterval,1)])
 
     return continuum
 
 def maskNAL(wave, flux, errs, mask):
+    """Automatic narrow-absorption mask (Rankine+20; paper Section 2.6).
+
+    A pixel is flagged if it lies more than N = 3 times its error below the
+    running median of pixel_filter(..., 61), and the three pixels on each side
+    of it are flagged too.  Because the flux reaching here is normalised to
+    median 1 but the errors are not (see the module header and manual_fix.py),
+    the test is effectively (median - flux) > 3 m sigma, m the spectrum's
+    median in stored units (typically 3.1): only the deepest narrow features
+    are caught, and narrow absorption is masked by hand instead.
+
+    Inputs: wave (rest Angstrom), flux (normalised), errs, mask (0/1).
+    Outputs: mask_NAL (input mask with 2 added at flagged pixels), flux_NAL
+    (flux with flagged pixels replaced by the running median -- they are
+    masked from the fit in any case), and the running median itself.
+
+    REVIEW NOTE: the padding loop below runs from blue to red and pads only
+    pixels still marked 2.  A flagged pixel that has already been overwritten
+    by an earlier pixel's padding (value 3) is not itself padded, so for a
+    contiguous run of flagged pixels the padding past its RED end can be
+    shorter than 3 pixels (a run at 100-105 is masked 97-107, not 97-108;
+    checked numerically).  For i < 3 the slice i-3 is negative and selects
+    nothing, so a flagged pixel within 3 of the blue end is not padded.
+    The paper says "three pixels on each side".
+    """
     N = 3. #flag pixels N*sigma below median
     flux_NAL = flux.copy()
     mask_NAL = mask.copy()
     flux_median_61p = pixel_filter(wave, flux, 61)
+    # flagged: more than N errors BELOW the running median (absorption only)
     NALpix = (flux_median_61p-flux > N*errs)
     mask_NAL[NALpix] = 2.
     flux_NAL[NALpix] = flux_median_61p[NALpix]
@@ -269,6 +404,16 @@ def maskNAL(wave, flux, errs, mask):
     return mask_NAL, flux_NAL, flux_median_61p
 
 def get_f2500(wave, flux, errs, mask, z, norm_coeff, ica_path=None):
+    """f_lambda at rest 2500 A from a fresh, UN-morphed reconstruction.
+
+    Used only as main_ICA's fallback when its own de-morphed f2500 cannot be
+    computed (the except branch there; it ran in all three traced fits).  It
+    refits with the component set chosen automatically, ignoring any comps_use
+    override, and returns the reconstruction at the pixel nearest 2500 A times
+    norm_coeff.  f2500 is stored in each fit record but is NOT used in the
+    paper: the luminosity is L1450 from finalrun/iterate_fit.py monochromatic()
+    (paper Section 2.8).
+    """
     if ica_path is None:
         ica_path = str(_COMPONENTS_DIR) + "/"
     #real units!  also using the final generated mask
@@ -280,6 +425,9 @@ def get_f2500(wave, flux, errs, mask, z, norm_coeff, ica_path=None):
 
 def load_ICA(ica_path=None):
     """
+    Called by get_ICA for every fit (paper Section 2.6, the three sets of
+    Rankine+20 used here: "typical", low-EW and high-EW C IV).
+
     load in the ICA components; there are three sets:
     (1) amy_12603000_10c_180421.comp are the 10 "main" components
     (2) amy_12753000_lowew_10c_181101_v1.comp are 10 different components
@@ -291,6 +439,11 @@ def load_ICA(ica_path=None):
 
     First load components in as a pandas dataframe, then turn them into
     (Ncomponents)x(Npixels) arrays.
+
+    Returns, for each set, its rest-frame wavelength grid (Angstrom, 1e-4 dex
+    spacing) and the components as an (Ncomponents, Npixels) array.  The grids
+    start at 1260.09 (mod), 1275.26 (low) and 1265.03 A (high) and all end at
+    2999.85 A -- the numbers in the file names.
     """
     if ica_path is None:
         ica_path = str(_COMPONENTS_DIR) + "/"
@@ -316,7 +469,12 @@ def residual(params, comps, data, eps_data):
     compute residuals between data and model,
     weighted by the variance array;
     used by minimize() function in ICA_fit()
+
+    params: weights W1..Wk, paired in order with the rows of comps;
+    eps_data: the INVERSE variance (1/sigma^2), zero at masked pixels.
+    Returns chi = (data - model)/sigma per pixel; masked pixels return 0.
     '''
+    # the model is the weighted sum of the k components, sum_n W_n * comp_n
     model = sum(params[w].value*comps[n] for (n, w) in enumerate(params))
     # lmfit's scalar minimisers (lbfgsb here) reduce an array residual by the sum
     # of its squares, so the residual must be chi, not chi^2: returning
@@ -326,13 +484,29 @@ def residual(params, comps, data, eps_data):
     return (data-model) * np.sqrt(eps_data)
 
 def ICA_fit(components, wave, spectrum, ivar, flags, priors):
-    # FIXME: explain this
     #this is called ICA_fit, but we get the component weights from minimize()
     '''
     Instansiate Parameters and add empty weight values;
     then compute the ICA weights using minimize()
+
+    Fits spectrum (on the component grid) as a linear combination of the
+    rows of `components`, minimising chi^2 = sum((f - m)^2 / sigma^2) with
+    L-BFGS-B (lmfit "lbfgsb"); the weights are unbounded (paper Section 2.6).
+    priors are the STARTING values of the weights: zeros in every adopted fit
+    (get_ICA is called with use_priors=False by main_ICA).  Pixels with
+    flags > 0 get zero inverse variance, so they do not affect the weights.
+    `wave` is not used.  Returns lmfit's MinimizerResult; get_ICA reads its
+    .params and .redchi.
+
+    REVIEW NOTE: zero-weight (masked) pixels still return a residual of 0, so
+    lmfit counts them in ndata.  result.redchi is therefore chi^2 /
+    (N_all - k), N_all including the masked pixels in the fitted range, not
+    chi^2 / (N_unmasked - k) (checked: 100 pixels, 50 masked, 2 weights ->
+    nfree = 98).  get_ICA chooses the component set by this redchi, and the
+    paper says "lowest chi^2 per degree of freedom".
     '''
     params = Parameters()
+    # one free weight per component, named W1..Wk, started at the prior
     for i in range(len(components)):
         params.add('W%d' % (i+1), value=priors[i])
     #print(params)
@@ -341,9 +515,27 @@ def ICA_fit(components, wave, spectrum, ivar, flags, priors):
     return minimize(residual, params, args=(components, spectrum, ivar), method="lbfgsb", nan_policy='omit')
 
 def get_ICA(wave, flux, errs, mask, z, ica_path=None, use_priors=True, plot_spectrum=True, comps_use=None):
+    """Fit all three component sets and return the chosen reconstruction.
+
+    Inputs: wave (rest Angstrom, data grid), flux and errs (fit units), mask
+    (0 = fit), z (used only for the composite priors); use_priors selects
+    starting weights from fit_composites (False in every adopted fit);
+    comps_use forces "mod", "low" or "high" (an inspector's choice, paper
+    Section 2.6) or, if None, the set with the lowest redchi is taken
+    (strict comparisons: a tie goes to "high").  plot_spectrum is not used.
+
+    Returns (wave_comp, reconstruction): the chosen set's FULL rest-frame
+    grid, 1260/1275/1265 - 3000 A, and the reconstruction on all of it --
+    including any part of that grid the data do not cover, where it is the
+    model's extrapolation.  Guards against measuring where there are no data
+    live in finalrun/iterate_fit.py.
+    Called by main_ICA (the adopted fit), maskIterate, f2500_ICA, get_f2500,
+    and by manual_fix.fit_with_overrides when pixels are unmasked.
+    """
     if ica_path is None:
         ica_path = str(_COMPONENTS_DIR) + "/"
 
+    # caller_frame/caller_name: debugging leftovers; not used
     caller_frame = inspect.stack()[1]
     caller_name = caller_frame.function
     #print(f"Function '{caller_name}' called get_ICA()")
@@ -353,6 +545,9 @@ def get_ICA(wave, flux, errs, mask, z, ica_path=None, use_priors=True, plot_spec
     wave_mod, components_mod, wave_low, components_low, wave_high, components_high = load_ICA(ica_path)
 
     #Apply mask and get fits
+    # Data pixels within each set's wavelength range (rest Angstrom): the
+    # fitted range of paper Section 2.6, "between 1260 and 3000 A", with the
+    # blue limit of the low- and high-EW sets at their own grid starts.
     mod_mask  = (wave>1260)&(wave<3000)
     low_mask  = (wave>1275)&(wave<3000)
     high_mask = (wave>1265)&(wave<3000)
@@ -361,6 +556,9 @@ def get_ICA(wave, flux, errs, mask, z, ica_path=None, use_priors=True, plot_spec
     low_comp_mask  = (wave_low>min(wave[low_mask]))&(wave_low<max(wave[low_mask]))
     high_comp_mask = (wave_high>min(wave[high_mask]))&(wave_high<max(wave[high_mask]))
     # I believe this is just finding the maximal region where both the inputted wavelengths and the ICA wavelengths are defined
+    # (It is.  Since 2026-11-17 these *_comp_mask arrays and the *_fit arrays
+    # below are no longer used: _fit_on_grid selects the component pixels
+    # itself, through grid_align.to_component_grid.)
 
     #print(mod_comp_mask.shape)
     ###########
@@ -374,6 +572,8 @@ def get_ICA(wave, flux, errs, mask, z, ica_path=None, use_priors=True, plot_spec
 
     ###############
     #Now do fitting
+    # Starting weights: from the best-matching composite (fit_composites) if
+    # use_priors, otherwise all zero (10, 10 and 7 components).
     if use_priors:
         prior_low, prior_mod, prior_high = fit_composites.main(wave, flux, errs, mask, z)
     else:
@@ -400,6 +600,7 @@ def get_ICA(wave, flux, errs, mask, z, ica_path=None, use_priors=True, plot_spec
     #fit_high  = ICA_fit(components_high[:,mod_comp_mask], wave[high_mask], flux[high_mask], 1/(errs[high_mask]**2), mask[high_mask]) if len(wave[high_mask])==len(wave_high) else ICA_fit(components_high[:,:-1], wave[high_mask], flux[high_mask], 1/(errs[high_mask]**2), mask[high_mask])
 
     #compute weights
+    # The reconstruction is weights . components over the set's whole grid.
     weights_mod  = [fit_mod.params[i].value for i in fit_mod.params]
     weights_low  = [fit_low.params[i].value for i in fit_low.params]
     weights_high = [fit_high.params[i].value for i in fit_high.params]
@@ -427,6 +628,19 @@ def get_ICA(wave, flux, errs, mask, z, ica_path=None, use_priors=True, plot_spec
             print("Didn't recognize comps_use")
 
 def maskIterate(wave, flux, errs, mask, z, ica_path=None):
+    """Rankine+20's iterative broad-absorption masking -- INACTIVE as written.
+
+    A pixel can be masked here only if maskBAL[i] == 99, and the only lines
+    that set 99 (the "maskBAL[...] = 99" windows below) are commented out.
+    The masks reaching this function hold only 0, 1 and 2 (main_ICA sets every
+    input flag to 1; maskNAL adds 2), so nbad is 0 on the first pass, the loop
+    breaks, and `mask` is returned unchanged.  The one effect is cost: the
+    first get_ICA call (with use_priors=True, hence fit_composites) is run and
+    its result discarded.  Traced 2026-12-18: the body of the
+    "if badpix.sum() > ..." test never executes.
+    This is why paper Section 2.6 does not mention iterative masking; broad
+    absorption is masked by hand.
+    """
     if ica_path is None:
         ica_path = str(_COMPONENTS_DIR) + "/"
     #Iterative masking for broad absorption
@@ -508,6 +722,12 @@ def maskIterate(wave, flux, errs, mask, z, ica_path=None):
     return mask
 
 def f2500_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=None, use_priors=False, comps_use=None, plot_process=False):
+    """A second reconstruction WITHOUT the morph, run by main_ICA only to print
+    a debug value of f2500 ("Debug f2500_ica from f2500_ICA function").
+
+    Its outputs are discarded (main_ICA keeps only the printed number), so it
+    has no effect on any measurement; it does double the fitting time.
+    """
     if ica_path is None:
         ica_path = str(_COMPONENTS_DIR) + "/"
     #this one skips the morphing
@@ -552,6 +772,26 @@ def f2500_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=None,
     return wave, flux*norm_coeff, errs*norm_coeff, mask_witer, wave_ica, flux_ica*norm_coeff, f2500_ica
 
 def main_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=None, use_priors=False, comps_use=None, plot_process=False):
+    """The reconstruction used for every adopted fit (paper Section 2.6).
+
+    Called by manual_fix.fit_with_overrides with use_priors=False and
+    plot_process=False.  Inputs: rest-frame wavelength (Angstrom), flux
+    normalised to median 1, errors not normalised, mask (any value > 0 =
+    masked; hand masks already applied), redshift z, and comps_use (None, or
+    the set an inspector chose).
+
+    Steps: copy inputs and set every mask flag to 1; (re)normalise -- a factor
+    of ~1, the flux being normalised already; automatic NAL mask (maskNAL);
+    reshape to the common continuum (spec_morph.morph2, computed with masked
+    pixels hidden); iterative masking (maskIterate, a no-op); fit the three
+    component sets (get_ICA, weights starting at zero); f2500.
+
+    Returns (wave, flux_morph, errs_morph, mask_witer, wave_ica, flux_ica,
+    f2500_ica): the data grid; the morphed flux and errors (NAL pixels NOT
+    replaced); the final mask (0/1/2); the component grid and the
+    reconstruction in fit units (morphed, normalised) -- which civ_measure
+    measures; and f2500 (not used in the paper).
+    """
     if ica_path is None:
         ica_path = str(_COMPONENTS_DIR) + "/"
     wave = waveSpec.copy()
@@ -564,11 +804,17 @@ def main_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=None, 
     if round(resolution)!=69:
         print("Input wavelength resolution %d km/s does not match 69 km/s.  Re-binning spectrum." % resolution)
         wave, flux, errs, mask = rebin(wave, flux, errs, mask, resolution)
+    # (3.e5 here is only for this check: a 1e-4 dex pixel gives 69.09, which
+    # rounds to 69, so the co-adds are never rebinned.)
 
+    # debug only: a full second reconstruction whose f2500 is printed and
+    # otherwise discarded (see f2500_ICA)
     _, _, _, _, _, _, f2500_ica_debug = f2500_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=ica_path, use_priors=False, comps_use=None, plot_process=False)
     print(f'Debug f2500_ica from f2500_ICA function: {f2500_ica_debug}')
 
     #normalize spectrum
+    # The caller has already divided the flux by its median, so norm_coeff is
+    # ~1 here and the errors stay un-normalised (module header).
     norm_coeff = np.nanmedian(flux)
     flux /= norm_coeff
     errs /= norm_coeff
@@ -598,6 +844,9 @@ def main_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=None, 
     except Exception as exc:       # a window left empty by the mask, or similar
         print("Morph with masked pixels removed failed (%s); falling back to raw flux" % exc)
         _, morph_coeff = spec_morph.morph2(wave*(1+z), flux_NAL, errs, z, "")
+    # morph_coeff is the smooth ratio (reference continuum / this spectrum's
+    # continuum) on the data grid; flux AND errors are multiplied by it, so
+    # S/N is unchanged pixel by pixel (paper Section 2.6, first paragraph).
     flux_morph_NAL = flux_NAL * morph_coeff  #note NAL pixels replaced in flux array
     flux_morph = flux * morph_coeff
     errs_morph = errs * morph_coeff
@@ -612,12 +861,19 @@ def main_ICA(waveSpec, fluxSpec, errsSpec, maskSpec, z, name="", ica_path=None, 
     mask_witer = maskIterate(wave, flux_morph_NAL, errs_morph, mask_NAL, z)
 
     #now do ICA fit with final mask applied
+    # THE fit: morphed, NAL-replaced flux, morphed errors, final mask.
     wave_ica, flux_ica = get_ICA(wave, flux_morph_NAL, errs_morph, mask_witer, z,
                                  ica_path=ica_path, use_priors=use_priors, comps_use=comps_use)
 
     #get f2500 from reconstruction
     #de-morph and de-normalize the spectrum to get back to real units
     # FIXME: need to get indexing right here for edge cases - commenting out for now
+    # f2500 is stored in the fit record but not used in the paper (which uses
+    # L1450 from finalrun/iterate_fit.py).  The slice below pairs the component
+    # grid with morph_coeff on the data grid by index from the nearest pixel;
+    # when the component grid starts blueward of the data, or runs past their
+    # red end, the lengths differ, the division raises ValueError and the
+    # fallback get_f2500 is used (it was, in all three traced fits).
     try:
         iwave_start = np.argmin(abs(wave-min(wave_ica)))
         flux_ica_realunits = flux_ica / morph_coeff[iwave_start:iwave_start+len(wave_ica)] * norm_coeff

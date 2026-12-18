@@ -18,6 +18,11 @@ Two summary statistics are reported per object. "median_dv" is the median over
 every line measured; "anchor_dv" uses only C III] and Mg II. See ANCHOR_LINES
 for why the distinction matters -- they are not interchangeable, and the second
 is the one implied by how a fit is judged good in this project.
+
+Role in the measurement: none.  iterate_fit.py imports xcorr_shift only, for
+the "redshift_check_kms" diagnostic it stores in each record; no fit, mask,
+redshift or C IV number is set from it.  This file's own main() is an older
+stand-alone survey over a Dropbox test tree and is not part of the pipeline.
 """
 
 import argparse
@@ -32,7 +37,8 @@ sys.path.insert(0, "/Users/gtr/Work/git/HST-Paper")
 from ica.manual_fix_gui import _make_processor
 from ica.manual_fix_store import resolve_override
 
-C = 299792.458
+C = 299792.458                       # speed of light, km/s
+# Inputs of main() only (a 2026 splice test); xcorr_shift does not use them.
 SPLICED = "/Users/gtr/Dropbox/HST/RebinnedSpec_HSTSDSS_test15/spliced"
 OVERRIDES = "/Users/gtr/Dropbox/HST/splice_test_overrides.json"
 
@@ -53,6 +59,8 @@ LINES = [
 # model when the redshift is right, which is exactly the condition being tested.
 ANCHOR_LINES = ("CIII]", "MgII")
 
+# Trial shifts, km/s: -2000 to +2000 in 10 km/s steps.  The returned shift is
+# the grid value with the highest correlation, so its resolution is 10 km/s.
 VGRID = np.arange(-2000.0, 2001.0, 10.0)
 
 
@@ -61,6 +69,20 @@ def xcorr_shift(wave, data, model, lo, hi):
 
     Positive means the MODEL must be shifted redward to match the data, i.e.
     the model currently sits blueward of the data.
+
+    wave: rest-frame Angstrom, shared by data and model (the model must
+    already be interpolated onto it); data, model: same length, any units.
+    lo, hi: the window, rest-frame Angstrom.
+    Returns (best shift in km/s or NaN, number of usable pixels).  NaN if fewer
+    than 40 pixels are finite in both arrays inside the window, or either is
+    flat after detrending.
+
+    Method: a straight line is fitted and subtracted from data and model over
+    the window; for each trial v the model is shifted by v (evaluated at
+    w/(1+v/c), via np.interp on the whole input arrays), detrended again, and
+    the Pearson correlation with the data computed over the pixels where the
+    shifted model is defined.  The v with the highest correlation is returned.
+    The diagnostic only; see the module docstring.
     """
     m = (wave >= lo) & (wave <= hi) & np.isfinite(data) & np.isfinite(model)
     if m.sum() < 40:
@@ -90,6 +112,12 @@ def xcorr_shift(wave, data, model, lo, hi):
 
 
 def main():
+    """Stand-alone survey of model-vs-data shifts over the splice-test tree.
+
+    Not called when the adopted fits are made (traced 2026-12-18 on three objects); not part of the measurement.
+    It reads spectra from SPLICED and overrides from OVERRIDES (both in
+    Dropbox) and prints per-line shifts and a summary.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     # Default to every spliced spectrum. Object names contain spaces
     # ("3C 196_STIS"), so enumerating them here avoids shell word-splitting.
@@ -154,9 +182,11 @@ def main():
               "fraction positive %.0f%%"
               % (len(meds), np.median(meds), meds.std(), 100 * (meds > 0).mean()))
 
-        # How much the choice of statistic actually matters. 69 km/s is the
-        # grid quantum the C IV blueshift is reported in, so a difference below
-        # that cannot move the published number at all.
+        # How much the choice of statistic actually matters.  69 km/s is the
+        # pixel size; when this was written the C IV blueshift was reported in
+        # whole pixels.  Since 2026-11-17 (HST-Paper d9c2701) the blueshift is
+        # interpolated within a pixel, so the "cannot move the published number"
+        # argument no longer holds exactly; the comparison is kept as written.
         anchs = np.array([a for _, _, _, _, a in summary])
         diff = np.abs(meds - anchs)
         diff = diff[np.isfinite(diff)]

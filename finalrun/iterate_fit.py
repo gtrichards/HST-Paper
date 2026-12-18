@@ -21,6 +21,33 @@ masks where they have overreached.
 Each object's folder holds the figures themselves, with the JSON records in a
 records/ subfolder, and the variant currently recommended is prefixed BEST_ so it
 is identifiable without opening anything.
+
+Where this sits in the chain (paper Sections 2.6-2.8):
+
+  1. The co-added, rebinned product (rest-frame wavelength in Angstrom on the
+     69.03 km/s grid; flux in the product's stored units, i.e. archive flux
+     divided by the co-adder's "Continuum Normalisation"; Section 2.4) is read
+     from the rebin tree chosen below.
+  2. ICAManualFixProcessor.fit_with_overrides (ica/manual_fix.py, which calls
+     ica/run_ica.py) applies the masks, morphs the spectrum to the reference
+     continuum, fits the ICA components, and measures the C IV blueshift and
+     EW from the reconstruction (Sections 2.6-2.7).
+  3. This script adds its own checks and inputs: the C IV sub-continuum veto
+     and the coverage guards (civ_subcontinuum), the monochromatic flux
+     densities and their calibration (monochromatic; Section 2.8), a refusal to
+     write a fit whose amplitude has collapsed, and model-vs-data diagnostics.
+     It then writes one JSON record and one figure.
+  4. adopt_iteration.py renames the adopted record BEST_.  The paper's numbers
+     are read from those records: blueshift and EW by build_paper_table.py, the
+     1450 A flux by paper_figures_v23/extract_f1450.py.
+
+Replays: replay_fits.py calls this script with --base pointing at an adopted
+record, so the same override is re-run on the current product and written as a
+new iteration beside it; the adopted record is left untouched.
+
+Nothing in this file changes the fit itself.  The numbers in a record's
+"result" block come from step 2; everything else here either checks them or
+records the inputs needed to turn them into a luminosity.
 """
 
 import argparse
@@ -32,12 +59,18 @@ import sys
 import warnings
 from datetime import datetime, timezone
 
+# All warnings are silenced, including numpy's RuntimeWarnings for empty
+# slices and division by zero; the code below tests np.isfinite explicitly
+# wherever such a value could reach a recorded number.
 warnings.filterwarnings("ignore")
 
 import numpy as np
 
+# The ica/ and rebinning/ packages are imported from the paper repository.
 sys.path.insert(0, "/Users/gtr/Work/git/HST-Paper")
 
+# Paths.  WORKDIR is a scratch tree of hand-built co-adds; a matching .fits
+# there takes precedence over REBIN (see the choice of `path` in main()).
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, "pipeline_output")
 WORKDIR = os.path.join(OUTDIR, "coadd_work")
@@ -48,6 +81,12 @@ REBIN = _REBIN_DEFAULT
 
 
 def parse_range(s):
+    """Command-line "LO:HI" (rest-frame Angstrom) -> [LO, HI] as floats.
+
+    Used as the argparse type of --mask, --unmask and --protect.
+    Not called when the adopted fits are replayed (traced 2026-12-18 on three
+    objects): a replay takes its masks from the record given with --base.
+    """
     lo, hi = s.split(":")
     return [float(lo), float(hi)]
 
@@ -72,7 +111,13 @@ SDSS_TABLE = os.path.join(HERE, "pipeline_output", "final", "sdss_spectra.csv")
 
 
 def _sdss_file_for_stem(stem):
-    """The SDSS spectrum belonging to this rebin stem, or None."""
+    """The SDSS spectrum belonging to this rebin stem, or None.
+
+    Diagnostic figure only; does not affect any recorded number.  The stem is
+    mapped to its work-queue index (chosen_visit_summary.csv, else
+    work_queue.csv) and the index to an SDSS "lite" file (sdss_spectra.csv).
+    Any failure returns None, so a missing SDSS file only drops the overlay.
+    """
     try:
         import pandas as _pd
         cv = _pd.read_csv(os.path.join(HERE, "pipeline_output", "final",
@@ -109,7 +154,16 @@ def _sdss_file_for_stem(stem):
 
 
 def overlay_sdss(ax, stem, z, wave_ica, flux_ica):
-    """Draw the SDSS spectrum rescaled onto the reconstruction. Returns a label."""
+    """Draw the SDSS spectrum rescaled onto the reconstruction. Returns a label.
+
+    Diagnostic figure only; does not affect any recorded number (the label is
+    printed on the figure, not stored in the record).  `wave_ica`, `flux_ica`
+    are the reconstruction (rest-frame Angstrom, fit units); the SDSS flux is
+    moved to the rest frame with this fit's z and scaled by one factor, the
+    ratio of medians over the wavelengths both cover.  The returned label gives
+    that factor, the range compared and the rms of the fractional difference
+    after smoothing.
+    """
     path = _sdss_file_for_stem(stem)
     if path is None:
         return None
@@ -122,7 +176,9 @@ def overlay_sdss(ax, stem, z, wave_ica, flux_ica):
             iv = np.asarray(d["ivar"], float)
     except Exception:
         return None
+    # SDSS "loglam" is log10 of the vacuum wavelength in Angstrom, observed frame.
     rest = lam / (1.0 + float(z))
+    # ivar > 0 is SDSS's own flag for a usable pixel.
     ok = np.isfinite(fl) & (iv > 0)
     if ok.sum() < 50:
         return None
@@ -149,6 +205,8 @@ def overlay_sdss(ax, stem, z, wave_ica, flux_ica):
     k = num / den
     #: Smooth for legibility only; the residual below uses the smoothed curve
     #: too, so it measures shape agreement rather than SDSS pixel noise.
+    # Boxcar width in pixels: odd, at least 3, growing with the length of the
+    # spectrum (about one pixel in 450).
     n = max(3, int(round(len(rest) / 900.0)) * 2 + 1)
     sm = np.convolve(fl * k, np.ones(n) / n, mode="same") if n > 1 else fl * k
     ax.plot(rest, sm, color="#2166ac", lw=0.8, alpha=0.8, zorder=3)
@@ -170,8 +228,17 @@ def civ_continuum(wave_r, flux_r,
                   ew_region=(1500.0, 1600.0)):
     """The continuum under C IV, exactly as the measurement defines it: the
     power law through the 1445-1465 / 1700-1705 A medians (run_ica.civ_continuum,
-    Rankine+20 sec 6.1).  Until 2026-11-17 this was a straight line, recomputed
-    here to avoid an indexing bug in the pipeline's copy that has since been fixed."""
+    Rankine+20 sec 6.1; paper Section 2.7).  Until 2026-11-17 this was a
+    straight line, recomputed here to avoid an indexing bug in the pipeline's
+    copy that has since been fixed; it now calls the pipeline's routine, so the
+    veto and the measurement use one continuum.
+
+    wave_r, flux_r: the reconstruction, rest-frame Angstrom and fit units.
+    Returns (ew, cont): `ew` a boolean array selecting the pixels in
+    `ew_region`, `cont` the continuum at every pixel of `wave_r`.  Returns
+    (None, None) if either continuum window holds fewer than two pixels of the
+    reconstruction (run_ica.civ_continuum itself needs only one).
+    """
     from ica.run_ica import civ_continuum as _cc
     c1 = (wave_r >= cont_region[0][0]) & (wave_r <= cont_region[0][1])
     c2 = (wave_r >= cont_region[1][0]) & (wave_r <= cont_region[1][1])
@@ -189,6 +256,23 @@ def civ_subcontinuum(res):
     CIV_EW will not show it -- the pipeline clamps each pixel's contribution at
     zero -- but the blueshift is the half-flux point of that clamped cumulative
     sum, so clamped pixels distort it.
+
+    `res` is the dict returned by fit_with_overrides.  The test runs on the
+    RECONSTRUCTION (wave_ica, flux_ica) against its own continuum, over the
+    EW window 1500-1600 A.  Two coverage guards follow, on the DATA (wave_arb,
+    flux_arb, mask_arb): unmasked finite pixels in 1500-1600 A, and within
+    15 A of 1549.48 A.
+
+    Returns a dict, stored in the record as "civ_subcontinuum":
+      n_px        reconstruction pixels below the continuum in 1500-1600 A
+      worst_frac  most negative (model - continuum)/continuum among them
+      ranges      those pixels joined into [lo, hi] runs (rest Angstrom)
+      ok          True only if no pixel is below, the EW is positive and both
+                  guards pass; None if the continuum windows are not covered
+      n_civ_px, civ_span, n_civ_core_px: the coverage counts
+      no_line / no_civ_data / no_civ_at_line: set True for the failure found
+    This function only records the verdict; the decision to adopt or reject a
+    fit is made in review (adopt_iteration.py) and in run_batch.py's BEST_ rule.
     """
     wave_r, flux_r = np.asarray(res["wave_ica"]), np.asarray(res["flux_ica"])
     ew, cont = civ_continuum(wave_r, flux_r)
@@ -196,6 +280,9 @@ def civ_subcontinuum(res):
         return dict(n_px=0, worst_frac=0.0, ranges=[], ok=None)
     below = ew & (flux_r < cont)
     idx = np.flatnonzero(below)
+    # Join adjacent flagged pixels into ranges: a new range starts wherever the
+    # gap from the previous flagged pixel is 0.5 A or more (one pixel at C IV
+    # is about 0.36 A).
     ranges = []
     for i in idx:
         if ranges and wave_r[i] - ranges[-1][1] < 0.5:
@@ -259,6 +346,11 @@ def civ_subcontinuum(res):
 #: (cont_region below): 1445-1465 A and 1700-1705 A.  Rankine defines no window at
 #: 2500 A, so 2490-2510 is ours, matched to the width of the 1450 anchor; that
 #: choice is the paper's to state.
+#: Each entry is (wavelength used in the luminosity, window lo, window hi), rest
+#: frame, Angstrom.  Only L1450 is used in the paper (Section 2.8).
+#: REVIEW NOTE: for the 1700 entry the window is 1700-1705 A but the wavelength
+#: put into lambda*L_lambda is 1700.0, not the window's median (~1702.5); the
+#: difference is 0.0006 dex.  L1700 is not used in the paper.
 LUM_WINDOWS = ((1450.0, 1445.0, 1465.0),
                (1700.0, 1700.0, 1705.0),
                (2500.0, 2490.0, 2510.0))
@@ -284,7 +376,12 @@ ANCHOR_OVERLAP_WARN = 2.0
 
 
 def anchor_overlap(mask_ranges, window=ANCHOR_WINDOW):
-    """(total Angstroms of `mask_ranges` inside `window`, the offending ranges)."""
+    """(total Angstroms of `mask_ranges` inside `window`, the offending ranges).
+
+    Used only for the warning printed at the end of main(); it changes no fit
+    and no recorded number.  Overlapping mask ranges are counted once each, so
+    the total can exceed the true masked width if ranges overlap one another.
+    """
     lo0, hi0 = window
     tot, which = 0.0, []
     for lo, hi in mask_ranges or ():
@@ -310,14 +407,48 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
     the paper is about; they should be identifiable and droppable.
 
     Flat LambdaCDM, H0 = 70 km/s/Mpc, Omega_m = 0.3.
+
+    Inputs: `res` from fit_with_overrides; `z` the fit's redshift; `spec_path`
+    the co-added product, read for its "Continuum Normalisation" column.
+
+    Output, stored in the record as "monochromatic", one entry per window
+    ("1450", "1700", "2500"):
+      f_lambda         median of the reconstruction over the window, in the
+                       product's stored flux units (checked 2026-12-18 on index
+                       067: 3.09, against the data's median of 3.19 there)
+      continuum_scale  median of the product's Continuum Normalisation over the
+                       window, erg/s/cm2/A: what the archive flux was divided by
+      f_lambda_cgs     f_lambda * continuum_scale: OBSERVED-frame f_lambda in
+                       erg/s/cm2/A at observed wavelength w0*(1+z) -- this is
+                       what paper_figures_v23/extract_f1450.py takes for L1450
+      logL             log10 of lambda*L_lambda (= nu*L_nu) in erg/s at rest
+                       wavelength w0.  NOT the paper's quantity: the paper
+                       quotes L_nu (erg/s/Hz), computed outside this file
+                       (extract_f1450.py, hst_sample.py) from f_lambda_cgs
+      measured / covered  more than 3 unmasked finite DATA pixels in the window
+      calibrated       a continuum scale was found in the window
+      nearest_cont_wave, nearest_cont  the calibrated point nearest w0
+    plus "_calibration": the luminosity distance and the continuum scale at the
+    two ends of the calibrated range, so a luminosity outside the data can be
+    extrapolated later without refitting.
+
+    Note that f_lambda_cgs is a product of two medians over the window, not the
+    median of the product; the paper's wording ("the median of the
+    reconstruction ... multiplied by the stored continuum") describes this.
+    This function takes flux_ica as returned, without dividing out any morph;
+    the paper's Section 2.8 carries an open CHECK on that point.
     """
     out = {}
+    # wi, fi: the reconstruction; wa, fa, ma: the data as fitted, and its mask
+    # (non-zero = masked).  All rest-frame Angstrom.
     wi, fi = np.asarray(res["wave_ica"], float), np.asarray(res["flux_ica"], float)
     wa, ma = np.asarray(res["wave_arb"], float), np.asarray(res["mask_arb"])
     fa = np.asarray(res["flux_arb"], float)
-    # The fit runs on continuum-normalised flux, so the absolute scale comes from
-    # the "Continuum Normalisation" column the co-adder now records.  Without it
-    # there is no luminosity, only a shape.
+    # The product's flux is the archive flux divided by a smooth continuum, so
+    # the absolute scale comes from the "Continuum Normalisation" column the
+    # co-adder records beside it (in erg/s/cm2/A, on the same rest-frame
+    # wavelength grid).  Without it there is no luminosity, only a shape.  Any
+    # failure to read it leaves cw = cc = None and every logL NaN.
     cw = cc = None
     if spec_path and os.path.exists(spec_path):
         try:
@@ -332,6 +463,8 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
     try:
         from astropy.cosmology import FlatLambdaCDM
         import astropy.units as u
+        # Luminosity distance in cm.  astropy's default Tcmb0 = 0 (no radiation
+        # term), which is the usual convention for this cosmology.
         dl_cm = FlatLambdaCDM(H0=70, Om0=0.3).luminosity_distance(z).to(u.cm).value
     except Exception:
         dl_cm = np.nan
@@ -347,6 +480,8 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
                 cont_at_max=float(cc[g][np.argmax(cw[g])]),
                 cosmology="FlatLambdaCDM H0=70 Om0=0.3")
     for w0, lo, hi in windows:
+        # k is the record key ("1450", ...).  `band` selects reconstruction
+        # pixels in the window; with none, the entry is all NaN/False.
         k = "%d" % int(round(w0))
         g = np.isfinite(wi) & np.isfinite(fi)
         band = g & (wi >= lo) & (wi <= hi)
@@ -355,11 +490,15 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
                           calibrated=False, window=[lo, hi])
             continue
         f0 = float(np.nanmedian(fi[band]))
+        # "measured" means the object's own unmasked data reach the window
+        # (more than 3 pixels); otherwise f0 is the reconstruction extrapolated.
         near = (wa >= lo) & (wa <= hi) & (ma == 0) & np.isfinite(fa)
         covered = bool(near.sum() > 3)
         scale = np.nan
         near_w = near_c = np.nan
         if cw is not None:
+            # The continuum scale needs more than 3 finite pixels of the
+            # Continuum Normalisation column inside the window.
             m = (cw >= lo) & (cw <= hi) & np.isfinite(cc)
             if m.sum() > 3:
                 scale = float(np.nanmedian(cc[m]))
@@ -372,21 +511,19 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
             if g.any():
                 j = int(np.argmin(np.abs(cw[g] - w0)))
                 near_w = float(cw[g][j]); near_c = float(cc[g][j])
-        # No luminosity yet, deliberately.  coadd.rebin divides every exposure by
-        # its own continuum before combining, so the rebinned products -- and
+        # Why the scale is needed.  coadd.rebin divides every exposure by its
+        # own continuum before combining, so the rebinned products -- and
         # therefore the reconstruction fitted to them -- carry no absolute flux
         # scale: NGC 3783's f_lambda(1450) is 3.0 in fit units where the archive
-        # says 1.6e-13 erg/s/cm2/A.  Multiplying the fit units by 4 pi D_L^2 gave
-        # log L = 56.9 for a Seyfert that should be near 44.  The scale has to be
-        # recovered -- by recording the normalisation at rebin time, or by
-        # re-measuring against the archive exposures -- before this is a
-        # luminosity.  Until then report the shape-only value and say so.
+        # says 1.6e-13 erg/s/cm2/A.  (Before the co-adder recorded its
+        # normalisation, multiplying the fit units by 4 pi D_L^2 gave log L =
+        # 56.9 for a Seyfert that should be near 44.)  The scale is now the
+        # recorded Continuum Normalisation, taken above as `scale`.
         # Where the data do not reach the window there is no continuum to scale
-        # by, so no luminosity -- but the shape value and the machinery to turn
-        # it into one should survive, because GTR may decide an extrapolated
-        # L1700 or L2500 is good enough for an object like NGC 4593 whose fit
-        # looks sound out there.  Record the reddest and bluest calibrated
-        # anchors so the scale can be extrapolated later without refitting.
+        # by (scale is NaN), so f_real and logL are NaN -- but the shape value
+        # f0 and the nearest calibrated point are still recorded, because GTR
+        # may decide an extrapolated L1700 or L2500 is good enough for an
+        # object like NGC 4593 whose fit looks sound out there.
         f_real = f0 * scale if np.isfinite(scale) else np.nan
         # (1+z) IS REQUIRED HERE and was missing until 2026-10-30.
         # rebinning/coadd.py:526 writes the table as
@@ -403,6 +540,9 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
         # dex at the highest redshift, and monotonic in z, so it tilted the
         # L-z relation rather than merely offsetting it.  Found by GTR asking
         # why Figure 1 disagreed with the ledger; the figure was right.
+        # lam_l is lambda*L_lambda = nu*L_nu at rest wavelength w0, in erg/s
+        # (cm^2 * erg/s/cm2/A * A).  See the docstring: the paper's L_nu is
+        # computed elsewhere from f_lambda_cgs.
         lam_l = (4.0 * np.pi * dl_cm ** 2 * f_real * w0 * (1.0 + z)
                  if (np.isfinite(dl_cm) and np.isfinite(f_real)) else np.nan)
         out[k] = dict(f_lambda=f0, f_lambda_cgs=f_real,
@@ -417,6 +557,17 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
 
 
 def main():
+    """Parse the override, fit, check, plot, and write one iteration record.
+
+    Order: (1) build the mask set from --from-store, --base/--replot,
+    --from-proposals and --mask/--unmask, then apply --max-width, --grow-* and
+    --protect; (2) choose the spectrum tree; (3) fit via fit_with_overrides;
+    (4) choose the iteration number and tag; (5) draw the diagnostic figure,
+    computing the sub-continuum veto and the monochromatic block on the way;
+    (6) residual and redshift diagnostics; (7) assemble the record, refuse it
+    if the amplitude has collapsed, write it; (8) print a summary.
+    Returns 0; exits non-zero (writing nothing) on an amplitude collapse.
+    """
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("name", help="spectrum stem, e.g. 'NGC 3516_COMBINED'")
     ap.add_argument("--label", default=None, help="short tag for this iteration")
@@ -451,6 +602,15 @@ def main():
                          "narrow, a broad deficit is the model being wrong")
     args = ap.parse_args()
 
+    # --- (1) the override -------------------------------------------------------
+    # The five fields that fully determine a fit besides the spectrum itself:
+    #   mask_ranges / unmask_ranges  [[lo, hi], ...] rest-frame Angstrom
+    #   mask_pixels / unmask_pixels  single pixels, given by rest wavelength
+    #                                (fit_with_overrides takes the nearest pixel)
+    #   comps                        forced component set: "low", "mod",
+    #                                "high", or None for automatic choice
+    # Sources are combined in this order; --base ranges come first, then any
+    # added on the command line.  An explicit --comps beats every stored one.
     mask_ranges, unmask_ranges, comps = [], [], args.comps
     mask_pixels, unmask_pixels = [], []
     if args.from_store:
@@ -501,6 +661,9 @@ def main():
     mask_ranges += args.mask
     unmask_ranges += args.unmask
 
+    # One rebinned pixel is 1e-4 in log10(lambda), i.e. ln(10)*1e-4 in
+    # ln(lambda); times c that is 69.03 km/s.  Growing a range by n pixels
+    # multiplies its ends by exp(-/+ n*STEP).
     STEP = np.log(10) / 10000.0          # one rebinned pixel, 69.03 km/s
     if args.grow_extra or args.grow_red:
         g_lo = np.exp(-STEP * args.grow_extra)
@@ -511,6 +674,7 @@ def main():
         mask_ranges = [r for r in mask_ranges if r[1] < plo or r[0] > phi]
         print("   protected %.0f-%.0f A: removed %d mask ranges" % (plo, phi, before - len(mask_ranges)))
 
+    # --- (2) which spectrum ------------------------------------------------------
     path = WORKDIR if os.path.exists(os.path.join(WORKDIR, args.name + ".fits")) else REBIN
     # SAY WHICH SPECTRA THESE ARE.  Three trees can win here -- WORKDIR silently
     # if a matching .fits happens to sit in it, otherwise HSTICA_REBIN, otherwise
@@ -535,11 +699,19 @@ def main():
     import matplotlib.pyplot as plt
     from ica.manual_fix import ICAManualFixProcessor
 
+    # --- (3) the fit -------------------------------------------------------------
+    # res holds: z; wave_arb, flux_arb, errs_arb, mask_arb (the data as fitted:
+    # rest-frame Angstrom, normalised and morphed flux, mask non-zero where
+    # masked); wave_ica, flux_ica (the reconstruction on the component grid);
+    # civ_blue (km/s, positive = blueshift), civ_ew (rest Angstrom); f2500.
+    # The paper's luminosity is L1450 from the "monochromatic" block below, not
+    # f2500.
     proc = ICAManualFixProcessor(rebin_path=path, master_mode=True)
     res = proc.fit_with_overrides(args.name, mask_ranges=mask_ranges,
                                   mask_pixels=mask_pixels, unmask_ranges=unmask_ranges,
                                   unmask_pixels=unmask_pixels, comps_use=comps)
 
+    # --- (4) where the record goes, and its iteration number ---------------------
     from object_paths import folder_for
     d = os.path.join(ITERDIR, folder_for(args.name))
     os.makedirs(d, exist_ok=True)
@@ -562,6 +734,10 @@ def main():
         n = _n + 1
         tag = "iter%02d%s" % (n, ("_" + args.label) if args.label else "")
 
+    # --- (5) the figure (diagnostic only) -----------------------------------------
+    # The plotting below changes no recorded number, but two record entries are
+    # computed in the course of it: `sub` (civ_subcontinuum) and `mono`
+    # (monochromatic).
     proc.create_diagnostic_plot(
         res["wave_arb"], res["flux_arb"], res["errs_arb"], res["mask_arb"],
         res["wave_ica"], res["flux_ica"], args.name, res["spec_name"],
@@ -576,6 +752,9 @@ def main():
     # nothing else; trimming the spectrum instead would tidy the plot but move
     # f2500, since the far side anchors the continuum fit behind the morphing.
     def _break_gaps(ax, gap=20.0):
+        """Insert a NaN point wherever a plotted line's x jumps by more than
+        `gap` Angstrom.  Diagnostic figure only; does not affect any recorded
+        number."""
         for ln in ax.get_lines():
             x, y = ln.get_xdata(), ln.get_ydata()
             if len(x) < 3 or not np.all(np.diff(x) >= 0):
@@ -639,6 +818,8 @@ def main():
     # checked against absorption at the point it is taken from, and print both in
     # a corner.  Green where the object's own data reach the wavelength, red where
     # the reconstruction is being extrapolated there.
+    # The monochromatic block is computed here, from the same product file the
+    # fit read, and stored in the record below.
     mono = monochromatic(res, res["z"], spec_path=os.path.join(path, args.name + ".fits"))
     full_ax = None
     for ax in fig.axes:
@@ -695,8 +876,11 @@ def main():
     plt.savefig(png, dpi=100, bbox_inches="tight")
     plt.close("all")
 
+    # --- (6) diagnostics stored in the record ------------------------------------
     # How well the model tracks the data in each diagnostic window. C III] and
     # Mg II are the anchors; C IV is reported but must not be optimised on.
+    # `rs` is (data - model)/error per pixel; for each window with at least 20
+    # unmasked pixels the median and rms are recorded as the "windows" string.
     w, f, e, m = res["wave_arb"], res["flux_arb"], res["errs_arb"], np.asarray(res["mask_arb"])
     model = np.interp(w, res["wave_ica"], res["flux_ica"], left=np.nan, right=np.nan)
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -738,7 +922,10 @@ def main():
     usable = (m == 0) & np.isfinite(f) & finite_e
 
     def _anchor_ok(lo, hi):
-        """Usable pixels in a window, minus any whose error is wild for it."""
+        """Usable pixels in a window, minus any whose error is wild for it:
+        more than 100 times the window's median error.  With fewer than 10
+        usable pixels the selection is returned unfiltered.  Redshift
+        diagnostic only; no fit or measurement uses it."""
         sel = usable & (w >= lo) & (w <= hi)
         if sel.sum() < 10:
             return sel
@@ -750,6 +937,10 @@ def main():
     if sel.sum() >= 25:
         ww, ff = w[sel], f[sel]
         k = np.ones(5) / 5.0
+        # 5-pixel boxcar; the two pixels at each end (where the boxcar runs off
+        # the selection) are excluded from the peak search.  The window is
+        # 1880-1940 A and needs 25 usable pixels.  ciii_peak_dv > 0 means the
+        # smoothed data peak lies redward of 1908.73 A.
         sm = np.convolve(ff, k, mode="same")
         pk = float(ww[np.argmax(sm[2:-2]) + 2])
         zdiag["ciii_peak_dv"] = round(299792.458 * (pk - CIII) / CIII, 0)
@@ -766,6 +957,7 @@ def main():
             zdiag[lab.replace("_dv", "_snr")] = round(float(np.median(f[ok] / e[ok])), 1)
             zdiag[lab.replace("_dv", "_npx")] = int(ok.sum())
     def _zfmt(k_, v):
+        """Format one redshift-diagnostic value for the printed summary."""
         if v is None:
             return "--"
         if k_.endswith("_dv"):
@@ -774,6 +966,10 @@ def main():
     zline = "   redshift check   " + "  ".join(
         "%s=%s" % (k_, _zfmt(k_, v)) for k_, v in zdiag.items())
 
+    # --- (7) the record --------------------------------------------------------
+    # "override" is everything needed, with the product file in "spectra", to
+    # reproduce the fit exactly (replay_fits.py does this via --base).
+    # "result" holds the C IV numbers that reach the paper.
     record = {
         "name": args.name, "iteration": n, "label": args.label,
         "when_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -835,6 +1031,7 @@ def main():
 
     json.dump(record, open(os.path.join(d, "records", tag + ".json"), "w"), indent=1)
 
+    # --- (8) printed summary (nothing below changes the record) -----------------
     print("%s  %s" % (args.name, tag))
     print("   residual/sigma  " + record_windows)
     print(zline)

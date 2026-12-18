@@ -12,6 +12,9 @@ folder for the same object without having to agree on anything.
 
 An object with no queue entry -- a scratch or trial spectrum -- gets order 000
 rather than failing, so exploratory work does not need a queue row to exist.
+
+Role in the measurement: none beyond naming.  iterate_fit.py calls folder_for
+to choose where a record is written; no number depends on this file.
 """
 
 import csv
@@ -24,11 +27,20 @@ _INDEX = None
 
 
 def safe(s):
+    """`s` with every character other than letters, digits and + . - _
+    replaced by "_", for use in a folder name ("NGC 3516" -> "NGC_3516")."""
     return "".join(c if (c.isalnum() or c in "+.-_") else "_" for c in str(s))
 
 
 def _index():
-    """Map every name an object may be known by to its queue row."""
+    """Map every name an object may be known by to its queue row.
+
+    Built once from work_queue.csv and cached in _INDEX.  Each row is entered
+    under its object-level names (<name_mast_key>_COMBINED, _SPLICE, _IUE) and
+    under every spectrum stem listed in its "stems" column, both as written
+    and passed through safe().  If two rows claim the same name, the later row
+    wins.  With no work_queue.csv the map is empty.
+    """
     global _INDEX
     if _INDEX is None:
         _INDEX = {}
@@ -60,19 +72,26 @@ def _index():
 
 
 def queue_row(name):
+    """The work-queue row (a dict of strings) for `name`, or None."""
     return _index().get(name) or _index().get(safe(name))
 
 
 def order_for(name):
+    """The work-queue order number (the paper's index) for `name`; 0 if none."""
     r = queue_row(name)
     return int(r["order"]) if r else 0
 
 
 def folder_for(name):
-    """Iteration folder for a spectrum stem or <object>_COMBINED name."""
+    """Iteration folder for a spectrum stem or <object>_COMBINED name:
+    "<order, 3 digits>_<safe(name)>", e.g. "067_QSO_B1011-040_COS"."""
     return "%03d_%s" % (order_for(name), safe(name))
 
 
 def pub_name(name):
+    """The published name of the object (the queue's name_pub), else `name`.
+
+    Not called when the adopted fits are made (traced 2026-12-18 on three objects); not part of the measurement.
+    """
     r = queue_row(name)
     return r["name_pub"] if r else name

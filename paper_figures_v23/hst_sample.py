@@ -2,7 +2,8 @@
 The adopted v23 HST sample, shared by the figure scripts in this folder.
 
 load_adopted(data_dir) returns CIV_measurements_v23.csv restricted to the
-adopted sample (CIVgood_manmask 2 or 3; 349 objects), with three columns added:
+adopted sample (CIVgood_manmask 2 or 3; 349 objects when this was written, in
+November 2026 -- the count follows the table), with these columns added:
 
     logMBH, MBH_source_qual  -- from the old catalogue
                                 HST_CIV_Sulentic2007_HSLA2018_finalprops_f2500AP.csv,
@@ -15,6 +16,11 @@ adopted sample (CIVgood_manmask 2 or 3; 349 objects), with three columns added:
 
 add_logL1450(hst, data_dir) adds F1450 (from Data/HST_F1450_v23.csv, made by
 extract_f1450.py) and logLnu1450, NaN where the spectrum has no 1450 A flux.
+This is the luminosity of Section 2.8 and the only place it is computed:
+make_table1.py (Table 1), make_fig1_L1450.py (Figure 1), make_fig5a_6a.py and
+make_fig5b_6b.py (Figures 5 and 6) all call it.
+
+plot_hst and label_objects only draw; they compute nothing that is reported.
 """
 
 import os
@@ -24,13 +30,23 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 from astropy.cosmology import FlatLambdaCDM
 
+# Section 2.8's cosmology: flat Lambda-CDM, H0 = 70 km/s/Mpc, Omega_m = 0.3
+# (astropy's default Tcmb0 = 0, i.e. no radiation term).
 cosmo = FlatLambdaCDM(Om0=0.3, H0=70)
+# REVIEW NOTE: c is rounded here (2.998e18 against 2.99792458e18 A/s) and so is
+# the Mpc-to-cm factor in add_logL1450 (3.086e24 against 3.0857e24); together
+# they change log L by less than 1e-4 dex.  The C IV velocities use the exact
+# c (299792.458 km/s).
 C_ANG = 2.998e18           # speed of light in Angstrom/s
 DEREDDEN_L1450 = True   # correct log L1450 for Galactic extinction (False = undo)
 
 
 def designation_to_coord(des):
-    """'J000543.05-500654.5' -> SkyCoord."""
+    """'J000543.05-500654.5' -> SkyCoord.
+
+    IAU designation (Jhhmmss.ss+ddmmss.s) split at the declination's sign; RA
+    as h m s, Dec as d m s with the sign.  Used to cross-match by position.
+    """
     s = des[1:]
     sign = "+" if "+" in s else "-"
     ra, dec = s.split(sign)
@@ -40,6 +56,14 @@ def designation_to_coord(des):
 
 
 def load_adopted(data_dir):
+    """The adopted sample as a DataFrame (see the module docstring).
+
+    data_dir: the repository's Data/ folder.  Reads CIV_measurements_v23.csv,
+    keeps manmask 2 or 3, and adds the M_BH columns (by a 5-arcsec position
+    match to the old catalogue) and the RM-program flags (from cat_flags).
+    Used by every figure script in this folder; M_BH is not used in this paper's
+    measurements.
+    """
     hst = pd.read_csv(os.path.join(data_dir, "CIV_measurements_v23.csv"))
     hst = hst[hst["CIVgood_manmask"].isin([2, 3])].reset_index(drop=True)
 
@@ -75,19 +99,43 @@ def load_adopted(data_dir):
 
 
 def add_logL1450(hst, data_dir):
-    """log L_nu(1450 A) in erg/s/Hz, with Trevor's formula from make_fig1.py."""
+    """log L_nu(1450 A) in erg/s/Hz, with Trevor's formula from make_fig1.py.
+
+    hst: a DataFrame with row_num and z.  Merges F1450 (observed-frame f_lambda
+    at rest 1450 A, erg/s/cm2/A, from extract_f1450.py) by row_num and computes
+
+        L_nu(1450) = 4 pi D_L^2 (1+z) f_lambda lambda_r^2 / c,   lambda_r = 1450 A
+
+    (Section 2.8).  Why lambda_r^2 (1+z): the flux was measured at
+    lambda_obs = lambda_r (1+z), so the observed f_nu = f_lambda lambda_obs^2/c,
+    and the rest-frame L_nu = 4 pi D_L^2 f_nu / (1+z) = 4 pi D_L^2 f_lambda
+    lambda_r^2 (1+z) / c.  The code computes f_lambda lambda_r^2 / c first
+    (fnu1450 below -- the rest-wavelength conversion, not the observed f_nu) and
+    then multiplies by (1+z).
+
+    Then, if DEREDDEN_L1450, adds the Galactic extinction correction (dex) from
+    galactic_extinction.dlogL_1450 with E(B-V) from Data/EBV_SandF_v23.csv.
+    Returns a new DataFrame with F1450, F1450_est, logLnu1450 and (if
+    dereddened) ebv_sandf and dlogL_ext added.  Objects with no F1450 get NaN.
+    """
     # F1450: observed-frame f_lambda at rest 1450 A, erg/s/cm2/A
     f1450 = pd.read_csv(os.path.join(data_dir, "HST_F1450_v23.csv"))
     hst = hst.merge(f1450, on="row_num", how="left")
 
     z = hst["z"].values
+    # luminosity distance in cm (astropy returns Mpc)
     DLcm = cosmo.luminosity_distance(z).value * 3.086e24  # Mpc to cm
 
     # f_nu = f_lambda * lambda^2 / c, then L_nu = 4 pi D_L^2 f_nu (1+z)
+    # f_lambda * lambda_r / (c / lambda_r) = f_lambda * lambda_r^2 / c, with
+    # lambda_r = 1450 A and c in A/s: erg/s/cm2/A * A^2 / (A/s) = erg/s/cm2/Hz
     fnu1450 = hst["F1450"].values * 1450. / (C_ANG / 1450.)
+    # log10 of 4 pi * f * D_L^2 * (1+z): erg/s/Hz
     hst["logLnu1450"] = (np.log10(4. * np.pi) + np.log10(fnu1450) +
                          2 * np.log10(DLcm) + np.log10(1. + z))
 
+    # REVIEW NOTE: Section 2.8 does not describe this correction; see
+    # galactic_extinction.py.
     # Galactic extinction (GTR, 2026-11-19): add 0.4 A_lambda at the observed
     # wavelength 1450(1+z) A, with E(B-V) from Schlafly & Finkbeiner (2011) and
     # the Fitzpatrick (1999) R_V = 3.1 curve -- see galactic_extinction.py.

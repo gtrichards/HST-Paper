@@ -15,6 +15,13 @@ checked against.  Override the choice for a whole session with
 
 so that the working tree can be changed, or reverted to MASTER, in one place.
 Scripts that take an explicit path on the command line still win over both.
+
+Role in the measurement: this file chooses WHICH spectra are fitted (REBIN),
+where records are written (ITERDIR) and which ledger is read (DECISIONS); it
+computes nothing.  replay_fits.py sets HSTICA_REBIN to the chosen-visit tree
+(pipeline_output/chosen_visit/rebin) and HSTICA_ITERDIR to its fits/ folder,
+so replays of the adopted fits read that tree, not the V23 default below
+(open_fitter.sh likewise pins the tree for the interactive fitter).
 """
 
 import os
@@ -33,6 +40,7 @@ V23 = "/Users/gtr/Work/projects/hstica/finalrun/data_v23/RebinnedSpec_v23"
 
 DEFAULT = V23
 
+#: The tree in use: HSTICA_REBIN if set in the environment, else DEFAULT.
 REBIN = os.environ.get("HSTICA_REBIN", DEFAULT)
 
 #: True when the directory in use is not the default one.
@@ -40,7 +48,10 @@ IS_OVERRIDDEN = REBIN != DEFAULT
 
 
 def describe():
-    """One line naming the directory in use, for a run's log header."""
+    """One line naming the directory in use, for a run's log header.
+
+    Printed by iterate_fit.py so that every run states which spectra it read.
+    """
     if IS_OVERRIDDEN:
         tag = "   (HSTICA_REBIN override)"
     elif REBIN == V23:

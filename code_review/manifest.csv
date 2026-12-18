@@ -1,0 +1,36 @@
+packet,file,paper_section,status,note
+A,ica/run_ica.py,2.6-2.7,ready,ICA fit; NAL masking; C IV continuum; EW; blueshift. Functions marked not-called in traced_functions.csv need no review
+A,ica/fit_composites.py,2.6,ready,the three Rankine+20 component sets
+A,ica/grid_align.py,2.6,ready,interpolation onto the component grid
+A,ica/spec_morph.py,2.6,ready,continuum reshaping (morph) before the fit
+A,ica/manual_fix.py,2.6,ready,fit_with_overrides: the single numerical path (GUI; batch; iterate_fit)
+A,ica/manual_fix_store.py,2.5-2.6,ready,loads the stored hand masks and ica/redshift_overrides.csv; resolve_redshift picks the redshift each fit uses
+A,rebinning/small_pix_filter.py,2.6,ready,SDSS_pixel_filter: the smoothing used in the continuum reshaping (300 pixels)
+A,finalrun/iterate_fit.py,2.6-2.8,ready,fit driver; sub-continuum veto; no-C IV guard; monochromatic flux; the JSON record
+A,finalrun/model_data_shift.py,-,ready (low priority),diagnostic only: a C III]/Mg II model-data cross-correlation flag stored in the record (redshift_check_kms); no paper number uses it
+A,finalrun/object_paths.py,-,ready,folder naming
+A,finalrun/rebin_path.py,-,ready,which spectrum directory is read
+A,paper_figures_v23/extract_f1450.py,2.8,ready,F1450 from the adopted records
+A,paper_figures_v23/hst_sample.py,2.8,ready,add_logL1450: the luminosity formula
+A,paper_figures_v23/galactic_extinction.py,2.8,ready,Galactic extinction correction to L1450
+A,paper_figures_v23/fetch_ebv.py,2.8,ready,E(B-V) values
+A,paper_figures_v23/civ_distance_ext.py,2.7,ready,C IV distance and its extension; calls Trevor's published CIV_Distance code (external)
+B,finalrun/redshift_check/apply_rules.py,2.5,after GTR reads 2.5,the redshift rules
+B,finalrun/redshift_check/narrow_fit.py,2.5,after GTR reads 2.5,[O III] doublet and [O II] fit
+B,finalrun/redshift_check/measure_hi.py,2.5,after GTR reads 2.5,H I profile detection
+B,finalrun/redshift_check/make_overrides.py,2.5,after GTR reads 2.5,writes ica/redshift_overrides.csv
+B,finalrun/final_redshift.py,2.5,after GTR reads 2.5,z_final by catalogue row
+C,pipeline/download_spectra.py,2.2,after GTR reads 2.2,MAST download
+C,pipeline/retrieve_spectra.py,2.2,after GTR reads 2.2,MAST retrieval
+C,pipeline/retrieve_sdss.py,2.2,after GTR reads 2.2,SDSS retrieval
+C,pipeline/catalog_bridge.py,2.1-2.2,after GTR reads 2.2,catalogue to MAST names
+D,rebinning/ (all),2.3-2.4,wait: still changing,reduction and co-add; last changed 2026-12-17
+D,finalrun/splice_spectra.py,2.3-2.4,wait: still changing,
+D,finalrun/exposure_decisions.py,2.3,wait: still changing,
+D,finalrun/rebuild_from_stage.py,2.4,wait: still changing,
+E,paper_figures_v23/make_table1.py,Tables,wait: after the fit review,rebuilt once at the end
+E,paper_figures_v23/make_table2.py,Tables,wait: after the fit review,
+E,paper_figures_v23/make_fig*.py,Figures,wait: after the fit review,
+E,finalrun/build_paper_table.py,Tables,wait: after the fit review,
+E,(the MAST query),2.1,wait: query to be redone,
+X,finalrun/sweeps/; finalrun/iue/; other finalrun/*.py; archive/,-,not reviewed,exploratory or diagnostic: produce no number in the paper

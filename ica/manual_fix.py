@@ -17,6 +17,33 @@ Refactored Manual ICA Fix System
 
 This module provides a systematic approach to applying manual fixes to ICA analysis
 based on configuration settings. It replaces the ad-hoc approach in Manual Object Fix.ipynb.
+
+Where it sits in the measurement (paper Sections 2.6-2.7)
+---------------------------------------------------------
+ICAManualFixProcessor.fit_with_overrides() is the one numerical path that
+produces every adopted fit: the manual-fix GUI, the batch runner and
+finalrun/iterate_fit.py all call it.  In order it:
+
+  1. setup_object(): reads one co-added spectrum (rest-frame grid, flux, errors,
+     redshift, bad-pixel mask), applies any redshift override, normalises the
+     flux to its median;
+  2. adds the hand masks (wavelength ranges and single pixels, rest frame);
+  3. run_ica.main_ICA(): continuum morph, automatic narrow-absorption masking,
+     the ICA fit with each component set, choice of set, f2500;
+  4. optionally un-masks pixels the automatic masking flagged, and refits;
+  5. get_CIV_parameters(): C IV blueshift and EW from the reconstruction
+     (run_ica.civ_measure).
+
+Mask values used throughout: 0 good; 1 bad pixel (from the co-add, or masked
+by hand); 2 narrow absorption flagged by run_ica.maskNAL (pixels 3 on each
+side included); the plotting code also draws 3 (BAL), a value the current
+fit path does not produce.  Any non-zero value excludes the pixel from the fit.
+
+Traced 2026-12-18 (three adopted fits replayed): of this module the fit uses
+__init__, setup_object, fit_with_overrides and get_CIV_parameters;
+iterate_fit's figure uses create_diagnostic_plot, plot_HST and
+plot_CIV_analysis.  The other methods are legacy (batch mode, the Sulentic
+quality folders) and are marked as such.
 """
 
 from pathlib import Path
@@ -89,6 +116,16 @@ class ICAManualFixProcessor:
             Directory to write diagnostic plots into. Defaults to the module-level
             OUTPUT_PATH ("ICA_Plots_Rebin_AP"). run_all_objects passes a separate
             directory in master mode to avoid clobbering Sulentic-run plots.
+        overrides_path : str or None
+            The GUI's manual_fix_overrides.json.  Read here, but iterate_fit.py
+            passes each fit's masks explicitly, so for the adopted fits this file
+            is not consulted.
+
+        For the adopted fits, finalrun/iterate_fit.py constructs this with
+        master_mode=True and rebin_path = the directory of co-added products.
+        The Sulentic catalog is still read (self.dat) but is not used in
+        master mode.  The redshift overrides (ica/redshift_overrides.csv) are
+        loaded here and applied in setup_object().
         """
         if catalog_file is None:
             catalog_file = str(_DATA_DIR / "HST_CIV_Sulentic2007_HSLA2018_finalprops.csv")
@@ -129,6 +166,9 @@ class ICAManualFixProcessor:
 
     def list_master_objects(self):
         """
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement.
+
         Return the list of object identifiers to process in master mode: the
         FITS filename stems ({common_name}_{inst}) of every .fits file in
         rebin_path. One entry per spectrum, so multi-instrument objects yield
@@ -159,7 +199,10 @@ class ICAManualFixProcessor:
         return stems
 
     def _ensure_output_dirs(self):
-        """Create the plot output directory and its subfolders for the active mode."""
+        """Create the plot output directory and its subfolders for the active mode.
+
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement."""
         os.makedirs(self.output_path, exist_ok=True)
         if self.master_mode:
             os.makedirs(os.path.join(self.output_path, self._MASTER_FOLDER), exist_ok=True)
@@ -169,6 +212,9 @@ class ICAManualFixProcessor:
 
     def get_folder(self, name):
         """
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement.
+
         Get the quality folder for a specific object from quality_classification.json.
         Replaces the original os.listdir scan of ICA_full/ subdirectories.
 
@@ -191,6 +237,14 @@ class ICAManualFixProcessor:
         return folder
     
     def plot_HST(self, wave, flux, mask, ax):
+        """Draw the spectrum on `ax`, coloured by mask value.  Display only.
+
+        Each run of equal mask values is drawn as one segment: magenta for 3
+        (BAL) and 1 (bad pixel), yellow for 2 (narrow absorption), black for 0
+        (unmasked).  A segment starts one pixel before its run so adjacent
+        segments join.  The final plot call draws nothing visible; it only adds
+        the "Input Bad Pixels" legend entry.
+        """
         iplot_start = 0
         #iplot_end   = 0
         mask_curr   = mask[0]
@@ -207,7 +261,8 @@ class ICAManualFixProcessor:
                     #plot badpix region
                     ax.plot(wave[iplot_start:i], flux[iplot_start:i], "-m", zorder=2)
                 else:
-                    #plot BAL region
+                    # mask 0: unmasked data (the original comment here said
+                    # "plot BAL region", which was wrong)
                     ax.plot(wave[iplot_start:i], flux[iplot_start:i], "-k", zorder=1)
 
                 mask_curr = mask[i]
@@ -217,6 +272,9 @@ class ICAManualFixProcessor:
 
     def custom_pix_filter(self, wave_orig, mask_orig, filter_wavelengths):
         """
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement.
+
         Apply custom pixel filtering based on wavelength array
         
         Parameters:
@@ -257,6 +315,22 @@ class ICAManualFixProcessor:
         --------
         wave_orig, flux_orig, z, errs_orig, mask_orig, spec_name : tuple
             Processed spectral data
+
+        In detail, for the adopted fits (master mode):
+            wave_orig : REST-frame wavelength (Angstrom), the co-add's
+                "Rest-Frame Wavelength" column, i.e. the observed grid divided
+                by 1+z; logarithmic, 69.03 km/s per pixel.  Rescaled if a
+                redshift override applies (see below).
+            flux_orig : "Coadded Flux (Arbitrary Units)" divided by its median,
+                so its median is 1.
+            z : systemic redshift (the product's "Redshift", or the override).
+            errs_orig : "Coadded Flux Errors", NOT divided by the flux median
+                (the known defect documented below).
+            mask_orig : "Bad Pixel Mask" from the co-add (non-zero = bad).
+            spec_name : the FITS stem, e.g. "QSO B1011-040_COS".
+        The morph and BAL-region branches below are keyed on old Sulentic
+        spectrum names; none of the 433 current products matches either dict
+        (checked 2026-12-18), so for the adopted fits they do nothing.
         """
         name_final = name
         if self.master_mode:
@@ -293,6 +367,14 @@ class ICAManualFixProcessor:
         # (1+z_old)/(1+z_new) reproduces exactly what the rebin would have
         # produced for the new redshift, without needing the raw data again.
         # Objects with no override are untouched (z_src == "catalog").
+        # Since 2026-12-06 the co-added products are built with the final
+        # redshift of each object (finalrun/rebuild_from_stage.py, from
+        # finalrun/redshift_check/rules_final.json).  The override file's 67
+        # entries hold the same values, written to 6 decimals, and the products
+        # were checked to agree with rules_final.json to 2e-6 (2026-12-15), so
+        # for current products this branch changes the grid by well under
+        # 1 km/s, if at all.  It remains the mechanism by which a redshift can
+        # be changed without a rebuild.
         z_new, z_src = manual_fix_store.resolve_redshift(
             name, z, overrides=self._redshift_overrides)
         if z_src != "catalog" and z_new != z:
@@ -342,10 +424,19 @@ class ICAManualFixProcessor:
         #: project, and only the strongest, coherent troughs are masked at all.
         #: A patch implementing the correction is kept out of tree; reapplying it
         #: requires re-deriving every recorded measurement.
+        #:
+        #: The figures above date from the defect's discovery.  The paper
+        #: (Section 2.6) states the resulting threshold as 3*m*sigma, m being
+        #: the flux median removed here; on the 350 adopted spectra m has median
+        #: 3.11, 16-84% range 2.37-3.73, full range 0.64-5.12
+        #: (finalrun/nal_threshold_factor.py, GTR ruling 2026-11-19).
         flux_orig /= np.nanmedian(flux_orig)
         errs_orig = spec[1].data["Coadded Flux Errors"] / np.nanmedian(flux_orig)
         
-        # Apply morphing if specified
+        # Apply morphing if specified.  Legacy: keyed on old Sulentic spectrum
+        # names, matched by no current product, so not executed for the
+        # adopted fits.  (The morph every fit does get is spec_morph.morph2,
+        # inside run_ica.main_ICA.)
         if spec_name in MorphingEdges.MorphingEdges:
             try: 
                 print(f"Applying morphing for {spec_name}: {MorphingEdges.MorphingEdges[spec_name]}")
@@ -358,9 +449,13 @@ class ICAManualFixProcessor:
                 print(f"Morphing failed for: {spec_name}, final name: {name_final}")
                 pass
         
+        # The co-add's bad-pixel mask, non-zero where a pixel is unusable.
         mask_orig = spec[1].data["Bad Pixel Mask"]
         
-        # Apply manual BAL regions if specified
+        # Apply manual BAL regions if specified.  Legacy, like the morph above:
+        # keyed on old Sulentic names, matched by no current product.  BAL
+        # troughs in the current sample are masked by hand through the
+        # mask ranges passed to fit_with_overrides.
         if spec_name in CIV_BAL_regions.BAL_regions:
             print(f"{spec_name} is in CIV_BAL_regions")
             for window in CIV_BAL_regions.BAL_regions[spec_name]:
@@ -383,6 +478,35 @@ class ICAManualFixProcessor:
         inside main_ICA; honouring an unmask therefore means re-running the
         reconstruction with those flags cleared. With nothing unmasked that whole
         branch is skipped, leaving the original single-pass behaviour untouched.
+
+        Parameters (all wavelengths REST frame, Angstrom, on the grid that
+        setup_object returns):
+            name          : FITS stem of the co-added product.
+            mask_ranges   : [[lo, hi], ...]; every pixel with lo <= wave <= hi
+                            is masked (both ends inclusive).
+            mask_pixels   : [w, ...]; the single pixel nearest each w is masked.
+            comps_use     : "low", "mod" or "high" to force one component set
+                            of Rankine+20; None, "" or "auto" lets main_ICA
+                            choose by the lowest chi^2 per degree of freedom.
+            unmask_ranges, unmask_pixels : as above, but clear the mask on
+                            pixels flagged by the automatic narrow-absorption
+                            step (and any other mask) before the refit.
+
+        Returns a dict:
+            wave_arb, flux_arb, errs_arb, mask_arb : the data as fitted --
+                rest-frame grid; flux and errors normalised and multiplied by
+                the morph coefficient (flux_arb keeps the real flux at
+                narrow-absorption pixels; the fit itself saw those pixels
+                masked); mask 0/1/2 as in the module docstring;
+            wave_ica, flux_ica : the ICA reconstruction (on the component grid),
+                in the same morphed units as flux_arb;
+            f2500 : the reconstruction at 2500 A in the co-add's flux units
+                (from main_ICA; rescaled below if pixels are unmasked).  Stored
+                in each fit record but not used in the paper, whose luminosity
+                is L1450 (finalrun/iterate_fit.py, Section 2.8);
+            civ_blue (km/s, positive = blueshift), civ_ew (Angstrom, rest
+                frame) : from get_CIV_parameters;
+            z, name, spec_name.
         """
         mask_ranges = mask_ranges or []
         mask_pixels = mask_pixels or []
@@ -394,11 +518,17 @@ class ICAManualFixProcessor:
         wave, flux, z, errs, mask, spec_name = self.setup_object(name)
         mask = np.asarray(mask, dtype=float).copy()
 
+        # The hand masks (Section 2.6: "most of the masking was done by hand"),
+        # applied on the rest-frame grid before the fit.  Value 1 = excluded.
         for lo, hi in mask_ranges:
             mask[(wave >= lo) & (wave <= hi)] = 1
         for wl in mask_pixels:
             mask[np.argmin(np.abs(wave - wl))] = 1
 
+        # comps_use None -> main_ICA fits all three component sets and keeps the
+        # one with the lowest chi^2 per degree of freedom; a named set is the
+        # "inspection shows another set reproduces the line profile better"
+        # case of Section 2.6.
         cu = None if comps_use in (None, "", "auto") else comps_use
 
         (wave_arb, flux_arb, errs_arb, mask_arb,
@@ -420,7 +550,9 @@ class ICAManualFixProcessor:
                 ica_path=None, use_priors=False, comps_use=cu)
 
             # Rescale f2500 by the original fit's real-unit factor at 2500 A
-            # (norm/morph scaling is fixed by the data, not by the fit).
+            # (norm/morph scaling is fixed by the data, not by the fit):
+            # new f2500 = new reconstruction at 2500 A * (old f2500 / old
+            # reconstruction at 2500 A).
             i0 = np.argmin(np.abs(wave_ica - 2500.))
             i2 = np.argmin(np.abs(wave_ica2 - 2500.))
             if flux_ica[i0]:
@@ -443,6 +575,9 @@ class ICAManualFixProcessor:
     def apply_manual_fix(self, name, wave_orig, mask_orig):
         """
         Apply manual fix based on configuration
+
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement.
 
         LEGACY. process_object() no longer calls this -- it resolves overrides
         through ica.manual_fix_store (which covers MANUAL_FIX_CONFIG *and* the
@@ -518,8 +653,13 @@ class ICAManualFixProcessor:
         """
         # One measurement, shared with run_ica.get_CIV: power-law continuum through
         # the 1445-1465 / 1700-1705 A medians (Rankine+20 sec 6.1), clamped
-        # cumulative EW over 1500-1600 A, blueshift from the pixel whose span
-        # contains the half-flux point.  See run_ica.civ_measure for the history.
+        # cumulative EW over 1500-1600 A, blueshift at the half-flux point,
+        # found by linear interpolation within the pixel whose span contains
+        # it (Section 2.7).  See run_ica.civ_measure for the history.
+        # Only the reconstruction (wave_r, flux_r) is measured; `wave`, `flux`
+        # and `name` are accepted but not used.  If the continuum cannot be
+        # formed, civ_measure returns the sentinel blueshift 9574.1 km/s with
+        # EW 0 (see there).
         CIV_blue, CIV_EW, _, _, _ = run_ICA_r20_components.civ_measure(
             np.asarray(wave_r, float), np.asarray(flux_r, float), EW_region, cont_region)
         return CIV_blue, CIV_EW
@@ -529,6 +669,10 @@ class ICAManualFixProcessor:
                               wave_ica, flux_ica, name, spec_name, CIV_blue, CIV_EW, show=False, save=False):
         """
         Create diagnostic plots for the ICA fit
+
+        Display only: draws the figure finalrun/iterate_fit.py saves beside
+        each fit record (full spectrum, the C IV region, its errors, and the
+        C IV measurement panel).  Nothing here feeds back into the numbers.
         """
         c4mask = wave_arb > 1400
         # Scale the panels from the object, not from blocks of garbage. Some
@@ -624,6 +768,12 @@ class ICAManualFixProcessor:
                         EW_region=[1500,1600], cont_region=[[1445,1465],[1700,1705]]):
         """
         Plot CIV analysis on given axis
+
+        Display only.  Re-runs run_ica.civ_measure on the reconstruction to get
+        the continuum and the half-flux pixel for drawing.  The dashed blue line
+        is drawn at the CENTRE of the half-flux pixel, while its label is the
+        interpolated blueshift passed in as CIV_blue, so the line can sit up to
+        half a pixel (35 km/s) from the labelled value.
         """
         # ylow, yup = max(0, np.percentile(flux_r, 1) - np.nanmedian(flux_r)/5), \
                     # np.percentile(flux_r, 99) + np.nanmedian(flux_r)
@@ -662,6 +812,11 @@ class ICAManualFixProcessor:
 
     def process_object(self, name, plot=False, save_plot=False):
         """
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement.
+        (Batch path: resolves the override from the GUI's JSON or
+        MANUAL_FIX_CONFIG, then calls fit_with_overrides like iterate_fit.)
+
         Process a single object with manual fixes
         
         Parameters:
@@ -731,6 +886,9 @@ class ICAManualFixProcessor:
     def batch_process(self, object_list=None, output_file="manual_fix_results.csv", 
                      plot=False, save_plots=False):
         """
+        Not called when the adopted fits are made (traced 2026-12-18 on three
+        objects); not part of the measurement.
+
         Process multiple objects and save results
         
         Parameters:
