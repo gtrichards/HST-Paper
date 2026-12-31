@@ -1,0 +1,114 @@
+row_num,index,name,z,instrument,reason,ledger_codes
+10,462,LBQS 0019-0145B,1.042727,STIS,C IV only partly covered,no_civ_red_coverage
+48,355,PB 6739,0.512495,COS,No usable C IV data,no_civ_data
+51,227,2MASS J02201457-0728591,0.213772,COS,Signal too low,low_snr;civ_red_half_not_covered
+53,50,Mrk 1179,0.037599,COS,Signal too low,low_snr;civ_unphysical
+56,458,QSO B0250+0055,1.032386,STIS,C IV only partly covered,no_civ_red_coverage
+60,20,3C 84,0.017500,COS/FOS,No acceptable reconstruction,civ_unphysical
+65,6,NGC1566-NUC,0.005100,FOS,No acceptable reconstruction,fit_unstable;no_admissible_reconstruction
+71,167,IRAS04416+1215,0.090306,COS,Signal too low,low_snr;fit_unstable;red_edge_collapse
+80,21,MKN 6,0.018800,LWR/SWP,No usable C IV data,iue_only;iue_negative_1450_anchor
+83,388,ICRF J074110.7+311200,0.631956,FOS/STIS,No broad C IV line detected,no_civ_at_line;no_continuum_anchor
+90,240,[VV2006] J075620.1+304535,0.235705,COS,No usable C IV data,no_civ_data
+92,210,2MASS J08013157+3544362,0.178900,COS,No usable C IV data,no_civ_data
+93,265,2MASS J08042265+1926386,0.278668,COS,No usable C IV data,no_civ_data
+95,423,3C 196,0.870799,FOS/STIS,C IV only partly covered,civ_blue_half_not_covered_and_no_signal
+100,204,OJ 49,0.173800,LWR/SWP,Blazar; no C IV emission,iue_only;iue_blazar_no_civ
+101,252,J0833+1005-OFFNUCLEUS,0.254504,COS,No usable C IV data,no_civ_data
+104,221,2MASS J08355346+0553171,0.205077,COS,C IV only partly covered,civ_core_unobserved
+110,76,Ton 951,0.064000,COS/FOS/STIS,C IV only partly covered,insufficient_coverage
+113,275,2MASS J08525922+0313207,0.300125,COS,No acceptable reconstruction,civ_in_red_edge_collapse
+117,467,LB 9388,1.072073,COS,Signal too low,no_signal_civ
+118,392,3C216-0,0.669915,FOS,No broad C IV line detected,civ_not_detected;low_snr
+120,326,QSO J0910+1014,0.463315,COS,No usable C IV data,no_civ_data
+121,403,QSO J0914+2823,0.735609,COS,No usable C IV data,no_civ_coverage
+124,190,2MASSI-J091848.6+211717,0.149494,STIS,No broad C IV line detected,no_civ_detection
+127,239,2MASS J09215939+4509126,0.234940,COS,No broad C IV line detected,civ_not_detected
+128,269,2MASS J09224506+3032585,0.287207,COS,No usable C IV data,no_civ_data
+133,208,LEDA 3095876,0.177270,COS,No usable C IV data,no_civ_data
+135,234,QSO J0936+5331,0.227638,COS/STIS,No usable C IV data,no_civ_data
+136,63,PG 0934+0119,0.050300,SWP,No broad C IV line detected,iue_only;iue_belr_marginal_3.5sigma
+137,214,2MASS J09392289+3709438,0.186237,COS,No acceptable reconstruction,reconstruction_subcontinuum
+138,374,QSO J0943+0531,0.566087,COS,No acceptable reconstruction,no_continuum_anchor;civ_unphysical
+139,231,2MASS J09460395+0139235,0.219689,COS/STIS,No usable C IV data,no_civ_data
+141,165,3C 227,0.086200,LWR/SWP,No usable C IV data,iue_only;iue_negative_1450_anchor
+143,228,2MASS J09503674+5128382,0.214339,COS,No usable C IV data,no_civ_data
+155,373,2MASS J10051419+5302398,0.562412,COS,No usable C IV data,no_civ_data
+156,109,LEDA 82580,0.154000,COS,Signal too low,low_snr;insufficient_coverage
+158,244,4C 13.41,0.240461,COS/STIS,C IV or its continuum absorbed,civ_blue_half_absorbed;fit_unstable
+160,319,QSO J1009+0713,0.456310,COS,No usable C IV data,no_civ_coverage
+163,247,2MASS J10115298+5442063,0.246194,COS,No usable C IV data,no_civ_data
+165,417,QSO J1016+4706,0.822616,COS,C IV only partly covered,civ_truncated_and_line_absent
+167,220,2MASS J10215235+4645158,0.204390,COS,C IV only partly covered,insufficient_coverage;fit_unstable
+171,376,QSO J1028+4500,0.584208,COS,No usable C IV data,no_civ_data
+172,338,[VV98] J102847.0+391758,0.472509,COS,No usable C IV data,no_civ_data
+178,447,[VV2006] J104839.4+442820,0.999041,COS,Signal too low,civ_snr_0.37_model_below_half_continuum
+184,310,4C 10.30,0.422600,LWP,No broad C IV line detected,no_civ_data;iue_no_belr_snr_0.03
+186,353,Ton 1329,0.509932,COS,No usable C IV data,no_civ_coverage
+193,389,QSO J1112+3539,0.636006,COS,No usable C IV data,no_civ_coverage
+198,272,2MASS J11190530+5925140,0.289849,COS,No usable C IV data,no_civ_data
+200,300,2MASS J11191611+1101069,0.393868,COS,Signal too low,no_civ_signal
+202,194,SDSSJ112114.22+032546.7,0.152138,COS,No acceptable reconstruction,reconstruction_subcontinuum
+205,448,[VV2006] J112317.5+051804,1.001492,COS,No acceptable reconstruction,no_admissible_reconstruction
+208,421,SBSG 1123+594A,0.854019,COS/FOS/STIS,No usable C IV data,no_civ_data
+210,295,LB 10203,0.379477,COS/FOS,No usable C IV data,no_civ_data
+212,294,Q1130+6026,0.374145,COS,No usable C IV data,no_civ_data
+213,213,RX J1131.6+1557,0.182959,COS,C IV only partly covered,insufficient_coverage
+225,435,2MASS J11493175+2230285,0.962124,COS,C IV only partly covered,15_usable_civ_px_shredded_coverage
+228,179,LEDA 3096080,0.129122,COS,Signal too low,low_snr_fit_not_trusted
+230,331,QSO J1154+0134,0.469437,COS,No usable C IV data,no_civ_data
+232,255,2MASS J11575874-0022208,0.260172,COS,No acceptable reconstruction,civ_in_red_edge_collapse
+241,264,2MASS J12140133+4048233,0.276952,COS,No usable C IV data,no_civ_data
+243,160,WAS 49,0.063300,SWP,Signal too low,iue_only;iue_no_signal_snr_0.28
+249,315,87GB 121807.5+173455,0.443312,COS,No usable C IV data,no_civ_coverage
+250,270,2MASS J12210891+4228388,0.288162,COS,No usable C IV data,no_civ_data
+253,367,LBQS 1222+1640,0.549311,COS,No usable C IV data,no_civ_data
+262,335,LBQS 1230-0015,0.471640,COS,No usable C IV data,no_civ_coverage
+267,377,QSO J1241+5721,0.584523,COS,No usable C IV data,no_civ_coverage
+268,58,IRASF12397+3333,0.043513,COS,No usable C IV data,no_civ_data
+269,263,2MASS J12465925+3126196,0.276704,COS,No usable C IV data,no_civ_data
+277,470,2MASS J12554763+4012302,1.087057,COS,Signal too low,no_signal_civ
+279,456,PG1254+047,1.028874,FOS,No acceptable reconstruction,model_at_half_the_data_level
+282,266,2MASS J13042289+2055107,0.282285,COS,No usable C IV data,no_civ_data
+288,445,PKS 1308+326,0.994600,LWP/LWR/SWP,No broad C IV line detected,iue_only;iue_no_belr_0.3sigma
+293,268,PB 3493,0.283880,COS,No usable C IV data,no_civ_data
+303,444,SDSS J132921.75+144431.2,0.982569,COS,Signal too low,civ_snr_0.28_no_independent_check
+304,307,2MASS J13304515+2813216,0.417197,COS,No usable C IV data,no_civ_data
+306,8,MCG-6-30-15,0.007500,LWP/LWR/SWP,No broad C IV line detected,iue_only;iue_continuum_not_detected
+309,4,NGC 5273,0.003600,LWP/SWP,No acceptable reconstruction,iue_only;iue_reconstruction_fails_all_sets
+314,171,6C 134441+623604,0.116431,COS/STIS,No usable C IV data,no_civ_data
+318,16,IC 4329A,0.016000,LWR/SWP,Signal too low,iue_only;iue_civ_noise_dominated
+326,473,PB 1154,1.125773,COS,C IV only partly covered,no_civ_red_coverage
+330,279,IR1402+43,0.323660,FOS,C IV or its continuum absorbed,continuum_anchor_absorbed
+334,163,OQ208,0.076412,FOS,No acceptable reconstruction,civ_unphysical;low_snr;fit_unstable
+335,361,RM305,0.526865,STIS,Signal too low,low_snr;fit_unstable
+347,245,RM840,0.243919,STIS,No acceptable reconstruction,no_continuum_anchor
+349,363,RM694,0.532434,STIS,Signal too low,low_snr;civ_unphysical
+352,242,RM790,0.237517,STIS,Signal too low,signal_too_low
+358,366,RM301,0.548371,STIS,Signal too low,low_snr;civ_unphysical
+364,248,RM772,0.249158,STIS,No acceptable reconstruction,no_continuum_anchor
+365,469,QSO J1422-0001,1.081328,COS,Signal too low,no_signal_civ
+370,382,[VV2006] J142927.3+523849,0.594981,COS,C IV or its continuum absorbed,lobal;no_continuum_anchor
+372,284,2MASS J14314604+0301444,0.340506,COS,No usable C IV data,no_civ_data
+373,318,SDSS J143443.68+200524.4,0.456166,COS,No usable C IV data,no_civ_coverage
+374,313,QSO J1435+3604,0.429476,COS,No usable C IV data,no_civ_coverage
+376,410,7C 143544.20+505906.00,0.782917,COS,C IV only partly covered,civ_blue_half_not_covered
+384,471,2MASS J14550246+0850022,1.106804,COS,Signal too low,no_signal_civ
+393,250,Q 1525+227,0.253900,LWR/SWP,C IV only partly covered,iue_only;iue_coverage_ends_1578
+396,298,QSO J1536+0441,0.388957,COS,No broad C IV line detected,no_civ_at_line
+398,454,QSO J1537+3358,1.022797,STIS,C IV only partly covered,civ_red_half_not_covered
+400,309,2MASS J15434073+1128015,0.421661,COS,No broad C IV line detected,no_civ_at_line
+404,349,QSO J1550+4001,0.497388,COS,No usable C IV data,no_civ_data
+409,262,SDSSJ1602+1410,0.276633,COS,No usable C IV data,no_civ_data
+413,236,2MASS J16171142+0638333,0.229192,COS,Signal too low,bad_data
+415,334,QSO J1619+3342,0.471422,COS/STIS,No usable C IV data,no_civ_data
+420,429,QSO 1629+372,0.925400,LWP,No broad C IV line detected,iue_only;iue_no_civ_emission
+421,135,1628.5+3808,1.472544,FOS,No usable C IV data,no_civ_data
+424,188,1635+119,0.147400,SWP,Signal too low,iue_only;iue_no_signal
+426,202,2MASSI-J165939.7+183436,0.170795,STIS,No broad C IV line detected,civ_not_detected
+431,211,2MASS J17144850+3327383,0.180465,COS/STIS,No acceptable reconstruction,red_edge_collapse_no_anchor
+434,267,2MASS J17185029+3042017,0.282339,COS,No usable C IV data,no_civ_data
+435,27,ICRF J171914.4+485849,0.024167,FOS/STIS,Signal too low,low_snr;fit_unstable
+438,65,ICRF J183503.3+324146,0.057870,STIS,No acceptable reconstruction,no_civ_data;iue_components_misplace_siiv
+456,274,FBQS J2226-0901,0.298622,COS,No usable C IV data,no_civ_data
+469,460,QSO J2334+0052,1.038464,STIS,C IV only partly covered,no_civ_red_coverage
