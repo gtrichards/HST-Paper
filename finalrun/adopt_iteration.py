@@ -101,6 +101,15 @@ def main():
     if a.index is None or a.iter is None:
         ap.error("INDEX and ITER are required")
     folders = glob.glob(os.path.join(FITS, "%03d_*" % a.index))
+    if len(folders) > 1:
+        # An index can have a second folder left from an earlier choice of
+        # visit (018, 046, 054, 090).  The object's fits are in the one that
+        # holds its adopted record.
+        held = [f for f in folders
+                if glob.glob(os.path.join(f, "records", "BEST_*.json"))
+                or glob.glob(os.path.join(f, "records", "REJECT_ALL_*.json"))]
+        if len(held) == 1:
+            folders = held
     if len(folders) != 1:
         raise SystemExit("index %03d: expected one folder, found %s" % (a.index, folders))
     d = folders[0]

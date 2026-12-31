@@ -83,7 +83,9 @@ def main():
         best = None
         for tree, fits_dir, rebin in TREES:
             d = glob.glob(os.path.join(fits_dir, "%s_*" % i))
-            best = d and sorted(glob.glob(os.path.join(d[0], "records", "BEST_*.json")))
+            # an index can have a second folder left from an earlier choice of
+            # visit (018, 046, 054, 090); look for the adopted record in all of them
+            best = sorted(b for f in d for b in glob.glob(os.path.join(f, "records", "BEST_*.json")))
             if best:
                 break
         if not best:
