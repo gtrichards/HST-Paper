@@ -414,8 +414,21 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
     Output, stored in the record as "monochromatic", one entry per window
     ("1450", "1700", "2500"):
       f_lambda         median of the reconstruction over the window, in the
-                       product's stored flux units (checked 2026-12-18 on index
-                       067: 3.09, against the data's median of 3.19 there)
+                       product's stored flux units: the fit-unit median times
+                       product_over_fit (below)
+      f_lambda_fit     the same median in FIT units, as the reconstruction is
+                       returned
+      product_over_fit median over the window of (product flux) / (flux as
+                       fitted), on the pixels the two share.  The fit
+                       normalises the spectrum and multiplies it by a morph
+                       coefficient (run_ica.main_ICA), so the reconstruction
+                       is in fit units, while Continuum Normalisation converts
+                       PRODUCT units to erg/s/cm2/A.  For most objects the two
+                       units agree to 0.02 dex; where they do not, the
+                       luminosity was too high by the difference until
+                       2026-12-31 (up to 0.31 dex at z > 0.5; checked against
+                       the archive flux on indices 464, 408, 154, with 233 as
+                       an unaffected control)
       continuum_scale  median of the product's Continuum Normalisation over the
                        window, erg/s/cm2/A: what the archive flux was divided by
       f_lambda_cgs     f_lambda * continuum_scale: OBSERVED-frame f_lambda in
@@ -435,8 +448,9 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
     Note that f_lambda_cgs is a product of two medians over the window, not the
     median of the product; the paper's wording ("the median of the
     reconstruction ... multiplied by the stored continuum") describes this.
-    This function takes flux_ica as returned, without dividing out any morph;
-    the paper's Section 2.8 carries an open CHECK on that point.
+    Until 2026-12-31 this function took flux_ica as returned, in fit units, and
+    multiplied it by the product's continuum scale; product_over_fit now puts
+    the reconstruction in product units first.
     """
     out = {}
     # wi, fi: the reconstruction; wa, fa, ma: the data as fitted, and its mask
@@ -449,7 +463,7 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
     # co-adder records beside it (in erg/s/cm2/A, on the same rest-frame
     # wavelength grid).  Without it there is no luminosity, only a shape.  Any
     # failure to read it leaves cw = cc = None and every logL NaN.
-    cw = cc = None
+    cw = cc = cf = None
     if spec_path and os.path.exists(spec_path):
         try:
             from astropy.io import fits as _f
@@ -458,8 +472,9 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
                 if "Continuum Normalisation" in getattr(_t, "names", []):
                     cw = np.asarray(_t["Rest-frame Wavelength"], float)
                     cc = np.asarray(_t["Continuum Normalisation"], float)
+                    cf = np.asarray(_t["Coadded Flux (Arbitrary Units)"], float)
         except Exception:
-            cw = cc = None
+            cw = cc = cf = None
     try:
         from astropy.cosmology import FlatLambdaCDM
         import astropy.units as u
@@ -524,7 +539,18 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
         # f0 and the nearest calibrated point are still recorded, because GTR
         # may decide an extrapolated L1700 or L2500 is good enough for an
         # object like NGC 4593 whose fit looks sound out there.
-        f_real = f0 * scale if np.isfinite(scale) else np.nan
+        # FIT UNITS -> PRODUCT UNITS (2026-12-31).  f0 is in fit units; `scale`
+        # converts product units.  The ratio of the two is measured on the data
+        # themselves: product flux over flux-as-fitted, pixel by pixel, in this
+        # window.  Masked pixels are used too -- the ratio is a property of the
+        # scaling, not of the fit, and flux_arb keeps the real flux there.
+        units = np.nan
+        if cw is not None and cf is not None:
+            pf = np.interp(wa, cw, np.where(np.isfinite(cf), cf, np.nan), left=np.nan, right=np.nan)
+            kk = (wa >= lo) & (wa <= hi) & np.isfinite(fa) & np.isfinite(pf) & (fa > 0) & (pf > 0)
+            if kk.sum() > 3:
+                units = float(np.nanmedian(pf[kk] / fa[kk]))
+        f_real = f0 * units * scale if (np.isfinite(scale) and np.isfinite(units)) else np.nan
         # (1+z) IS REQUIRED HERE and was missing until 2026-10-30.
         # rebinning/coadd.py:526 writes the table as
         #     Table([final_wave/(1+z), final_flux, ...])
@@ -545,7 +571,8 @@ def monochromatic(res, z, spec_path=None, windows=LUM_WINDOWS):
         # computed elsewhere from f_lambda_cgs.
         lam_l = (4.0 * np.pi * dl_cm ** 2 * f_real * w0 * (1.0 + z)
                  if (np.isfinite(dl_cm) and np.isfinite(f_real)) else np.nan)
-        out[k] = dict(f_lambda=f0, f_lambda_cgs=f_real,
+        out[k] = dict(f_lambda=(f0 * units if np.isfinite(units) else np.nan), f_lambda_fit=f0,
+                      product_over_fit=(units if np.isfinite(units) else np.nan), f_lambda_cgs=f_real,
                       logL=(float(np.log10(lam_l)) if (np.isfinite(lam_l) and lam_l > 0)
                             else np.nan),
                       measured=covered, covered=covered,
