@@ -1,29 +1,23 @@
 """
-Table 1 (v23): the master sample, one row per object in the v22 spine (474).
+Table 1 (v23): the measured sample, one row per measured object.
 
-Rebuilds table1_master_sample_v22.tex (made by HST_SDSS_Master_Pipeline_v22.ipynb,
-Cell 14) from CIV_measurements_v23.csv.  Rows, numbering (# = RA order, the
-v22 row_num), designations, instruments and the SDSS / Sul / Flags columns
-are unchanged.  What changed:
-  * common names: the three overrides in final/name_overrides.csv
-    (I Zw 1, PG 0804+761, PG 1211+143);
-  * z: the redshift actually used in the fits (v23 table).  This equals the
-    master catalogue's best_z except for the 20 objects revised during the
-    pass (ica/redshift_overrides.csv) and 4th-decimal rounding;
-  * the z superscript now names the source actually used (see footnote a);
-  * new column Q = CIVgood_manmask (temporary: the final table will drop Q=0).
+Built from Data/CIV_measurements_v23.csv.  Numbering (# = RA order, the v22
+row_num), designations, instruments and the SDSS / Flags columns come from
+the v22 catalogue.
 
-MERGED WITH TABLE 2 (GTR, 2026-10-30).  Table 2 was a one-column
-deluxetable declaring seven columns, so it overlapped itself on the page.
-Rather than widen it, its four measurement columns -- Spec., Blueshift, EW
-and D_CIV -- now sit in this table, and the whole thing is rotated to
-landscape.  make_table2.py is left working, so the split version can be
-restored by reverting this file and re-adding \input{table2_civ_v23}.
+ROWS (GTR, 2026-12-31): the measured objects only (grade 2 or 3, 361 at the
+time of writing).  The objects with spectra but no measurement are listed in
+Tables/table_excluded_v23.tex (finalrun/build_excluded_table.py).
 
-Rows stay at 474, one per object in the spine, so the 125 objects with no
-measurement (Q=0: 103, Q=1: 22) carry blank measurement columns.  That is
-the point of a master table: it shows what was looked at, not only what
-was measured.
+z: the redshift used in the fits, which is asserted equal to the redshift
+rules' z_final (finalrun/redshift_check/rules_final.json) for every row.
+Its superscript names where the value comes from (footnote a): the catalogue
+source, or, for an object whose redshift a rule changed, the rule (O, H, P,
+G; see RULE_CODE).
+
+MERGED WITH TABLE 2 (GTR, 2026-10-30): the measurement columns -- Blueshift,
+EW, D_CIV, log L -- sit in this table, which is rotated to landscape.
+make_table2.py is left working, so the split version can be restored.
 
 Usage:   PYTHONPATH=~/Work/git python make_table1.py
 Output:  Tables/table1_master_sample_v23.tex
@@ -31,6 +25,7 @@ Output:  Tables/table1_master_sample_v23.tex
                                                literature source string for z)
 """
 
+import json
 import os
 import re
 import sys
@@ -45,6 +40,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "Data")
 OUT_DIR = os.path.join(HERE, "..", "Tables")
 OVERRIDES = os.path.join(HERE, "..", "ica", "redshift_overrides.csv")
+#: The redshift rules' output (Section 2.5): one entry per object with a
+#: final redshift, keyed by row_num ("row"), with the catalogue value z_cat,
+#: the adopted z_final, the rule that set it and, for catalogue values, the
+#: catalogue it came from (catsrc).
+RULES = os.path.join(HERE, "..", "finalrun", "redshift_check", "rules_final.json")
+
+#: Superscript for an object whose redshift was CHANGED by a rule (z_final
+#: differs from the catalogue value z_cat), keyed by the start of the rule
+#: text in rules_final.json.  GTR, 2026-12-31: flag the changed objects by
+#: the rule that set them, not every object that has an override entry.
+RULE_CODE = [("1 narrow lines", "O"),     # [O III] 5007 core
+             ("1c ", "H"),                # Balmer-line peak
+             ("1b ", "P"),                # lower bound: lowest line peak
+             ("2 host gas", "G")]         # host-galaxy gas (H I, far-IR)
+#: Superscript for a catalogue value restored by the redshift review (an
+#: override entry whose value equals z_cat), by the catalogue the review
+#: names.  "W" is Wu & Shen, which carries no superscript.
+CATSRC_CODE = {"W": "", "S": "S", "N": "N", "B": "B", "K": "K", "L": "L",
+               "BASS": "X"}
 
 #: Trevor McCaffrey's C IV distance, as used in make_table2.py and Fig 6a.
 CIVDIST_DIR = os.path.expanduser("~/Work/git/CIV_Distance/")
@@ -64,8 +78,9 @@ def norm(name):
 #: Zheng et al. (2019, arXiv:1710.10703) supplied 16 objects in the legacy
 #: compilation, but it is a Milky Way absorption-line study whose target table
 #: copies catalogue redshifts -- not a redshift source (GTR, 2026-11-30).  Those
-#: objects now carry an override (code O) or, where the value equals NED's
-#: preferred redshift, are attributed to NED (code N).  The rest are listed
+#: objects are attributed to the catalogue the redshift review names (see
+#: final_code in main) or, where the value equals NED's preferred redshift,
+#: to NED (code N).  The rest are listed
 #: object by object under L.
 ZHENG = "https://arxiv.org/pdf/1710.10703.pdf"
 LIT_CITE = {
@@ -81,9 +96,14 @@ LIT_CITE = {
 
 
 def z_code(row):
-    """Superscript code for the source of the redshift used (footnote a)."""
+    """Superscript code for the master-catalogue source of the redshift.
+
+    Objects with an override entry get the placeholder "O" here; final_code
+    in main() replaces it by the rule or the catalogue the redshift review
+    names.
+    """
     if row["z_revised"]:
-        return "O"                       # revised during the pass
+        return "O"                       # placeholder, resolved in final_code
     src = row["z_source"]
     if src == "W":
         return ""                        # Wu & Shen (2022): no superscript
@@ -124,6 +144,30 @@ def main():
     assert np.allclose(t.loc[other, "z"], t.loc[other, "best_z"], atol=5e-5)
 
     t["z_code"] = t.apply(z_code, axis=1)
+
+    # Final redshift flags (2026-12-31).  z_code above names the source in the
+    # master catalogue; the redshift review (Section 2.5) then (a) changed 49
+    # redshifts by rule and (b) restored a few catalogue values at full
+    # precision from a named catalogue.  (a) get the rule's letter; (b) get
+    # the letter of the catalogue the review names; every other object keeps
+    # its master-catalogue source.  The old blanket "O = revised" is gone.
+    rules = {int(x["row"]): x for x in json.load(open(RULES))}
+
+    def final_code(r):
+        x = rules.get(int(r["row_num"]))
+        if x is None:
+            return r["z_code"]
+        if abs(x["z_final"] - x["z_cat"]) > 1e-6:          # (a) changed by a rule
+            for start, code in RULE_CODE:
+                if x["rule"].startswith(start):
+                    return code
+            raise ValueError("no superscript for rule %r" % x["rule"])
+        if r["z_revised"] and x.get("catsrc") in CATSRC_CODE:   # (b) restored
+            return CATSRC_CODE[x["catsrc"]]
+        # an override with no catalogue named cannot be attributed: stop
+        assert not r["z_revised"], "row %d: override without catsrc" % r["row_num"]
+        return r["z_code"]
+    t["z_code"] = t.apply(final_code, axis=1)
     t["z_src_text"] = np.where(t["z_code"].isin(["L"]), t["z_src_legacy"], "")
     lit = t[t["z_code"] == "L"].sort_values("row_num")
     lit_note = "; ".join("\\#%d %s" % (r["row_num"], LIT_CITE[str(r["z_src_legacy"])])
@@ -134,7 +178,7 @@ def main():
     data = np.array([t.loc[meas, "CIV_blue"].values,
                      np.log10(t.loc[meas, "CIV_EW"].values)]).T
     # D_CIV from civ_distance_ext: Trevor's curve, extended past its high-EW
-    # end when EXTEND_CURVE is True (16 objects get D < 0 instead of all 0).
+    # end when EXTEND_CURVE is True (objects beyond the end get D < 0).
     # CIV_dist_trevor keeps Trevor's unextended value for comparison.
     t["CIV_dist"] = np.nan
     t.loc[meas, "CIV_dist"] = civ_distance(data[:, 0], data[:, 1])
@@ -231,6 +275,23 @@ def main():
             print("   row %-4s %-28s instrument=%-14s adopted=%s"
                   % (r["row_num"], str(r["common_name"])[:28], r["instrument"],
                      r["spectrum"]))
+
+    # ---- only the measured objects (GTR, 2026-12-31) ----
+    # The 113 objects without a measurement are listed in their own table
+    # (Tables/table_excluded_v23.tex, made by finalrun/build_excluded_table.py),
+    # so Table 1 now holds the measured objects only.
+    t = t[t["CIVgood_manmask"].isin([2, 3])].copy()
+    # every measured object's table redshift is the redshift rules' z_final
+    zf = t["row_num"].map(lambda k: rules[int(k)]["z_final"])
+    assert np.allclose(t["z"], zf, atol=1e-6), "table z differs from rules_final"
+    # counts quoted in the footnotes, from the table itself
+    def _letters(r):
+        return set(LETTER.get(x, x) for x in str(r["instrument"]).split("/")) | \
+            ({"I"} if int(r["row_num"]) in IUE_UNLISTED else set())
+    n_multi = int(t.apply(lambda r: len(_letters(r)) > 1, axis=1).sum())
+    n_iue = int((t["spectrum"] == "IUE").sum())
+    n_neg = int((t["CIV_dist"] < 0).sum())
+    n_est = int(t["L_est"].sum())
 
     # ---- LaTeX ----
     def fmt_int(v):
@@ -364,7 +425,7 @@ def main():
 \setlength{\tabcolsep}{3.5pt}   % 14 columns: tighter than the 6pt default to fit the page
 \begin{deluxetable*}{rllcccrrrrrcrr}
 \tabletypesize{\scriptsize}
-\tablecaption{Master AGN Sample with HST/IUE Rest-Frame \civ\ Coverage and Adopted \civ\ Measurements\label{tab:master_sample}}
+\tablecaption{The Measured Sample: AGN with Adopted \civ\ Measurements\label{tab:master_sample}}
 \tablewidth{0pt}
 \tablehead{
   \colhead{\#} &
@@ -396,21 +457,23 @@ def main():
     # footnote f: say so when the curve is extended (civ_distance_ext.py)
     EXT_NOTE = (r" Above $\log$\,EW\,=\,2.50 (EW\,=\,316\,\AA), where the curve ends, it is"
                 r" continued vertically at its end point; objects beyond the end therefore have"
-                r" $D_{\rm C\,IV}<0$ (16 objects).") if EXTEND_CURVE else ""
+                r" $D_{\rm C\,IV}<0$ (%d objects).") % n_neg if EXTEND_CURVE else ""
     foot = r"""\enddata
-\tablenotetext{a}{Systemic redshift used in the fits, quoted to five decimals so that the \civ\ velocities are reproducible to $\sim$1.5\,km\,s$^{-1}$, well below a 69\,km\,s$^{-1}$ pixel; four decimals would cost up to 15\,km\,s$^{-1}$ at the low-redshift end. No superscript: \citet{WuShen2022} $Z_{\rm SYS}$ (%d objects); $^{\rm S}$: \citet{Sulentic2007} (%d); $^{\rm N}$: NED (%d); $^{\rm B}$: \citet{Barth2015} or \citet{Bentz2015} (%d); $^{\rm K}$: \citet{Kaspi2000} (%d); $^{\rm L}$: individual literature values (%d: %s); $^{\rm O}$: revised in this work, see \S2 (%d).}
-\tablenotetext{b}{Every instrument the archive holds for this object: C\,=\,COS, F\,=\,FOS, S\,=\,STIS, I\,=\,IUE. \textbf{Bold} marks the one the measurement was actually made from, under the single-visit policy (\S2); 135 objects have more than one, and the measured spectrum is not the only one available for 39\%% of them. Two bold letters denote two instruments joined (\S2). Where the adopted spectrum is not among those listed it is given in parentheses (\#452, an instrument-listing error). IUE data are treated exactly as the HST data are: \textbf{I} marks the 17 objects measured from IUE, and an unbolded I marks the other objects for which IUE data exist but the measurement came from elsewhere or could not be made. For four objects (\#5, \#45, \#260, \#313) the I is listed on the authority of this work rather than the input catalogue, which predates the retrieval of their IUE spectra.}
+\tablenotetext{a}{Systemic redshift used in the fits, quoted to five decimals so that the \civ\ velocities are reproducible to $\sim$1.5\,km\,s$^{-1}$, well below a 69\,km\,s$^{-1}$ pixel; four decimals would cost up to 15\,km\,s$^{-1}$ at the low-redshift end. No superscript: \citet{WuShen2022} $Z_{\rm SYS}$ (%d objects); $^{\rm S}$: \citet{Sulentic2007} (%d); $^{\rm N}$: NED (%d); $^{\rm B}$: \citet{Barth2015} or \citet{Bentz2015} (%d); $^{\rm K}$: \citet{Kaspi2000} (%d); $^{\rm L}$: individual literature values (%d: %s); $^{\rm X}$: BASS DR2, \citealt{Koss+2022_BASS-DR2_AGN} (%d). Changed in this work by the rules of Section~\ref{sec:redshifts}: $^{\rm O}$: narrow [\ion{O}{3}]\,$\lambda5007$ core (%d); $^{\rm H}$: Balmer-line peak (%d); $^{\rm P}$: lower bound, the lowest line peak (%d); $^{\rm G}$: host-galaxy gas (%d).}
+\tablenotetext{b}{Every instrument the archive holds for this object: C\,=\,COS, F\,=\,FOS, S\,=\,STIS, I\,=\,IUE. \textbf{Bold} marks the one the measurement was actually made from, under the single-visit policy (\S2); %d objects have more than one. Two bold letters denote two instruments joined (\S2). Where the adopted spectrum is not among those listed it is given in parentheses (\#452, an instrument-listing error). IUE data are treated exactly as the HST data are: \textbf{I} marks the %d objects measured from IUE, and an unbolded I marks the other objects for which IUE data exist but the measurement came from elsewhere or could not be made. For four objects (\#5, \#45, \#260, \#313) the I is listed on the authority of this work rather than the input catalogue, which predates the retrieval of their IUE spectra.}
 \tablenotetext{c}{SDSS spectroscopic coverage: 1\,=\,SDSS spectrum available; 2\,=\,SDSS spectrum covers rest-frame Mg\,\textsc{ii}\,$\lambda2798$ [$3800\,\text{\AA}/(1+z) \leq 2798\,\text{\AA}$].}
 \tablenotetext{d}{Bitmask of catalog memberships Sul\,=\,1 (\citealt{Sulentic2007}; odd values are Sulentic objects); K00\,=\,2 (Kaspi+2000); B15\,=\,4 (Barth+2015); D15\,=\,8 (Du+2015); Be15\,=\,16 (Bentz \& Katz 2015); S16\,=\,32 (Shen+2016 SDSS-RM); NLS1\,=\,256 (Rakshit+2017); RK20\,=\,512 (Rakshit+2020 SDSS AGN catalog). Bits 64 (Matthews+2021) and 128 (Rankine+2020) are defined but set for no object here.}
 \tablenotetext{e}{Positive values are blueshifted relative to systemic. Quantised at 69.03\,km\,s$^{-1}$ by construction.}
 \tablenotetext{f}{\civ\ distance: position along the best-fit curve through the SDSS quasars in the blueshift--$\log$\,EW plane \citep{Rivera2020,Richards2021}, computed with the code of \citet{CIVDistance}.%s}
-\tablenotetext{g}{Specific luminosity at rest-frame 1450\,\AA, from the calibrated continuum under the adopted fit, as plotted in Figure~1. $^{\dagger}$: the continuum calibration does not reach 1450\,\AA\ and is extrapolated along the object's own power law (4 objects); tested on the measured objects, this is accurate to 0.02--0.03\,dex.}
-\tablenotetext{h}{\civ\ status: 3\,=\,measured; 2\,=\,measured, with a reservation; 1\,=\,IUE only, not yet measured; 0\,=\,excluded (see \S2).}
+\tablenotetext{g}{Specific luminosity at rest-frame 1450\,\AA, from the calibrated continuum under the adopted fit, as plotted in Figure~1. $^{\dagger}$: the 1445--1465\,\AA\ window holds no unmasked data (the spectrum does not reach it, or it lies in a masked absorption trough), and the continuum is extrapolated along the object's own power law (%d objects).}
+\tablenotetext{h}{Grade of the measurement (Section~\ref{sec:grades}): 3\,=\,measured; 2\,=\,measured, with a reservation.}
 \tablenotetext{i}{Broad H$\beta$ FWHM and R(Fe\,{\sc ii})\,=\,EW(Fe\,{\sc ii}\,$\lambda\lambda$4434--4684)/EW(H$\beta$), as plotted in Figure~2: from \citet{Rakshit+2020} where available, otherwise from \citet{Sulentic2007} ($^{\rm S}$); $<$: upper limit.}
 \end{deluxetable*}
 \end{longrotatetable}
 """ % ((n.get("", 0), n.get("S", 0), n.get("N", 0), n.get("B", 0),
-       n.get("K", 0), n.get("L", 0), lit_note, n.get("O", 0)) + (EXT_NOTE,))
+       n.get("K", 0), n.get("L", 0), lit_note, n.get("X", 0),
+       n.get("O", 0), n.get("H", 0), n.get("P", 0), n.get("G", 0),
+       n_multi, n_iue) + (EXT_NOTE, n_est))
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, "table1_master_sample_v23.tex")
