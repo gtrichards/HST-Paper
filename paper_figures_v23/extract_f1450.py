@@ -11,7 +11,11 @@ Where the number comes from
 ---------------------------
 Each adopted fit has one BEST_*.json record.  Its "monochromatic" block holds,
 for the 1445-1465 A window:
-    f_lambda      median of the ICA reconstruction in the window (fit units)
+    f_lambda      median of the ICA reconstruction in the window, converted
+                  from fit units to the product's flux units by
+                  product_over_fit (finalrun/iterate_fit.monochromatic; since
+                  2026-12-31 -- records written before then hold the fit-unit
+                  median here, which is too high where the two units differ)
     continuum_scale  the co-adder's "Continuum Normalisation" in the window,
                   i.e. the archive flux in erg/s/cm2/A that the spectrum was
                   divided by before co-adding
