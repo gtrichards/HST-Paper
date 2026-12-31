@@ -18,7 +18,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FINAL = os.path.join(HERE, "pipeline_output", "final")
-GROUPS = {1: "data changed", 2: "fit moved, data did not", 3: "unchanged"}
+GROUPS = {1: "data changed", 2: "fit moved, data did not", 3: "moved less than thresholds"}
 
 
 def main():
@@ -49,7 +49,7 @@ def main():
     for g, name in GROUPS.items():
         k = o.group == g
         print("group %d  %-26s %3d decided of %3d" % (g, name, int((k & o.decided).sum()), int(k.sum())))
-    todo = o[~o.decided & (o.group < 3)].head(a.n)
+    todo = o[~o.decided].head(a.n)
     print("\nnext, in list order (INDEX is the number to give):")
     print("  INDEX  name                       group  adopted -> replay (km/s)      EW adopted -> replay (A)   figure")
     for _, r in todo.iterrows():

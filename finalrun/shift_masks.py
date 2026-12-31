@@ -40,6 +40,14 @@ Writes  pipeline_output/final/maskfix_overrides.json   masks for every such obje
                                                         moved where needed
         pipeline_output/final/mask_shift.csv            what was done to each
 Nothing else is changed without --replay.
+
+--tree iue (2026-12-30) does the same for the IUE objects: adopted records in
+iue/fits, products in iue/rebin, and it writes iue/maskfix_overrides.json and
+iue/mask_shift.csv.  Only the REDSHIFT move applies there.  The snapshots hold no
+IUE products, so no placement shift is measured, and none is needed: every IUE
+product that has a November copy (iue/rebin_premorph) is identical to the
+current one in the observed frame at zero shift (checked 2026-12-30; 3C 120 is
+the one whose data differ, and that is not a one-pixel shift).
 """
 import argparse
 import csv
@@ -106,9 +114,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--replay", default=None, metavar="LABEL")
     ap.add_argument("--half", type=int, default=40, help="pixels either side of a mask used to measure its placement shift")
+    ap.add_argument("--tree", default="hst", choices=["hst", "iue"], help="which set of fits: the HST chosen visits (default) or the IUE objects")
     a = ap.parse_args()
+    global FITS, REBIN, FINAL
     pre_dir = snap("archive_pre_place_*")
     post_dirs = [d for d in (snap("archive_pre_restage_*"), snap("archive_pre_final_*")) if d]
+    if a.tree == "iue":
+        FITS, REBIN, FINAL = (os.path.join(HERE, "iue", x) for x in ("fits", "rebin", ""))
+        FINAL = os.path.join(HERE, "iue")
+        pre_dir, post_dirs = None, []          # redshift move only; see the docstring
     csv.field_size_limit(10 ** 9)
     mm = {int(r["folder"][:3]): int(float(r["manmask"])) for r in csv.DictReader(open(LEDGER)) if r["folder"][:3].isdigit()}
     store, rows, names = {}, [], []

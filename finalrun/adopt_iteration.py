@@ -24,6 +24,10 @@ copy.  A folder holds one BESTOLD at a time -- the fit replaced by the most
 recent adoption.  `adopt_iteration.py --backfill` makes the copies for
 adoptions already in the log.
 
+--tree iue (2026-12-30) does the same in iue/fits/<INDEX>_*/ for the IUE
+objects; the adoption is logged in the same file, where the folder name
+(..._IUE) shows which set it belongs to.
+
 Every adoption is appended to pipeline_output/final/adoption_log.csv with the
 old and new record names and their blueshift and EW, so the list of what was
 changed in a review, by whom and why, can be rebuilt from that file.
@@ -86,7 +90,12 @@ def main():
     ap.add_argument("--reject", action="store_true",
                     help="mark ITER as REJECT_ALL_ (object excluded) instead of BEST_")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--tree", default="hst", choices=["hst", "iue"],
+                    help="which set of fits: the HST chosen visits (default) or the IUE objects (iue/fits)")
     a = ap.parse_args()
+    global FITS
+    if a.tree == "iue":
+        FITS = "iue/fits"
     if a.backfill:
         return backfill(a.dry_run)
     if a.index is None or a.iter is None:
