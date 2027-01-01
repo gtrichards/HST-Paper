@@ -10,16 +10,34 @@ Writes finalrun/redshift_check/figures/zclean_*.png.
      of the catalog changes and the peak rules)
   3  C IV plane: blueshift vs EW, arrows from Table 1 to the expected position
      with the final redshift.  Before the refit the new blueshift is
-     approximated as old + dv (raising z by dv adds dv of blueshift)."""
-import json, os
+     approximated as old + dv (raising z by dv adds dv of blueshift).
+
+Rerun 2026-12-31 (GTR: "re-run the zclean figures without row 421"):
+  * row 421 (1628.5+3808) is left out: at its final z, 1.4725, C IV lies
+    outside its spectrum and the object is no longer in the parent catalogue;
+  * the C IV measurements are read from the table as it was before the refit
+    (Data/CIV_measurements_v23.csv at commit 339d2eb, 2026-11-08, the Table 1
+    these figures compare against), because the file in the working tree is now
+    the refit at the final redshifts and would make "before" mean "after";
+  * an optional argument names the output directory, so a rerun need not
+    overwrite figures that have been annotated:
+        python finalrun/redshift_check/plot_redshift_effect.py figures/20261231"""
+import io, json, os, subprocess, sys
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 C = 299792.458
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "figures"); os.makedirs(OUT, exist_ok=True)
-R = json.load(open(os.path.join(HERE, "rules_final.json")))
-civ = pd.read_csv(os.path.join(HERE, "..", "..", "Data", "CIV_measurements_v23.csv"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "figures"); os.makedirs(OUT, exist_ok=True)
+#: rows left out: 421 = 1628.5+3808, outside the parent catalogue at its final z
+EXCLUDE_ROWS = {421}
+R = [o for o in json.load(open(os.path.join(HERE, "rules_final.json"))) if o["row"] not in EXCLUDE_ROWS]
+#: the pre-refit measurements table, i.e. the Table 1 these figures compare against
+TABLE1_COMMIT = "339d2eb"
+_csv = subprocess.run(["git", "show", TABLE1_COMMIT + ":Data/CIV_measurements_v23.csv"],
+                      cwd=HERE, capture_output=True, text=True, check=True).stdout
+civ = pd.read_csv(io.StringIO(_csv))
 
 def rule_of(o):
     r = o["rule"]
